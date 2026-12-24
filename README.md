@@ -8,7 +8,9 @@ It runs in a browser on a laptop, tablet or phone. Nothing to install. Your pict
 
 ## Credits first
 
-This game is built on **[Cape of Good Shots](https://github.com/karischoonbee/overstrand_photography_sim) by [karischoonbee](https://github.com/karischoonbee)**, the same kind of flight along the south coast of Africa: the aeroplane, the pilot, the sea, the light, the notebook and most of the engine come from there. That game is based on **[Mabamba](https://github.com/soldierinwhite/mabamba) by [soldierinwhite](https://github.com/soldierinwhite)**, a photo safari by canoe through a papyrus swamp in Uganda. If you like this one, go and play those two.
+This game is built on **[Cape of Good Shots](https://github.com/karischoonbee/overstrand_photography_sim) by [karischoonbee](https://github.com/karischoonbee)**, the same kind of flight along the south coast of Africa: the aeroplane, the pilot, the sea, the light, the notebook and most of the engine come from there, and so do the ground scans and every sound recording, which are used here unchanged. That game is based on **[Mabamba](https://github.com/soldierinwhite/mabamba) by [soldierinwhite](https://github.com/soldierinwhite)**, a photo safari by canoe through a papyrus swamp in Uganda. The renderer, the sky and light, the depth of field, the way photographs are judged, the foundations of the sound engine and the test tools began there. If you like this one, go and play those two.
+
+What was changed for this version, in December 2026: the place and all its map data, the line of flight, the animals, people, towns and landmarks, the pilot, the light of the afternoon, and the words.
 
 The people who made this version are named in the game under Notebook, Credits. Their names live in one place: `TEAM` in `docs/js/place.js`.
 
@@ -49,7 +51,7 @@ The coastline, beaches, bay, towns and distances are real, at full scale: a flig
 
 - **Satellite pictures**: Sentinel-2, 2026. Contains modified Copernicus Sentinel data 2026.
 - **Heights**: Copernicus DEM GLO-30. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
-- **Coastline, buildings, roads**: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and the Overture Maps Foundation, available under the Open Database License (ODbL), with building footprints by Microsoft and Google. The files in `docs/data/o`, `docs/data/m`, `docs/data/g` and the shoreline masks are derived from them and are offered under the ODbL too.
+- **Coastline, buildings, roads**: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and the Overture Maps Foundation, available under the Open Database License (ODbL), with building footprints by Microsoft ([Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints), ODbL) and Google. The files in `docs/data/o`, `docs/data/m`, `docs/data/g` and the shoreline masks are derived from them and are offered under the ODbL too.
 - **The sun** follows its true path for Tofo.
 - **Wildlife**: which animals, where and when comes from published sources, collected in [`research/`](research). How many you meet in one flight is luck, and this is a very lucky one: divers near Tofo now see far fewer whale sharks and mantas than twenty years ago.
 
@@ -57,7 +59,7 @@ Tia Celeste and her aeroplane are made up.
 
 ## How it is made
 
-Plain JavaScript modules and [three.js](https://threejs.org) (MIT), no build step, no server, no accounts. Ground, plants and rocks are scans by [Poly Haven](https://polyhaven.com) (CC0). The animals, people, houses, boats, palms, the camera sounds and the music are made by code. The aeroplane, the air, the sea and some of the voices are recordings under CC0, public domain or CC BY 4.0, listed with their makers in [`docs/assets/sound/CREDITS.md`](docs/assets/sound/CREDITS.md). Lettering: Big Shoulders Display and Instrument Sans (SIL Open Font License).
+**[ARCHITECTURE.md](ARCHITECTURE.md) explains how it works, with a drawing.** Plain JavaScript modules and [three.js](https://threejs.org) (MIT), no build step, no server, no accounts. Ground, plants and rocks are scans by [Poly Haven](https://polyhaven.com) (CC0). The animals, people, houses, boats, palms, the camera sounds and the music are made by code. The aeroplane, the air, the sea and some of the voices are recordings under CC0, public domain or CC BY 4.0, listed with their makers in [`docs/assets/sound/CREDITS.md`](docs/assets/sound/CREDITS.md). Lettering: Big Shoulders Display and Instrument Sans (SIL Open Font License).
 
 ```
 docs/            the game, ready for GitHub Pages
@@ -69,7 +71,8 @@ docs/data        satellite colour, heights, shore distance, buildings, the fligh
 docs/assets      scanned surfaces, plants and rocks
 tools/pipeline   how docs/data and docs/assets were made from the public sources
 research/        facts and sources
-CONTRACT.md      how the modules fit together
+ARCHITECTURE.md  how it works, from opening the page to a picture in the notebook
+CONTRACT.md      the rules a module has to keep
 BACKLOG.md       ideas for later
 ```
 

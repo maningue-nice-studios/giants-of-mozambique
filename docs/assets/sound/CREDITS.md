@@ -1,6 +1,6 @@
 # Recordings
 
-Every file was trimmed, filtered, levelled and re-encoded for the game. Many thanks to the people who made and shared them.
+These recordings were collected and prepared by [karischoonbee](https://github.com/karischoonbee) for [Cape of Good Shots](https://github.com/karischoonbee/overstrand_photography_sim), and are used here unchanged. Every file was trimmed, filtered, levelled and re-encoded for that game. Many thanks to the people who made and shared them.
 
 Licences: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/).
 
