@@ -15,6 +15,7 @@ export default {
     inharrime: { name: 'Lagoas de Inharrime', sub: 'Quissico, Poelela e Závora ao fim da tarde', lead: 'Lagoas de todos os verdes, um farol, e uma orquestra à beira da água. Escuta, e encontra a timbila.' },
     chidenguele: { name: 'Xai-Xai a Chidenguele', sub: 'As lagoas, as dunas brancas e o Limpopo de manhã', lead: 'Um colar de lagoas, um recife cheio de poças e um rio castanho com alguém muito grande lá dentro. Encontra os hipopótamos.' },
     macaneta: { name: 'Macaneta a Calanga', sub: 'O Incomati, as lagoas e as dunas de Calanga, à tarde', lead: 'Um rio castanho, lagoas verdes com dunas brancas lá dentro e uma praia que se esquece de acabar. Na foz do rio, encontra os pelicanos.' },
+    ouro: { name: 'Ponta do Ouro a Santa Maria', sub: 'O parque, três lagoas e a costa dos golfinhos, de manhã', lead: 'Uma lagoa preta, uma castanha e uma verde, elefantes na margem, e um mar onde este mês toda a gente tem um bebé. Encontra os golfinhos.' },
   },
   fail: { card: 'A placa gráfica deixou-nos ficar mal. O teu caderno está a salvo. Recarrega a página para continuar.', webgl: 'Este jogo precisa de WebGL 2. Activa a aceleração por hardware no navegador, ou experimenta outro navegador.', load: 'Alguma coisa correu mal ao carregar. Recarrega a página para tentar outra vez.' },
   load: { oil: 'A ver o óleo', map: 'A abrir o mapa', wind: 'À espera que o vento acalme', offline: 'Sem ligação. À espera que volte', slow: 'A rede hoje está lenta. Ainda a carregar',

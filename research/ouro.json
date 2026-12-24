@@ -1,0 +1,113 @@
+{
+ "about": "What the flight from Ponta do Ouro to Santa Maria says, and where it comes from. Read again by a Mozambican eye before you trust it. Where the pods swim and where the herds stand this morning is invented.",
+ "animals": [
+  {
+   "id": "bottlenose_dolphin",
+   "latin": "Tursiops aduncus",
+   "facts": "300 to 350 individuals known by photograph; calves are born from November to March; people keep their distance under a code of conduct",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2023/05/1685093874-Rocha et al 2023.pdf",
+    "https://mg.co.za/article/2013-10-31-glad-tide-rising"
+   ]
+  },
+  {
+   "id": "humpback_dolphin",
+   "latin": "Sousa plumbea",
+   "facts": "Occurs in the reserve, endangered",
+   "sources": [
+    "https://www.keybiodiversityareas.org/site/factsheet/49168"
+   ]
+  },
+  {
+   "id": "loggerhead",
+   "latin": "Caretta caretta",
+   "facts": "About 95% of the nests of this coast; nesting October to February",
+   "sources": [
+    "https://www.keybiodiversityareas.org/site/factsheet/49168",
+    "https://www.dailymaverick.co.za/article/2023-11-28-maputo-national-park-unspoilt-paradise-just-beyond-south-africas-border.md"
+   ]
+  },
+  {
+   "id": "leatherback",
+   "latin": "Dermochelys coriacea",
+   "facts": "Nests on this coast; the coast holds more than 90% of the turtle nests of Mozambique",
+   "sources": [
+    "https://www.keybiodiversityareas.org/site/factsheet/49168"
+   ]
+  },
+  {
+   "id": "elephant",
+   "latin": "Loxodonta africana",
+   "facts": "About 100 in 1992, about 400 now; many had fled to South Africa",
+   "sources": [
+    "https://www.dailymaverick.co.za/article/2023-11-28-maputo-national-park-unspoilt-paradise-just-beyond-south-africas-border.md"
+   ]
+  },
+  {
+   "id": "hippo",
+   "latin": "Hippopotamus amphibius",
+   "facts": "263 in 50 groups in the air count of 2021",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2022/11/1667382659-Aerial%20Census%20Report_MSR_2021.pdf"
+   ]
+  },
+  {
+   "id": "zebra",
+   "latin": "Equus quagga",
+   "facts": "About 1,240 in the air count of 2021; brought back by translocation",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2022/11/1667382659-Aerial%20Census%20Report_MSR_2021.pdf",
+    "https://www.dailymaverick.co.za/article/2023-11-28-maputo-national-park-unspoilt-paradise-just-beyond-south-africas-border.md"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "id": "ponta_light",
+   "latin": "",
+   "facts": "1942; white concrete frame on the keeper's house, 8 m, light 114 m above the sea, two flashes every 10 s. The look of the house is a guess",
+   "sources": [
+    "https://ibiblio.org/lighthouse/mozs.htm",
+    "https://en.wikipedia.org/wiki/List_of_lighthouses_in_Mozambique"
+   ]
+  },
+  {
+   "id": "lakes",
+   "latin": "",
+   "facts": "Names Satine, Piti, Maundo, Chingute and Bembe",
+   "sources": [
+    "https://www.openstreetmap.org"
+   ]
+  },
+  {
+   "id": "santa_maria",
+   "latin": "",
+   "facts": "Fishermen with dhows; the passage between the cape and Inhaca is called Hell's Gate",
+   "sources": [
+    "https://www.accommodationmozambique.co.za/maputo/santa-maria",
+    "https://rhinoafrica.com/en/accommodation/machangulo-beach-lodge/24811"
+   ]
+  },
+  {
+   "id": "park",
+   "latin": "",
+   "facts": "National park since 7 December 2021, World Heritage since 2025",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Maputo_National_Park"
+   ]
+  },
+  {
+   "id": "airfield",
+   "latin": "",
+   "facts": "Place and direction from satellite pictures and OurAirports; hut and parked aeroplanes invented",
+   "sources": [
+    "https://ourairports.com"
+   ]
+  }
+ ],
+ "left_out": [
+  "Whales: they pass from June to November and this is December",
+  "Sharks: up to eight kinds in summer (https://travel.padi.com/diving-in/mozambique/ponta-do-ouro/), no models yet",
+  "Giraffe, cheetah and other animals of the park: no models yet"
+ ]
+}

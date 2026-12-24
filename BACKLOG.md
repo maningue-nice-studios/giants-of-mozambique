@@ -6,6 +6,12 @@ Ideas for later. None of this is in the game yet.
 
 What each needs: a file in `tools/pipeline/places/`, its satellite pictures, a list of animals with sources in `research/`, its landmarks, and its words in both languages. How the parts fit: ARCHITECTURE.md, "One game, several flights".
 
+## Ponta do Ouro to Santa Maria, still to come
+
+- A Mozambican reader for every Portuguese line.
+- The other animals of Maputo National Park that the game cannot draw yet: giraffe, nyala, reedbuck, cheetah. Under water, the sharks of the reef.
+- Somebody who knows the lighthouse should look at the keeper's house, which is a guess.
+
 ## Macaneta to Calanga, still to come
 
 - A Mozambican reader for every Portuguese line.
