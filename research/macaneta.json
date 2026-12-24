@@ -1,0 +1,112 @@
+{
+ "about": "What the flight from Macaneta to Calanga says, and where it comes from. Read again by a Mozambican eye before you trust it. On which bank the pelicans rest this afternoon, and where the cattle graze, is invented.",
+ "animals": [
+  {
+   "id": "pink_backed_pelican",
+   "latin": "Pelecanus rufescens",
+   "facts": "A small colony breeds in the mangroves by the Incomati together with grey herons; they and cormorants come to roost in the trees in the evening. That they rest on the sandbars of the mouth is a guess",
+   "sources": [
+    "https://www.vliz.be/imisdocs/publications/ocrd/409816.pdf"
+   ]
+  },
+  {
+   "id": "cattle",
+   "latin": "Bos taurus",
+   "facts": "Graze the flood plain of the Incomati",
+   "sources": [
+    "https://www.vliz.be/imisdocs/publications/ocrd/409816.pdf"
+   ]
+  },
+  {
+   "id": "lesser_crested_tern",
+   "latin": "Thalasseus bengalensis",
+   "facts": "Sourced for Maputo Bay (Inhaca), a few kilometres away; at the mouth of the river it is a guess",
+   "sources": [
+    "https://weavers.adu.org.za/trip2003mz.php"
+   ]
+  },
+  {
+   "id": "bottlenose_dolphin",
+   "latin": "Tursiops aduncus",
+   "facts": "Along this whole coast",
+   "sources": [
+    "https://www.marinemammalhabitat.org/factsheets/mozambique-coastal-breeding-grounds/"
+   ]
+  },
+  {
+   "id": "humpback_dolphin",
+   "latin": "Sousa plumbea",
+   "facts": "Along this coast in shallow water, endangered; many of them in Maputo Bay",
+   "sources": [
+    "https://www.marinemammalhabitat.org/factsheets/mozambique-coastal-breeding-grounds/"
+   ]
+  }
+ ],
+ "left_out": [
+  {
+   "name": "Turtles",
+   "why": "No source that they nest on this stretch of beach"
+  },
+  {
+   "name": "Great white pelicans, grey herons, cormorants, egrets",
+   "why": "Sourced at https://www.vliz.be/imisdocs/publications/ocrd/409816.pdf, but there are no models of them yet"
+  },
+  {
+   "name": "Humpback whales",
+   "why": "Here from July to September, the flight is in December"
+  },
+  {
+   "name": "Hippos",
+   "why": "No source for the lower Incomati"
+  }
+ ],
+ "places": [
+  {
+   "name": "The strip of Macaneta",
+   "facts": "Invented: there is no airfield on the map",
+   "sources": []
+  },
+  {
+   "name": "The bridge of Macaneta",
+   "facts": "Opened in 2016 in the place of a ferry; three hundred metres long, eleven wide, seven above the water. Its line is from OpenStreetMap. The piers and the railings are a guess",
+   "sources": [
+    "https://clubofmozambique.com/news/hopes-challenges-macaneta-incomati-bridge-officially-opens"
+   ]
+  },
+  {
+   "name": "Marracuene",
+   "facts": "The battle of 2 February 1895, in which the Portuguese beat the Ronga; the day is remembered every year",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Battle_of_Marracuene",
+    "https://en.wikipedia.org/wiki/Marracuene"
+   ]
+  },
+  {
+   "name": "The birds of Macaneta",
+   "facts": "291 kinds counted; only Gorongosa National Park has more",
+   "sources": [
+    "https://clubofmozambique.com/news/mozambique-first-ever-sightings-of-rare-bird-in-macaneta/"
+   ]
+  },
+  {
+   "name": "Lagoa Phati and Calanga",
+   "facts": "Four kilometres of fresh water, no motor boats, kite-surfing, kayaks, high dunes",
+   "sources": [
+    "https://www.accommodationmozambique.co.za/maputo/calanga-beach"
+   ]
+  },
+  {
+   "name": "The flood plain",
+   "facts": "Maize, cabbage, bananas; nets drift across the river. In the floods of 2021 Calanga could only be reached by boat",
+   "sources": [
+    "https://www.vliz.be/imisdocs/publications/ocrd/409816.pdf",
+    "https://clubofmozambique.com/news/8500-stranded-in-calanga-boat-connections-to-manhica-suspended-since-last-week-noticias/"
+   ]
+  },
+  {
+   "name": "The colours of the lakes, the dunes in the lake, the mangrove island",
+   "facts": "From the satellite pictures of July 2026. The names dark lake, lake under the dunes and mangrove island are ours",
+   "sources": []
+  }
+ ]
+}

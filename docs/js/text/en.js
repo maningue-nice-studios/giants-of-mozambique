@@ -15,6 +15,7 @@ export default {
     pomene: { name: 'Massinga to Pomene', sub: 'Morrungulo, the reefs, the mangroves and the old hotel, towards noon', lead: 'Palm trees, reefs, a hotel with no guests, and a day without shadows. Look into the water and find the manta ray.' },
     inharrime: { name: 'Inharrime lagoons', sub: 'Quissico, Poelela and Závora in the late afternoon', lead: 'Lagoons in every green, a lighthouse, and an orchestra by the water. Listen, and find the timbila.' },
     chidenguele: { name: 'Xai-Xai to Chidenguele', sub: 'The lakes, the white dunes and up the Limpopo in the morning', lead: 'A string of lakes, a reef full of pools and a brown river with somebody big in it. Find the hippos.' },
+    macaneta: { name: 'Macaneta to Calanga', sub: 'The Incomati, the lakes and dunes of Calanga, afternoon', lead: 'A brown river, green lakes with white dunes in them, and a beach that forgets to end. In the mouth of the river, find the pelicans.' },
   },
   fail: { card: 'The graphics card dropped us. Your notebook is safe. Reload to fly on.', webgl: 'This game needs WebGL 2. Turn on hardware acceleration in your browser, or try another browser.', load: 'Something went wrong while loading. Reload the page to try again.' },
   load: { oil: 'Checking the oil', map: 'Unfolding the map', wind: 'Waiting for the wind to drop', offline: 'No connection. Waiting for it to come back', slow: 'A slow line today. Still loading',

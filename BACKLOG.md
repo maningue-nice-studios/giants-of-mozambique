@@ -6,6 +6,12 @@ Ideas for later. None of this is in the game yet.
 
 What each needs: a file in `tools/pipeline/places/`, its satellite pictures, a list of animals with sources in `research/`, its landmarks, and its words in both languages. How the parts fit: ARCHITECTURE.md, "One game, several flights".
 
+## Macaneta to Calanga, still to come
+
+- A Mozambican reader for every Portuguese line.
+- More of the birds that the sources name and the game cannot draw yet: great white pelican, grey heron, cormorant, cattle egret.
+- Somebody who knows the lakes of Calanga should say what the dark lake and the lake under the dunes are called.
+
 ## Xai-Xai to Chidenguele, still to come
 
 - A Mozambican reader for every Portuguese line, and somebody who knows Xai-Xai: the height of the bridge, its cables and the look of the terminal are guesses.
