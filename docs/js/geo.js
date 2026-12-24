@@ -1,4 +1,4 @@
-// Where things really are. World metres: x east, y up, z south, from the origin of the flight (UTM 36S, see places/<name>/place.js).
+// Where things really are. World metres: x east, y up, z south, from the origin of the flight (UTM 36S or 37S, see places/<name>/place.js).
 import { PLACE } from './place.js';
 const [E0, N0] = PLACE.origin;
 const a = 6378137, f = 1 / 298.257223563, k0 = .9996, e2 = f * (2 - f), n = f / (2 - f), A = a / (1 + n) * (1 + n * n / 4 + n ** 4 / 64), al = [n / 2 - 2 / 3 * n * n + 5 / 16 * n ** 3, 13 / 48 * n * n - 3 / 5 * n ** 3, 61 / 240 * n ** 3], L0 = 33 * Math.PI / 180;

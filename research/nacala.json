@@ -1,0 +1,133 @@
+{
+ "about": "What the flight from Nacala to the Ilha de Mocambique says, and where it comes from. Read again by a Mozambican eye before you trust it. Where the dolphins and turtles swim, which boats are out and when the women dance is invented.",
+ "animals": [
+  {
+   "id": "bottlenose_dolphin",
+   "latin": "Tursiops aduncus",
+   "facts": "Dolphins are seen from Mossuril all year. That they are this species is taken from Pemba, 200 km to the north, where it is the resident one",
+   "sources": [
+    "https://www.villamoringalodge.com/pt-pt/atividades/",
+    "https://gbif.org/dataset/907219f3-d0cf-4573-8db5-ca2b99a21127"
+   ]
+  },
+  {
+   "id": "green_turtle",
+   "latin": "Chelonia mydas",
+   "facts": "Sea turtles live in Nacala Bay and on the reefs of Mossuril; the sources do not name the species, green turtle is a guess. Seagrass meadows cover much of the shallows",
+   "sources": [
+    "https://www.mozambique.co.za/Dive_Destinations-travel/dive-sites-nacala-bay.html",
+    "https://www.mossuriloficial.com/pt/o-que-fazer-o-que-ver/",
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/01/1548882475-F107.Distribution%20of%20Seagrasses%20and%20Seaweeds.pdf"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "id": "fort",
+   "latin": "",
+   "facts": "Begun in 1558, about fifty years of work, the oldest complete fort in sub-Saharan Africa. Outline, court and church: OpenStreetMap. Height of the walls, guns and low houses in the court: guesses",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fort_S%C3%A3o_Sebasti%C3%A3o_(Mozambique)",
+    "https://www.openstreetmap.org"
+   ]
+  },
+  {
+   "id": "baluarte",
+   "latin": "",
+   "facts": "Built in 1522, on the rock beyond the fort. The crown of little points is drawn freely",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Chapel_of_Nossa_Senhora_de_Baluarte"
+   ]
+  },
+  {
+   "id": "palace",
+   "latin": "",
+   "facts": "1640, a college of the Jesuits, later the palace, now a museum. The red of the walls, the windows and the tower are drawn from general knowledge, not measured",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Island_of_Mozambique"
+   ]
+  },
+  {
+   "id": "hospital",
+   "latin": "",
+   "facts": "1877, neo-classical, white; for years the biggest south of the Sahara",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Island_of_Mozambique"
+   ]
+  },
+  {
+   "id": "stone_town, macuti_town",
+   "latin": "",
+   "facts": "Stone town in the north, macuti town in the south, about 14,000 people on 3 km. In the game every house of the stone town is a guess on the footprint of a real one",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Island_of_Mozambique"
+   ]
+  },
+  {
+   "id": "ilha_bridge",
+   "latin": "",
+   "facts": "3,390 m, finished in 1969, one lane, lamps since 2013. Height, piles and passing places are guesses",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mozambique_Island_Bridge"
+   ]
+  },
+  {
+   "id": "goa_light",
+   "latin": "",
+   "facts": "1876, raised in 1923, 31 m, square, red and white bands",
+   "sources": [
+    "https://ibiblio.org/lighthouse/mozs.htm",
+    "https://www.got2globe.com/editorial/ilha-de-goa-farol-mocambique/"
+   ]
+  },
+  {
+   "id": "crusse, quitangonha, matibane",
+   "latin": "",
+   "facts": "Names from OpenStreetMap; the forest reserve of Matibane dates from 1957 and has endemic trees",
+   "sources": [
+    "https://www.openstreetmap.org",
+    "https://www.mossuriloficial.com/pt/o-que-fazer-o-que-ver/"
+   ]
+  },
+  {
+   "id": "port",
+   "latin": "",
+   "facts": "Quays from OpenStreetMap and the satellite picture; ships, containers and cranes are invented",
+   "sources": [
+    "https://www.openstreetmap.org"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "tufo",
+   "latin": "",
+   "facts": "15 to 20 women in matching capulanas and scarves, four flat drums, a new capulana for each dance. Steps and tune are drawn freely; the women here stand, as in newer choreography",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tufo_(dance)"
+   ]
+  },
+  {
+   "id": "dhow",
+   "latin": "",
+   "facts": "Fishermen leave on dhows at dawn and come back in the middle of the morning; paddled canoes near the Ilha",
+   "sources": [
+    "https://www.mossuriloficial.com/pt/o-que-fazer-o-que-ver/",
+    "https://www.got2globe.com/editorial/ilha-de-goa-farol-mocambique/"
+   ]
+  },
+  {
+   "id": "gatherers",
+   "latin": "",
+   "facts": "Women collecting on the flats at low water: known from the whole coast, sourced for the south (research/chidenguele.json); here a guess",
+   "sources": [
+    "research/chidenguele.json"
+   ]
+  }
+ ],
+ "left_out": [
+  "Birds: no source with species was found for this stretch, so there are none in the notebook",
+  "Humpback whales: they pass from July to October and this is December",
+  "Spinner dolphins: seen near Pemba, no model yet"
+ ]
+}

@@ -6,6 +6,12 @@ Ideas for later. None of this is in the game yet.
 
 What each needs: a file in `tools/pipeline/places/`, its satellite pictures, a list of animals with sources in `research/`, its landmarks, and its words in both languages. How the parts fit: ARCHITECTURE.md, "One game, several flights".
 
+## Nacala to Ilha de Moçambique, still to come
+
+- A Mozambican reader for every Portuguese line, best of all somebody from the Ilha: the look of the stone town, the palace, the hospital and the fort from inside are guesses in many details.
+- Birds. No list of species for this coast was found that could be trusted; there are none in the notebook of this flight.
+- Tufo: somebody who dances it should look at the steps and listen to the drums.
+
 ## Ponta do Ouro to Santa Maria, still to come
 
 - A Mozambican reader for every Portuguese line.
