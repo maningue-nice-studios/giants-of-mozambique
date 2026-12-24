@@ -65,6 +65,6 @@ def far():
 if __name__=='__main__':
     for q in 'fo': os.makedirs(f'{OUT}/{q}',exist_ok=True)
     os.makedirs(OUT+'/g',exist_ok=True); F=fineset() if 'far' not in sys.argv else []; print('fine',len(F)); dem([0],[0])
-    with Pool(9) as p: fr=p.apply_async(far); R=p.map(fine,F,chunksize=8); FI=fr.get()
+    with Pool(5) as p: fr=p.apply_async(far); R=p.map(fine,F,chunksize=8); FI=fr.get()
     ls=lambda q:sorted(f.split('.')[0] for f in os.listdir(f'{OUT}/{q}') if f[0]!='.')
     json.dump(dict(origin=[E0,N0],far=FI,c=ls('c'),h=ls('h'),f=ls('f'),o=ls('o'),g=ls('g'),b=[]),open(OUT+'/index.json','w'),separators=(',',':')); print('buildings',sum(r[1] for r in R))

@@ -45,6 +45,9 @@ def cell(a):
     if getattr(D,'CLEAR',False): # lagoons with reeds and shallows at the edge: the last metres take the colour of the open water next to them
         qx,qz=np.meshgrid(X+np.arange(M)*8.+4,Z+np.arange(M)*8.+4); still=(D.shelter(qx,qz)<.5)&(lk<.5); clean=(nir<.05)&(sd<-22)
         if clean.any(): q=ni.distance_transform_edt(~clean,return_distances=False,return_indices=True); w2=ni.gaussian_filter(wtr[q[0],q[1]],(1.5,1.5,0)); wtr=np.where((still&~clean)[...,None],w2,wtr)
+    if getattr(D,'MUDDY',False): # a river that carries earth is bright in the infrared too: taking that for glint would turn it green. Its own colour, from the middle of the stream to the banks
+        qx,qz=np.meshgrid(X+np.arange(M)*8.+4,Z+np.arange(M)*8.+4); mud=sm(.75,.2,D.shelter(qx,qz))*(lk<.5); mid=(sd<-18)&(lk<.5)
+        if mid.any(): q=ni.distance_transform_edt(~mid,return_distances=False,return_indices=True); w2=ni.gaussian_filter(wl[q[0],q[1]],(2.5,2.5,0)); wtr=wtr*(1-mud[...,None])+w2*mud[...,None]
     # keep land colour from bleeding into the water and back
     lc=green(r); t=np.clip(sm(-10,10,sd),0,1)[...,None]; col=lc*t+wtr*(1-t); img=(lin2srgb(col)*255+.5)[p8:-p8,p8:-p8].clip(0,255).astype('u1')
     br=r[...,0]; coast=sm(3500,1500,sd); beach=f(ras(BT,BEA,X,Z,N,4).astype('f4')); urb=f(ras(UT,URB,X,Z,N,4).astype('f4'))
@@ -92,5 +95,5 @@ if __name__=='__main__':
         HZ=np.load('out/hz64.npy',mmap_mode='r')
     C=cellset(); print(len(C),sum(c[2] for c in C))
     if len(sys.argv)>1: C=[c for c in C if f'{c[0]}_{c[1]}' in sys.argv[1:]]
-    with Pool(8) as p: R=[r for r in p.imap_unordered(cell,C) if r]
+    with Pool(5) as p: R=[r for r in p.imap_unordered(cell,C) if r]
     print(len(R))

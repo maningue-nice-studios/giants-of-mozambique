@@ -418,6 +418,25 @@ export async function create(ctx) {
       } }); it.y0 = o.y ?? 165; it.home = r() * 9; return it;
   }
 
+  // ================= pelicans at rest: a crowd on a bar of sand, in the shallows beside it, and in the crowns of the trees behind =================
+  function roost(place, n, o = {}) {
+    const S = SPECIES.pink_backed_pelican, leg = S.legs.l1 + S.legs.l2 - S.legs.y - .01, trees = o.trees || [];
+    const it = flock('pink_backed_pelican', place.x, place.z, { y: 2, n: Math.round(n * Qn), reach: 3800, shy: 1, shade: 5,
+      start() {
+        const base = waterline({ x: place.x, z: place.z }, 3); for (let i = 0, tries = 0; i < it.n && tries < 900; tries++) {
+          const T = trees.length && i % 3 === 0 ? trees[(i / 3 | 0) % trees.length] : null, along = (r() + r() - 1) * (o.along ?? 26), inland = -5 + 13 * r();
+          const x = T ? place.x + T[0] + (r() - .5) * T[3] * .5 : base.x - base.gz * along + base.gx * inland, z = T ? place.z + T[1] + (r() - .5) * T[3] * .5 : base.z + base.gx * along + base.gz * inland; if (it.birds.some(b => (b.x - x) ** 2 + (b.z - z) ** 2 < (T ? 1 : .8))) continue;
+          const y = T ? ground(x, z) + T[2] * (.93 - .04 * r()) : terrain.heightAt(x, z), afloat = !T && y < -.35; it.birds.push(bird({ id: r(), tree: !!T, afloat, x, z, y: afloat ? .02 : Math.max(y, -.3) + (T ? .1 : leg), h: r() * TAU, legs: afloat ? 0 : 1, up: 1, fold: 1, sc: .92 + .14 * r(), tm: 3 + 12 * r(), open: 0 })); i++; } },
+      run(dt, t) {
+        let wide = 0; for (const b of it.birds) {
+          b.tm -= dt; if (b.tm < 0) { b.open = b.open || b.afloat ? 0 : Math.random() < .45 ? 1 : 0; b.tm = b.open ? 5 + 6 * Math.random() : 7 + 14 * Math.random(); } // now and then one opens its wings to the sun
+          b.fold = damp(b.fold, 1 - b.open, 2.2, dt); b.dih = damp(b.dih, b.open ? .22 : .05, 2.2, dt); b.amp = damp(b.amp, b.open && b.tm > 3 ? .16 : 0, 2, dt); b.ph += dt * TAU * .9; wide += b.fold < .3 ? 1 : 0; b.star = b.fold < .3 ? .2 : 0;
+          const preen = smooth(.56, .68, noise2(t * .13 + b.id * 90, b.id * 31)); b.down = damp(b.down, b.open ? 0 : preen * .55, 2, dt); b.yaw = damp(b.yaw, (noise2(t * .22, b.id * 60) - .5) * 1.7, 2, dt); if (b.afloat) { b.h += (noise2(t * .1, b.id * 44) - .5) * .25 * dt; b.x += Math.sin(b.h) * .12 * dt * Math.sin(t * .05 + b.id * 9); b.z += Math.cos(b.h) * .12 * dt * Math.sin(t * .05 + b.id * 9); b.y = .02 + .03 * Math.sin(t * 1.2 + b.id * 40); }
+        }
+        it.special = wide > 0; middle(it); if (camD(place.x, place.z) < 700) voice(it, 'pelican', it.center.x, 2, it.center.z, .3, 13);
+      } }); return it;
+  }
+
   // ================= greater flamingos =================
   function flamingos(place, n, o = {}) {
     const S = SPECIES.greater_flamingo, leg = S.legs.l1 + S.legs.l2 - S.legs.y, T = 44, rx = o.rx ?? 34, rz = o.rz ?? 20, la = o.la ?? 175, lb = o.lb ?? 80, turn = o.turn ?? 0, ct = Math.cos(turn), st = Math.sin(turn);
@@ -506,6 +525,7 @@ export async function create(ctx) {
   // ================= where they are =================
   for (const [km, off, n] of SITES.plunges) terns(spot(km, off), n); for (const [km, off, n] of SITES.plovers) plovers(spot(km, off), n);
   for (const [km, off, n, o] of SITES.pelicans) pelicans(spot(km, off), n, o);
+  for (const [xz, n, o] of SITES.roosts || []) roost({ x: xz[0], z: xz[1] }, n, o); // world metres
   for (const [km, off, n, o] of SITES.flamingos) { const q = spot(km, off); flamingos(q, n, { turn: Math.atan2(-Math.cos(q.h), Math.sin(q.h)), ...o }); }
   for (const id in SITES.passing) for (const f of SITES.passing[id]) passing(id, f);
 

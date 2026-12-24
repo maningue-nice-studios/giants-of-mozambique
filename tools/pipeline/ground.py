@@ -40,6 +40,6 @@ def ground(a):
     out[...,:2]=(out[...,:2].astype('i4')+8)//17*17; f=f'{OUT}/g/{i}_{j}.webp'; Image.fromarray(out).save(f,lossless=True,method=5); return os.path.getsize(f)
 if __name__=='__main__':
     os.makedirs(OUT+'/g',exist_ok=True); F=fineset()
-    with Pool(9) as p: r=p.map(ground,F,chunksize=4)
+    with Pool(5) as p: r=p.map(ground,F,chunksize=4)
     print(len([x for x in r if x]),sum(r)/1e6,'MB max',max(r))
     I=json.load(open(OUT+'/index.json')); I['g']=sorted(f.split('.')[0] for f in os.listdir(OUT+'/g') if f[0]!='.'); json.dump(I,open(OUT+'/index.json','w'),separators=(',',':'))

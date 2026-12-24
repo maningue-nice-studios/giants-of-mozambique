@@ -11,6 +11,7 @@ Photo flights over the real coast of Mozambique, by **Maningue Nice Studios**. A
 | ![A family of elephants south of Maputo Bay in the game](docs/media/elephants.jpg) | ![The bridge from Maputo to Katembe in the game](docs/media/bridge.jpg) |
 | ![A leatherback turtle going back to the sea after nesting, in the game](docs/media/tracks.jpg) | ![The lagoon of Bilene at sunrise in the game](docs/media/bilene.jpg) |
 | ![The empty hotel on the point of Pomene, with the blowhole behind it, in the game](docs/media/pomene.jpg) | ![A timbila orchestra by the lagoon of Quissico, in the game](docs/media/inharrime.jpg) |
+| ![The bridge over the Limpopo at Xai-Xai, with its traffic, in the game](docs/media/chidenguele.jpg) | |
 
 | Flight | Where | Light | Find first |
 |---|---|---|---|
@@ -18,6 +19,7 @@ Photo flights over the real coast of Mozambique, by **Maningue Nice Studios**. A
 | **Massinga to Pomene** | Massinga and its main road, Morrungulo and its reefs, the bay and mangroves of Pomene, the ruin of the old hotel, the blowhole, and a landing on the spit, 142 km | late morning, the sun almost overhead | the manta rays |
 | **Tofo** | Inhambane, Tofo, Barra and the bay, 106 km | late afternoon | the whale shark |
 | **Inharrime lagoons** | Quissico and its lagoon, the long lagoon, Poelela, the town of Inharrime and its dark river, the lighthouse of Závora, and the empty ocean beach under the high dunes, 180 km | late afternoon to sunset | the timbila orchestras: listen for them |
+| **Xai-Xai to Chidenguele** | The green lake and the string of lakes behind the dunes, Chidenguele and Lake Nhambavale, the lighthouse of Boa Paz, the great white dunes, the reef of Xai-Xai, then up the brown Limpopo to its bridge, 210 km | early morning | the hippos of the Limpopo, in the bends and beside the bridge |
 | **Maputo to Inhaca** | the city, the Katembe bridge, the plains of Maputo National Park, Portuguese Island, the lighthouse, and a landing on Inhaca, 190 km | early morning | the elephants |
 | **Bilene** | the lagoon, the Limpopo and the lighthouse of Monte Belo, the long beach where turtles nest, the white dunes and the western lakes, 129 km | sunrise | the leatherback turtle, and her tracks |
 
@@ -33,7 +35,7 @@ All words are in pairs of files with the same keys: `docs/js/text/en.js` and `pt
 
 This game grew out of **[Giants of Tofo](https://github.com/nlauchande/giants-of-tofo)**, its first flight. Giants of Tofo is built on **[Cape of Good Shots](https://github.com/karischoonbee/overstrand_photography_sim) by [karischoonbee](https://github.com/karischoonbee)**, the same kind of flight along the south coast of Africa: the aeroplane, the pilot, the sea, the light, the notebook and most of the engine come from there, and so do the ground scans and every sound recording, which are used here unchanged. That game is based on **[Mabamba](https://github.com/soldierinwhite/mabamba) by [soldierinwhite](https://github.com/soldierinwhite)**, a photo safari by canoe through a papyrus swamp in Uganda. The renderer, the sky and light, the depth of field, the way photographs are judged, the foundations of the sound engine and the test tools began there. If you like this one, go and play those two.
 
-What is new here, in December 2026: a choice of flights, the whole game in Portuguese and English, and the flight over Vilankulo and the Bazaruto islands with its map, its line of flight, its dugongs, its places and its words. After it came Maputo to Inhaca, with a whole city, elephants, hippos and zebras, and a flight that ends somewhere else than it began. Then Bilene, at sunrise, with the tracks that turtles leave on the beach, and Massinga to Pomene, with a ruined hotel above the sea, and the lagoons of Inharrime, where the first thing to find is not an animal but an orchestra. More flights are on their way.
+What is new here, in December 2026: a choice of flights, the whole game in Portuguese and English, and the flight over Vilankulo and the Bazaruto islands with its map, its line of flight, its dugongs, its places and its words. After it came Maputo to Inhaca, with a whole city, elephants, hippos and zebras, and a flight that ends somewhere else than it began. Then Bilene, at sunrise, with the tracks that turtles leave on the beach, and Massinga to Pomene, with a ruined hotel above the sea, and the lagoons of Inharrime, where the first thing to find is not an animal but an orchestra. Then Xai-Xai to Chidenguele, which comes home up a river, under the cables of the bridge that carries the main road of the country. More flights are on their way.
 
 The people who made this version are named in the game under Notebook, Credits. Their names live in one place: `TEAM` in `docs/js/place.js`.
 

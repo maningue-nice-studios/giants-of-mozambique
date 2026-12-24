@@ -1,5 +1,6 @@
 // The skin of the world: one material for mountains, fynbos, beaches, surf and open sea. Colour comes from satellite and aerial pictures;
 // everything finer than those pictures, and everything that moves, is made here.
+import { PLACE } from '../place.js';
 import * as THREE from 'three';
 import { FOG_GLSL } from '../render/fog.js';
 import { SEA_GLSL, seaUniforms } from './sea.js';
@@ -78,10 +79,10 @@ void main() {
     Sea w = seaGrad(vP, expo, dPx, dPy); float surf = uOpen > .5 ? 1. : aux.a * smoothstep(.12, .55, expo), calm = uOpen > .5 ? 0. : smoothstep(.45, .12, expo);
     // the picture gives the body colour: turquoise over sand, ink over deep rock. Its own waves are blurred away, except in the surf, where they are real
     float f3w = 1. - smoothstep(.02, .3, px), surfZone = smoothstep(95., 25., deep) * step(uOpen, .5); vec3 body = uBody > .5 ? textureLod(tBody, vUv0 * uTW.xy + uTW.zw, 0.).rgb : photoLod(tB, uTB, 3.), close = uFine > .5 ? near : wide; if (uBody > .5) body *= body;
-    float lum0 = dot(body, vec3(.3, .5, .2)); vec3 flats = close; body = mix(body, close, surfZone * .7); float lum = dot(close, vec3(.3, .5, .2)); float white = smoothstep(.05, .22, lum - lum0) * surfZone * smoothstep(.05, .35, surf);            // foam that was there when the picture was taken
+    float lum0 = dot(body, vec3(.3, .5, .2)); vec3 flats = close;${PLACE.muddy ? ' float lumR = close.r / max(close.g, .001);' : ''} body = mix(body, close, surfZone * .7); float lum = dot(close, vec3(.3, .5, .2)); float white = smoothstep(.05, .22, lum - lum0) * surfZone * smoothstep(.05, .35, surf);            // foam that was there when the picture was taken
     body.g = min(body.g, body.b * 1.02 + .006); body.r = min(body.r, body.g * .72); body = min(body * vec3(.62, .70, .74), vec3(.058, .180, .205) + white * vec3(.07, .13, .13)); { float l = dot(body, vec3(.25, .55, .2)); body = mix(body, l * vec3(.55, 1.06, 1.28), .30); }   // clear warm water: turquoise over sand, ink over the deep
     body = mix(body, vec3(.150, .235, .225), smoothstep(20., 2., deep) * .75 * step(uOpen, .5) * (1. - kelp));             // the last knee-deep metres: pale sand shows through
-    body = mix(body, flats * vec3(.51, .59, .74), calm);                                                             // the bay is so shallow that its sand banks and channels show as they are
+    body = mix(body, flats * ${PLACE.muddy ? 'mix(vec3(.51, .59, .74), vec3(.66, .60, .52), smoothstep(.60, .85, lumR))' : 'vec3(.51, .59, .74)'}, calm);                                                             // the bay is so shallow that its sand banks and channels show as they are
     float sandy = uOpen > .5 ? 0. : smoothstep(.030, .075, lum0) * (1. - kelp) * smoothstep(170., 40., deep), fc = sandy * (1. - smoothstep(.035, .14, px));
     if (fc > .01) { // shallow sand through clear water: ripples on the bottom, and the net of light the wavelets throw on it
       vec2 q = vP + w.slope * 5.; float c1 = textureLod(tGrain, (q + uTime * .21) / 6.4 + org(6.4), 2.6).r, c2 = textureLod(tGrain, (q.yx * vec2(1., -1.) - uTime * .17) / 5. + org(5.).yx * vec2(1., -1.), 2.6).r, net = 1. - smoothstep(.0, .08, abs(c1 - c2)); net *= net; float rp = sin(dot(vG + w.slope * 3., vec2(.47, .88)) * 7.4 + g1.r * 14. + g2.r * 5.) * smoothstep(.35, .6, k1);

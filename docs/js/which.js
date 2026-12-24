@@ -1,5 +1,5 @@
 // Which flight this is. ?place=tofo in the address, else the last one chosen on the title page, else Vilankulo.
-export const PROVINCES = [['inhambane', ['vilankulo', 'pomene', 'tofo', 'inharrime']], ['gaza', ['bilene']], ['maputo', ['inhaca']]]; // from north to south, as the title page shows them
+export const PROVINCES = [['inhambane', ['vilankulo', 'pomene', 'tofo', 'inharrime']], ['gaza', ['chidenguele', 'bilene']], ['maputo', ['inhaca']]]; // from north to south, as the title page shows them
 export const FLIGHTS = PROVINCES.flatMap(p => p[1]);
 let kept = null; try { kept = localStorage.getItem('giants-place'); } catch {}
 const asked = new URLSearchParams(location.search).get('place');

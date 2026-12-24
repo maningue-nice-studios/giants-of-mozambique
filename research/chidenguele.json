@@ -1,0 +1,137 @@
+{
+ "about": "What the flight from Xai-Xai to Chidenguele and up the Limpopo says, and where it comes from. Read again by a Mozambican eye before you trust it. Where exactly each animal is this morning is invented.",
+ "animals": [
+  {
+   "id": "hippo",
+   "latin": "Hippopotamus amphibius",
+   "facts": "In May 2021 people at Xai-Xai met herds of four to six on the banks of the Limpopo; they come at night and eat maize and vegetables",
+   "sources": [
+    "https://clubofmozambique.com/news/xai-xai-panic-over-roaming-hippos-in-riverside-areas-of-the-limpopo-rm/"
+   ]
+  },
+  {
+   "id": "cattle",
+   "latin": "Bos taurus",
+   "facts": "Herds graze the plain of the Limpopo; in floods they are brought up to the main road near the town",
+   "sources": [
+    "https://clubofmozambique.com/news/mozambique-floods-force-cattle-to-search-for-grazing-beside-main-road-photos/"
+   ]
+  },
+  {
+   "id": "bottlenose_dolphin",
+   "latin": "Tursiops aduncus",
+   "facts": "Along this whole coast",
+   "sources": [
+    "https://www.marinemammalhabitat.org/factsheets/mozambique-coastal-breeding-grounds/",
+    "https://www.accommodationmozambique.co.za/gaza/chizavane-beach/activities-and-attractions"
+   ]
+  },
+  {
+   "id": "humpback_dolphin",
+   "latin": "Sousa plumbea",
+   "facts": "Along this coast in shallow water, endangered",
+   "sources": [
+    "https://www.marinemammalhabitat.org/factsheets/mozambique-coastal-breeding-grounds/"
+   ]
+  },
+  {
+   "id": "loggerhead_turtle",
+   "latin": "Caretta caretta",
+   "facts": "Nests on this coast from November to March",
+   "sources": [
+    "https://accommodationmozambique.co.za/gaza/chongoene",
+    "https://www.accommodationmozambique.co.za/gaza/chizavane-beach/activities-and-attractions"
+   ]
+  },
+  {
+   "id": "leatherback_turtle",
+   "latin": "Dermochelys coriacea",
+   "facts": "Nests on this coast from November to March",
+   "sources": [
+    "https://www.accommodationmozambique.co.za/gaza/chizavane-beach/activities-and-attractions"
+   ]
+  }
+ ],
+ "left_out": [
+  {
+   "name": "Humpback whales",
+   "why": "Here from June to October, the flight is in December"
+  },
+  {
+   "name": "African fish eagle",
+   "why": "Seen at the lakes, but there is no model of it yet"
+  },
+  {
+   "name": "Crocodiles",
+   "why": "No good source for this stretch of the river, and no model"
+  }
+ ],
+ "places": [
+  {
+   "name": "The bridge of Xai-Xai",
+   "facts": "1964, by the engineer Edgar Cardoso: two gates that stand in the river, 120 m between them and 35 m on each side, a deck of 7.2 m, steel cables. One gate and a part of the deck fell in 1989, built again in the nineties. The height of the gates and of the deck, and how the cables fan out, are a guess",
+   "sources": [
+    "https://hpip.org/pt/Heritage/Details/2150",
+    "https://edgarcardosomoz.com/project/ponte-sobre-o-rio-limpopo/",
+    "https://structurae.net/structures/xai-xai-bridge"
+   ]
+  },
+  {
+   "name": "The airport of Xai-Xai",
+   "facts": "Runway, taxiway, apron and terminal are in OpenStreetMap and in the satellite picture. The look of the terminal and the parked aeroplanes are a guess",
+   "sources": [
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "The reef of the beach",
+   "facts": "A reef parallel to the shore with a long pool behind it; people gather shellfish there. Its line is drawn from the satellite picture",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Praia_do_Xai-Xai",
+    "https://places.co.za/info/town/xai_xai.html"
+   ]
+  },
+  {
+   "name": "Chongoene",
+   "facts": "A reef of about four kilometres and a hotel that stands empty",
+   "sources": [
+    "https://accommodationmozambique.co.za/gaza/chongoene"
+   ]
+  },
+  {
+   "name": "Chidenguele and Lake Nhambavale",
+   "facts": "The name of the town is said to mean the highest point; the lake is about twenty-three kilometres long",
+   "sources": [
+    "https://www.accommodationmozambique.co.za/gaza/chidenguele"
+   ]
+  },
+  {
+   "name": "The lighthouse of Boa Paz",
+   "facts": "1940, a round white tower of eight metres with a red lantern on the highest dune, three flashes every ten seconds. It stands at the position of the list of lighthouses, where the map has buildings. The house beside it is a guess",
+   "sources": [
+    "https://ibiblio.org/lighthouse/mozs.htm",
+    "https://en.wikipedia.org/wiki/List_of_lighthouses_in_Mozambique",
+    "https://www.accommodationmozambique.co.za/gaza/chidenguele"
+   ]
+  },
+  {
+   "name": "The fields of the Limpopo",
+   "facts": "Rice and other crops on the flood plain below the town",
+   "sources": [
+    "https://places.co.za/info/town/xai_xai.html"
+   ]
+  },
+  {
+   "name": "The colours of the lakes",
+   "facts": "From the satellite picture of July 2026",
+   "sources": []
+  },
+  {
+   "name": "Women and children at the reef",
+   "facts": "That people gather shellfish at low tide is sourced; their clothes and where they stand are a guess",
+   "sources": [
+    "https://places.co.za/info/town/xai_xai.html"
+   ]
+  }
+ ]
+}

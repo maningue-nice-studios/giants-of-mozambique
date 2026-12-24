@@ -6,6 +6,12 @@ Ideas for later. None of this is in the game yet.
 
 What each needs: a file in `tools/pipeline/places/`, its satellite pictures, a list of animals with sources in `research/`, its landmarks, and its words in both languages. How the parts fit: ARCHITECTURE.md, "One game, several flights".
 
+## Xai-Xai to Chidenguele, still to come
+
+- A Mozambican reader for every Portuguese line, and somebody who knows Xai-Xai: the height of the bridge, its cables and the look of the terminal are guesses.
+- The empty hotel of Chongoene, once there is a good picture of it: today Tia Celeste only talks about it.
+- Birds of the river and the lakes, first the African fish eagle. There is no model of it yet.
+
 ## Inharrime lagoons, still to come
 
 - A Mozambican reader for every Portuguese line, and somebody who plays or dances timbila: the instruments, the row of dancers, their clothes and the made-up tune are drawn from descriptions.

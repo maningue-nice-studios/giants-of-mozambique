@@ -14,6 +14,7 @@ export default {
     bilene: { name: 'Bilene', sub: 'The lagoon, the Limpopo and the turtle beach, sunrise', lead: 'The sun is barely up, and somebody walked on the beach in the night. Read the tracks, detective. Find the leatherback turtle.' },
     pomene: { name: 'Massinga to Pomene', sub: 'Morrungulo, the reefs, the mangroves and the old hotel, towards noon', lead: 'Palm trees, reefs, a hotel with no guests, and a day without shadows. Look into the water and find the manta ray.' },
     inharrime: { name: 'Inharrime lagoons', sub: 'Quissico, Poelela and Závora in the late afternoon', lead: 'Lagoons in every green, a lighthouse, and an orchestra by the water. Listen, and find the timbila.' },
+    chidenguele: { name: 'Xai-Xai to Chidenguele', sub: 'The lakes, the white dunes and up the Limpopo in the morning', lead: 'A string of lakes, a reef full of pools and a brown river with somebody big in it. Find the hippos.' },
   },
   fail: { card: 'The graphics card dropped us. Your notebook is safe. Reload to fly on.', webgl: 'This game needs WebGL 2. Turn on hardware acceleration in your browser, or try another browser.', load: 'Something went wrong while loading. Reload the page to try again.' },
   load: { oil: 'Checking the oil', map: 'Unfolding the map', wind: 'Waiting for the wind to drop', offline: 'No connection. Waiting for it to come back', slow: 'A slow line today. Still loading',
