@@ -46,6 +46,8 @@ def cell(a):
     lc=green(r); t=np.clip(sm(-10,10,sd),0,1)[...,None]; col=lc*t+wtr*(1-t); img=(lin2srgb(col)*255+.5)[p8:-p8,p8:-p8].clip(0,255).astype('u1')
     br=r[...,0]; coast=sm(3500,1500,sd); beach=f(ras(BT,BEA,X,Z,N,4).astype('f4')); urb=f(ras(UT,URB,X,Z,N,4).astype('f4'))
     sand=np.clip(sm(.20,.30,br)*sm(.35,.2,ndvi)*coast+beach*sm(.13,.2,br),0,1)*(1-urb); rock=sm(.42,.22,ndvi)*sm(.05,.09,br)*(1-sand)*(1-urb)*np.where(sd<60,1,.6); sand=np.maximum(sand,.55*urb)
+    if D.BANKS: q8=np.arange(M)*8.+4; bx,bz=np.meshgrid(X+q8,Z+q8); dry8=sm(1.7,1.1,dem(bx,bz))*sm(4500,3000,np.abs(sd))*(1-lk); sand=np.maximum(sand,.95*dry8*(1-urb)); sand=np.maximum(sand,sm(70,30,sd)*(Ld>.5)*(1-lk)); rock=rock*0   # banks that lie dry at low water: sand and mud, nothing grows on them, and the islands are sand to the waterline: rock only where REEFS says so
+    for rx,rz,rr in getattr(D,'REEFS',()): R8=np.arange(M)*8.+4; cx,cz=np.meshgrid(X+R8,Z+R8); rf_=(np.hypot(cx-rx,cz-rz)<rr)&(Ld>.5); sand=np.where(rf_,0,sand); rock=np.where(rf_,1,rock); img[rf_[p8:-p8,p8:-p8]]=(img[rf_[p8:-p8,p8:-p8]]*np.array([.50,.47,.40])).astype('u1')   # coral that falls dry, not a beach
     op=ni.gaussian_filter((land.reshape(M,2,M,2).mean((1,3))<.5).astype('f4'),30); expo=np.clip(op*1.7-.45,0,1)*(1-lk)
     g=np.where(Ld>.5,sand,expo); b=np.where(Ld>.5,rock,kelp)
     aux=np.stack([np.clip(128+sd/2,0,255),g*255,b*255],-1)[p8:-p8,p8:-p8].round().clip(0,255).astype('u1')

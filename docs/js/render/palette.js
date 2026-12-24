@@ -1,11 +1,13 @@
 // The look of the afternoon: hand-tuned keyframes under a sun that moves as it does over Tofo on 24 December.
 // The keyframes are written as a morning, by hour after dawn; the flight runs through them backwards with the sun mirrored to the west, from mid-afternoon to sunset.
 // So the sun is behind the camera on the way out, and the whale sharks lie in clear, lit water.
+// A flight with morning: true (Vilankulo) runs through them forwards, with the sun in the east and on to midday.
 // Method after palette.js in Mabamba (GPL-3.0). Colours are sRGB hex times a linear gain; scene values are pre-exposed (white is about 1).
 import * as THREE from 'three';
 import { SEASON } from '../shared.js';
-const LAT = -23.85 * Math.PI / 180, DEC = (SEASON.winter ? 14 : -23.42) * Math.PI / 180, NOON = SEASON.winter ? 10.44 : 11.63;   // solar noon in Mozambican time at 35.55 E is 11.63. In August the sun sets earlier: the whole afternoon is shifted, so that the light fits the same keyframes
-export const wall = h => (SEASON.winter ? 22.12 : 23.26) - h;   // what a clock on the wall says at the hour used here: the same height of the sun, after noon
+import { PLACE } from '../place.js';
+const LAT = PLACE.lat * Math.PI / 180, DEC = (SEASON.winter ? 14 : -23.42) * Math.PI / 180, NOON = SEASON.winter ? 10.44 : 11.63;   // solar noon in Mozambican time at 35.55 E is 11.63. In August the sun sets earlier: the whole afternoon is shifted, so that the light fits the same keyframes
+export const wall = h => PLACE.morning ? h : (SEASON.winter ? 22.12 : 23.26) - h;   // what a clock on the wall says at the hour used here: the same height of the sun, after noon
 //        zenith            mid sky           horizon haze      glow round sun    sun light         clouds lit        clouds shade      sea fog
 const K = [
   { h: 4.75,  zen: ['#2f4f86', .28], mid: ['#7f86ac', .38], hor: ['#c79aa4', .46], glow: ['#ff9458', .95], sun: ['#ff8a55', .6],  lit: ['#f59a86', .85], shd: ['#5e6288', .34], mist: ['#9d9cb8', .42],
@@ -27,7 +29,7 @@ export const P = { sunDir: new THREE.Vector3(), moonDir: new THREE.Vector3(0, -1
 for (const c of COL) P[c] = new THREE.Color();
 export function sunAt(hour, out) {          // x east, y up, z south
   const H = (hour - NOON) * Math.PI / 12, up = Math.sin(LAT) * Math.sin(DEC) + Math.cos(LAT) * Math.cos(DEC) * Math.cos(H);
-  return out.set(Math.cos(DEC) * Math.sin(H), up, -(Math.cos(LAT) * Math.sin(DEC) - Math.sin(LAT) * Math.cos(DEC) * Math.cos(H))).normalize();
+  return out.set(Math.cos(DEC) * Math.sin(H) * (PLACE.morning ? -1 : 1), up, -(Math.cos(LAT) * Math.sin(DEC) - Math.sin(LAT) * Math.cos(DEC) * Math.cos(H))).normalize();
 }
 export function palette(hour) {             // fills and returns P
   let i = 1; while (i < K.length - 1 && hour > K[i].h) i++;

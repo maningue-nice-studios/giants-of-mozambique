@@ -4,6 +4,9 @@ import * as THREE from 'three';
 import { clamp, smooth, damp, fNumber } from './shared.js';
 import { byId } from './subjects.js';
 import { P as L } from './render/palette.js';
+import { PLACE } from './place.js';
+import { both, nameOf } from './i18n.js';
+const N = (k, ...a) => both('note.' + k, ...a);
 
 const v = new THREE.Vector3(), fw = new THREE.Vector3(), ASPECT = 1.5; // photographs are 3:2
 export function createPhotographer({ camera, view, items, terrain }) {
@@ -45,8 +48,8 @@ export function createPhotographer({ camera, view, items, terrain }) {
   // The fifth star is for the picture, not for having the subject: three of four things for a place, the great moment or everything right for a living thing. [got, what is missing]
   function fifth(m, s, size, sharp, clear) {
     if (s.kind === 'secret') return [true]; const lit = m.sun < .25;
-    if (s.kind === 'places' || s.id === 'beach_morning') { const w = sides(), low = (camera.position.y - m.pts[0].y) / m.dist, all = [[w.sea + w.sky >= .15, 'some sea or sky in the picture'], [lit, 'the light on its front, from the other side or on the way back'], [low < (s.id === 'beach_morning' ? .62 : .46) && (!m.a.facing || m.face > .3), m.a.facing && m.face <= .3 ? 'its good side' : 'a lower angle, from further off'], [m.inside === 1 && clear > .92 && m.size > (s.id === 'beach_morning' ? .16 : .34) && m.size < .92, m.size >= .92 ? 'a little air round it' : m.size <= .34 ? 'a tighter frame' : 'all of it in the frame, and nothing in the way']], miss = all.filter(a => !a[0]); return [miss.length < 2 && all[0][0] && all[3][0], (miss.find(a => a === all[0] || a === all[3]) || miss[0])?.[1]]; }
-    if (m.special) return [true]; return [m.face > .5 && lit && size > .9 && sharp > .9 && clear > .9 && !s.special, s.special ? s.special[0].toLowerCase() + s.special.slice(1) : !lit ? 'the light on it' : 'it coming towards you, close and sharp'];
+    if (s.kind === 'places' || s.id === 'beach_morning') { const w = sides(), low = (camera.position.y - m.pts[0].y) / m.dist, all = [[w.sea + w.sky >= .15, N('sea')], [lit, N('front')], [low < (s.id === 'beach_morning' ? .62 : .46) && (!m.a.facing || m.face > .3), m.a.facing && m.face <= .3 ? N('side') : N('lower')], [m.inside === 1 && clear > .92 && m.size > (s.id === 'beach_morning' ? .16 : .34) && m.size < .92, m.size >= .92 ? N('air') : m.size <= .34 ? N('tighter') : N('whole')]], miss = all.filter(a => !a[0]); return [miss.length < 2 && all[0][0] && all[3][0], (miss.find(a => a === all[0] || a === all[3]) || miss[0])?.[1]]; }
+    if (m.special) return [true]; return [m.face > .5 && lit && size > .9 && sharp > .9 && clear > .9 && !s.special, s.special ? N('wait', both('special.' + s.id)) : !lit ? N('lit') : N('towards')];
   }
   let acc = 0;
   return {
@@ -74,15 +77,15 @@ export function createPhotographer({ camera, view, items, terrain }) {
       if (crowd > 4 && s.kind !== 'places') size = Math.max(size, .8 * smooth(.012, small * .7, m.size)); // a flock or a pod is a picture before one of them is
       if (s.id === 'beach_morning') size *= .5 + .5 * smooth(.02, .15, .85 / (m.dist * Math.tan(camera.fov * Math.PI / 360) * frame().h)); // and people have to be people, not dots with shadows
       const off = Math.min(Math.hypot(m.hx, m.hy), ...[-1, 1].flatMap(a => [-1, 1].map(b => Math.hypot(m.hx - a / 3, m.hy - b / 3) + .05)), Math.hypot(m.cx, m.cy));
-      const framing = (m.headIn ? 1 : .35) * (1 - smooth(.35, .95, off) * .7) * (.55 + .45 * m.inside), clear = smooth(.25, .95, m.clear), pose = smooth(-.9, .1, m.face), special = m.special, n = m.a.count || 1, light = L.elev < .30 ? 1 : .6;
+      const framing = (m.headIn ? 1 : .35) * (1 - smooth(.35, .95, off) * .7) * (.55 + .45 * m.inside), clear = smooth(.25, .95, m.clear), pose = smooth(-.9, .1, m.face), special = m.special, n = m.a.count || 1, light = L.elev < .30 || PLACE.morning && m.sun < .6 ? 1 : .6;
       let score = Math.round(clamp(size * .36 + framing * .17 + clear * .15 + sharp * .14 + pose * .06 + light * .05 + (special ? .12 : s.special ? 0 : .08)) * (.48 + .52 * smooth(0, .4, size)) * (m.headIn ? 1 : .75) * (.6 + .4 * smooth(0, .4, framing)) * (.7 + .3 * smooth(0, .6, sharp)) * 100); // a speck, a cut-off head or a smear never makes a good picture, whatever else is right
       const [won, lacks] = fifth(m, s, size, sharp, clear); const cut = s.kind !== 'places' && crowd <= 4 && m.inside < .9; if (!won || cut) score = Math.min(score, 85); const stars = score >= 86 ? 5 : score >= 74 ? 4 : score >= 58 ? 3 : score >= 38 ? 2 : 1;
-      const notes = []; if (stars === 4 && lacks && !won) notes.push('For the fifth star: ' + lacks);
-      if (special && s.special) notes.push(s.special);
-      if (m.size > 1.05) notes.push('Very tight, zoom out a little'); else if (size <= .5) notes.push('Zoom in, or ask her to circle'); // what to do better comes first, the card shows three
-      if (!m.headIn || cut) notes.push('Cut off at the edge'); if (sharp < .6) notes.push(still < .7 ? 'A little blurred, hold still' : 'Not in focus yet, wait for the green frame'); if (clear < .7) notes.push('Something in the way'); if (pose < .4) notes.push('Facing away'); if (m.sun > .75) notes.push('Against the light'); else if (m.sun < -.5 && light === 1) notes.push('Golden light'); if (n > 20) notes.push('A whole crowd of them');
-      if (m.size <= 1.05 && size > .5) notes.push(size > .85 ? 'Fills the frame' : 'Good size'); if (sharp > .92) notes.push('Pin sharp'); if (!cut && m.headIn && framing > .88 && size > .5) notes.push('Well composed');
-      return { ok: true, id: m.id, title: m.a.title, score, stars, special, notes, dist: m.dist, ms: +m.size.toFixed(3), parts: { size, framing, clear, sharp, pose } };
+      const notes = []; if (stars === 4 && lacks && !won) notes.push(N('fifth', lacks));
+      if (special && s.special) notes.push(both('special.' + s.id));
+      if (m.size > 1.05) notes.push(N('tight')); else if (size <= .5) notes.push(N('zoom')); // what to do better comes first, the card shows three
+      if (!m.headIn || cut) notes.push(N('cut')); if (sharp < .6) notes.push(still < .7 ? N('blur') : N('focus')); if (clear < .7) notes.push(N('way')); if (pose < .4) notes.push(N('away')); if (m.sun > .75) notes.push(N('against')); else if (m.sun < -.5 && light === 1) notes.push(N(PLACE.morning ? 'clear' : 'golden')); if (n > 20) notes.push(N('crowd'));
+      if (m.size <= 1.05 && size > .5) notes.push(size > .85 ? N('fills') : N('good')); if (sharp > .92) notes.push(N('sharp')); if (!cut && m.headIn && framing > .88 && size > .5) notes.push(N('composed'));
+      return { ok: true, id: m.id, title: nameOf(m.a), score, stars, special, notes, dist: m.dist, ms: +m.size.toFixed(3), parts: { size, framing, clear, sharp, pose } };
     },
   };
 }

@@ -1,7 +1,7 @@
 {
-  "name": "Giants of Tofo",
-  "short_name": "Giants of Tofo",
-  "description": "Hang out of a small aeroplane with a long lens and photograph the whale sharks, mantas, dolphins and people of Tofo, Mozambique, before the sun goes down.",
+  "name": "Giants of Mozambique",
+  "short_name": "Giants",
+  "description": "Hang out of a small aeroplane with a long lens and photograph the dugongs of Vilankulo and the whale sharks of Tofo. In Portuguese and English.",
   "id": "./", "start_url": "./", "scope": "./",
   "display": "fullscreen", "display_override": ["fullscreen", "standalone"], "orientation": "landscape",
   "background_color": "#0c1f2b", "theme_color": "#0c1f2b", "lang": "en", "categories": ["games"],

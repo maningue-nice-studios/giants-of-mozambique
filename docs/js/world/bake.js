@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import { pass, draw, target } from '../render/pass.js';
 import { ll } from '../geo.js';
+import { PLACE } from '../place.js';
 
 const S0 = 4096, GA = 8, NA = 512 + GA * 2, GB = 8, NB = 128 + GB * 2;
 // walls in the sea that no map of the land shows: the breakwaters of scenery/landmarks/sites.js, as lines in metres from the place
@@ -80,7 +81,7 @@ export function createBaker(renderer) {
       float s = length(g.yz + add), ridge = clamp(cav * .5, -1., 1.) * k, stony = smoothstep(.40, .78, s * .62 + sl * .38 + ridge * .10 + (hard - .5) * .26 * here + (noise(w / 95. + 3.) - .5) * .42 + (noise(w / 31. + 8.) - .5) * .22) * uRough;
       vec2 G = (g.yz + add) * mix(1., .72 + .75 * hard * fine_ + .1 * (1. - fine_), stony * here * smoothstep(.35, .7, sl));
       vec3 n = normalize(vec3(-G.x, 1., -G.y)); if (wet > .5) { n = vec3(0., 1., 0.); stony = 0.; cav = 0.; }
-      gl_FragColor = vec4(sign(n.xz) * sqrt(abs(n.xz)) * .5 + .5, stony, clamp(.5 + cav * .30 * k, 0., 1.)); }`, { tH: { value: null }, uN: { value: 1 }, uCell: { value: 8 }, uSize: { value: 1024 }, uRes: { value: 256 }, uRough: { value: 1 }, uAt: { value: new THREE.Vector2() } });
+      gl_FragColor = vec4(sign(n.xz) * sqrt(abs(n.xz)) * .5 + .5, stony, clamp(.5 + cav * .30 * k, 0., 1.)); }`, { tH: { value: null }, uN: { value: 1 }, uCell: { value: 8 }, uSize: { value: 1024 }, uRes: { value: 256 }, uRough: { value: PLACE.soft ? 0 : 1 }, uAt: { value: new THREE.Vector2() } });
   function set(m, nine, far, farUV) { const u = m.uniforms; u.tFar.value = far; u.uFarT.value.set(...farUV); for (const i of NINE) { u['t' + i].value = nine[i] || far; u.uHas.value[i] = nine[i] ? 1 : 0; } }
   function run(m, rt) { const was = renderer.getRenderTarget(); draw(renderer, m, rt); renderer.setRenderTarget(was); }
   return {

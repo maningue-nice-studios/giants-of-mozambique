@@ -1,8 +1,10 @@
 // The flight: a real line along the coast and back, flown by the pilot. The player only decides how fast the coast goes by.
 import * as THREE from 'three';
+import { DATA } from './which.js';
+import { PLACE } from './place.js';
 import { clamp, lerp, damp, smooth, noise2, angleDelta } from './shared.js';
 export async function createFlight() {
-  const R = await (await fetch(new URL('../data/route.json', import.meta.url))).json(), P = R.p, N = P.length, ST = R.step, LEN = (N - 1) * ST, TURN = R.turn[0] * ST;
+  const R = await (await fetch(DATA + 'route.json')).json(), P = R.p, N = P.length, ST = R.step, LEN = (N - 1) * ST, TURN = R.turn[0] * ST;
   const cr = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t), at = i => P[clamp(i, 0, N - 1)];
   function path(s, out = new THREE.Vector3()) { const f = clamp(s, 0, LEN - .01) / ST, i = f | 0, t = f - i, a = at(i - 1), b = at(i), c = at(i + 1), d = at(i + 2); return out.set(cr(a[0], b[0], c[0], d[0], t), cr(a[2], b[2], c[2], d[2], t), cr(a[1], b[1], c[1], d[1], t)); }
   const v0 = new THREE.Vector3(), v1 = new THREE.Vector3();
@@ -11,7 +13,7 @@ export async function createFlight() {
   function nearest(x, z, from = 0, to = LEN) { let best = 0, bd = 1e12; for (let i = Math.max(0, from / ST | 0); i < Math.min(N, to / ST + 1); i++) { const d = (P[i][0] - x) ** 2 + (P[i][1] - z) ** 2; if (d < bd) { bd = d; best = i; } } const s = best * ST, h = headingAt(s), dx = x - P[best][0], dz = z - P[best][1]; return { s, d: Math.sqrt(bd), side: Math.sign(dx * Math.cos(h) - dz * Math.sin(h)) || 1 }; }
   const ROLL = 255, LIFT = 620, STOP = 250; // the run starts at ROLL and leaves the ground at LIFT; home again, she stops STOP metres before the end of the line
   const F = {
-    LEN, TURN, route: P, path, headingAt, nearest, pos: new THREE.Vector3(), heading: 0, bank: 0, pitch: 0, s: 0, speed: 0, warp: 0, hour: 7.9, orbit: null, quat: new THREE.Quaternion(), airborne: false, vel: new THREE.Vector3(),
+    LEN, TURN, route: P, path, headingAt, nearest, pos: new THREE.Vector3(), heading: 0, bank: 0, pitch: 0, s: 0, speed: 0, warp: 0, hour: PLACE.hours[0], orbit: null, quat: new THREE.Quaternion(), airborne: false, vel: new THREE.Vector3(),
     outward: true,
     // want: { slow: something worth looking at is near or the camera is up, hurry: fly on }
     update(dt, t, want) {
@@ -58,7 +60,7 @@ export async function createFlight() {
     F.airborne = F.s > 900 && F.s < LEN - 900; const air = smooth(700, 1500, F.s) * smooth(LEN - 500, LEN - 1500, F.s), b = (noise2(t * .31, 3.3) - .5), p = (noise2(t * .37, 9.1) - .5);
     F.heading += angleDelta(F.heading, h) * (dt ? 1 - Math.exp(-dt * 3) : 1); F.bank = damp(F.bank, clamp(turn * 3.2, -.5, .5) * air + b * .05 * air, 1.4, dt); path(F.s + 80, v1); path(F.s - 20, v0); F.pitch = damp(F.pitch, F.orbit ? .02 : clamp((v1.y - v0.y) / 100, -.12, .16) + p * .03 * air, 1.5, dt);
     base = F.pos.y; F.pos.y += (noise2(t * .23, 1.7) - .5) * 5 * air + (1 - air) * (noise2(t * 9, 4.4) - .5) * Math.min(.05, F.speed * .0016); e.set(F.pitch, F.heading, F.bank); F.quat.setFromEuler(e);
-    if (dt > 0) F.vel.copy(F.pos).sub(was).divideScalar(dt); F.outward = F.s < TURN; F.hour = lerp(7.9, 5.42, Math.pow(F.s / LEN, 1.4)); // the light runs from mid-afternoon to just before sunset, see render/palette.js
+    if (dt > 0) F.vel.copy(F.pos).sub(was).divideScalar(dt); F.outward = F.s < TURN; F.hour = lerp(PLACE.hours[0], PLACE.hours[1], Math.pow(F.s / LEN, PLACE.hours[2])); // see render/palette.js
   }
   F.set(0); F.speed = 0; return F;
 }

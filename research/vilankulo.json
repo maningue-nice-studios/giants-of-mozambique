@@ -1,0 +1,156 @@
+{
+ "about": "What the Vilankulo flight says, and where it comes from. Read again by a Mozambican eye before you trust it.",
+ "animals": [
+  {
+   "id": "dugong",
+   "latin": "Dugong dugon",
+   "facts": "A few hundred left, the last viable population on the coast of East Africa; graze sea grass and move inshore with the rising tide; tides of over 5 m. 2008: 9, 22 and 135 seen on three days of counting from the air, mean group 2.22, one herd of over 70 near Govuro and Inhassoro; most inside the bay, along the sandbanks north and south of Santa Carolina",
+   "sources": [
+    "https://www.africanparks.org/what-49-dugongs-are-teaching-us",
+    "https://www.biofund.org.mz (documents F1599 and 1537965406-Je01-497: aerial survey of 2008)"
+   ]
+  },
+  {
+   "id": "green_turtle",
+   "latin": "Chelonia mydas",
+   "facts": "154 turtles seen from the air in 2008, most of them green; five species in the archipelago",
+   "sources": [
+    "https://www.biofund.org.mz (documents F1599 and 1537965406-Je01-497: aerial survey of 2008)",
+    "https://www.keybiodiversityareas.org/site/factsheet/6688"
+   ]
+  },
+  {
+   "id": "bottlenose_dolphin",
+   "latin": "Tursiops aduncus",
+   "facts": "In the archipelago all year",
+   "sources": [
+    "https://www.keybiodiversityareas.org/site/factsheet/6688"
+   ]
+  },
+  {
+   "id": "humpback_dolphin",
+   "latin": "Sousa plumbea",
+   "facts": "In the archipelago, shallow water close to the shore; endangered",
+   "sources": [
+    "https://www.keybiodiversityareas.org/site/factsheet/6688"
+   ]
+  },
+  {
+   "id": "manta_ray",
+   "latin": "Mobula alfredi",
+   "facts": "Two Mile Reef: rays, turtles, dolphins, now and then a dugong; humpback whales in season",
+   "sources": [
+    "Anantara Bazaruto dive directory",
+    "https://en.wikivoyage.org/wiki/Vilankulo"
+   ]
+  },
+  {
+   "id": "beach_horse",
+   "facts": "Rides along the coast of Vilankulo and on Benguerra",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Vilankulo"
+   ]
+  },
+  {
+   "id": "greater_flamingo",
+   "latin": "Phoenicopterus roseus",
+   "facts": "Hundreds all year on the San Sebastian shallows; about 5400 in June 2002; 883 and 548 in December 2012",
+   "sources": [
+    "https://journals.uct.ac.za/index.php/BO/article/download/254/295/741"
+   ]
+  },
+  {
+   "id": "crab_plover",
+   "latin": "Dromas ardeola",
+   "facts": "Summer, 50 to 250 on the eastern sand spit of San Sebastian; 186 on 2 December 2012; about 360 near Bangue Island on 22 March 2004",
+   "sources": [
+    "https://journals.uct.ac.za/index.php/BO/article/download/254/295/741"
+   ]
+  },
+  {
+   "id": "greater_crested_tern",
+   "latin": "Thalasseus bergii",
+   "facts": "Numbers of global significance for the species in the survey of November and December 2023: over 55 000 coastal birds, a quarter of them terns and gulls",
+   "sources": [
+    "https://www.nisc.co.za/products/abstracts/38672"
+   ]
+  },
+  {
+   "id": "pink_backed_pelican",
+   "latin": "Pelecanus rufescens",
+   "facts": "Usually fewer than five; seven in September 2013. The game shows seven and five",
+   "sources": [
+    "https://journals.uct.ac.za/index.php/BO/article/download/254/295/741"
+   ]
+  },
+  {
+   "id": "crocodile",
+   "facts": "Nile crocodiles live in lakes on the islands. Left out of the game on purpose"
+  },
+  {
+   "id": "whale_shark",
+   "facts": "Not in this flight: no source that puts it reliably inside this route"
+  }
+ ],
+ "places": [
+  {
+   "name": "Vilankulo",
+   "facts": "Named after chief Gamela Vilankulo Mukoke; dhows to the islands; international airport",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Vilankulo"
+   ]
+  },
+  {
+   "name": "Santa Carolina",
+   "facts": "About 3 by 0.5 km, called Paradise Island; hotel by Joaquim Alves from the 1950s, about 250 rooms, empty since after 1975. Outlines of the buildings: OpenStreetMap. The number of floors and the colours in the game are a guess",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Santa_Carolina",
+    "https://travel2unlimited.com/mozambique-santa-carolina-grand-hotel-ruins/"
+   ]
+  },
+  {
+   "name": "Bazaruto lighthouse",
+   "facts": "1913, round concrete tower of 26 m, white buildings, red dome, light 116 m above the sea, out of use since 2007 at the latest",
+   "sources": [
+    "https://ibiblio.org/lighthouse/mozs.htm"
+   ]
+  },
+  {
+   "name": "Dunes of Bazaruto",
+   "facts": "About 90 m high; lakes of fresh water behind them. In the elevation model of this game: up to 94 m",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bazaruto_Archipelago"
+   ]
+  },
+  {
+   "name": "Benguerra",
+   "facts": "11 km long, also called Santo Antonio; ocean beach, horses",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bazaruto_Archipelago",
+    "https://en.wikivoyage.org/wiki/Vilankulo"
+   ]
+  },
+  {
+   "name": "Magaruque",
+   "facts": "Length measured on the map of the game: a little over 2 km",
+   "sources": [
+    "OpenStreetMap"
+   ]
+  },
+  {
+   "name": "Two Mile Reef",
+   "facts": "Reef outside the gap between Bazaruto and Benguerra. Part of it is dry in the satellite picture of 30 July 2026, taken near low water",
+   "sources": [
+    "Anantara Bazaruto dive directory",
+    "Copernicus Sentinel-2"
+   ]
+  },
+  {
+   "name": "Dhow fishing",
+   "facts": "Seine nets of 160 to 500 m worked from dhows, most of it west of Bazaruto",
+   "sources": [
+    "https://www.dugongconservation.org/insights-bazaruto-mozambique-fishers-isabelle-giddy-endangered-wildlife-trust/"
+   ]
+  }
+ ]
+}

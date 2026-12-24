@@ -8,7 +8,7 @@ TYPES = {'webp': 'image/webp', 'json': 'application/json', 'mp3': 'audio/mpeg', 
 def group(p):
     if p.startswith('assets/sound/'): return 'sound'
     if p.startswith('assets/ground/'): return 'ground-large' if '1024' in p else 'ground'
-    if p.startswith('data/'): return 'land' if p.split('/')[1] in ('c', 'x', 'h', 'f') or p.count('/') == 1 else 'towns'
+    if p.startswith('places/') and '/data/' in p: q = p.split('/'); return q[1] + ('-land' if q[3] in ('c', 'x', 'h', 'f') or len(q) == 4 else '-towns')
 SKIP = ('studio.html', 'nature.html', 'scans.html', 'sw.js', '.nojekyll', 'media')
 for d, _, F in sorted(os.walk(ROOT)):
     for f in sorted(F):
@@ -23,7 +23,7 @@ open(OUT + '/pack/index.json', 'w').write('{' + ',\n'.join(json.dumps(k) + ':' +
 SHIM = '''(function start(base) { // hands out the files that lie in the packs
   const real = self.fetch.bind(self), packs = new Map(); let index;
   const pack = g => { if (!packs.has(g)) packs.set(g, real(base + 'pack/' + g + '.bin').then(r => { if (!r.ok) throw new TypeError('Failed to fetch ' + g); return r.arrayBuffer(); }).catch(e => { packs.delete(g); throw e; })); return packs.get(g); };
-  self.fetch = async (url, o) => { const u = String(url?.url || url); if (!u.startsWith(base)) return real(url, o); const p = u.slice(base.length).split('?')[0]; if (!/^(data|assets)\\//.test(p)) return real(url, o);
+  self.fetch = async (url, o) => { const u = String(url?.url || url); if (!u.startsWith(base)) return real(url, o); const p = u.slice(base.length).split('?')[0]; if (!/^(places\\/\\w+\\/data|assets)\\//.test(p)) return real(url, o);
     index ??= real(base + 'pack/index.json').then(r => r.json()); const e = (await index)[p]; if (!e) return real(url, o); const b = await pack(e[0]); return new Response(b.slice(e[1], e[1] + e[2]), { headers: { 'content-type': e[3] } }); };
   self.PACKS = '(' + start + ')(' + JSON.stringify(base) + ');\\n'; // workers made from text start with the same lines
 })(new URL('../', document.currentScript.src).href);
@@ -32,7 +32,8 @@ open(OUT + '/pack/pack.js', 'w').write(SHIM)
 def edit(p, a, b):
     s = open(OUT + '/' + p).read(); assert s.count(a) == 1, (p, a, s.count(a)); open(OUT + '/' + p, 'w').write(s.replace(a, b))
 edit('index.html', '<script type="importmap">', '<script src="pack/pack.js"></script>\n<script type="importmap">')
-edit('index.html', '<title>Giants of Tofo</title>', '<title>Giants of Tofo</title>\n<meta name="claude:search" content="Giants of Tofo, a wildlife photography game that runs in the browser. You ride in a small aeroplane along the real coast of Tofo in Mozambique and photograph whale sharks, manta rays, turtles, dolphins, flamingos, monkeys and dhows with a long lens, filling a notebook. A 3D flight and photo safari game in the manner of Cape of Good Shots.">')
+T = '<title>Giants of Mozambique</title>'
+edit('index.html', T, T + '\n<meta name="claude:search" content="Giants of Mozambique, a wildlife photography game in Portuguese and English that runs in the browser. You ride in a small aeroplane along the real coast of Mozambique, over Vilankulo and the Bazaruto islands or over Tofo, and photograph dugongs, whale sharks, manta rays, turtles, dolphins, flamingos and dhows with a long lens, filling a notebook. A 3D flight and photo safari game in the manner of Cape of Good Shots.">')
 edit('js/scenery/scatter.js', 'new Blob([`${decode}', "new Blob([self.PACKS || '', `${decode}")
 edit('js/world/scans.js', 'new Blob([`${unpack}', "new Blob([self.PACKS || '', `${unpack}")
 shutil.copy(os.path.join(ROOT, '../LICENSE'), OUT + '/LICENSE.txt')

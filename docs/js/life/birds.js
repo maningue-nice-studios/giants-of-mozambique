@@ -1,6 +1,7 @@
 // The birds of the coast and the bay: terns, crab plovers, pelicans, flamingos, and grey-headed gulls everywhere.
 // One loft for head, neck and body, wings of real feathers, all posed in the vertex shader and drawn from one pool per species.
 // The way of building a bird from curves and separate vanes grew out of birdkit.js in Mabamba by soldierinwhite (GPL-3.0).
+import { PLACE } from '../place.js';
 import * as THREE from 'three';
 import { U, quality, rng as makeRng, clamp, lerp, smooth, damp, noise2, angleDelta } from '../shared.js';
 
@@ -89,6 +90,10 @@ function scaled(S, k, o = {}) {
 SPECIES.lesser_crested_tern = scaled(SPECIES.cape_gannet, .55, { tail: { len: .15, mid: .06, col: () => [.80, .81, .82] }, legs: { col: '#1a1a1a' }, eye: { iris: '#120d0a', ring: '#0c0c0d', rw: 1.2 }, more: { hz: 3.9, seed: 21, glow: .06,
   wingCol(f, c) { const t = smooth(.72, 1, f) * .5; return [mix3([.56, .58, .61], [.34, .35, .38], t), W0]; }, flightCol: () => [[.38, .39, .42], [.62, .62, .63]] },
   paint(a, p, h, m) { if (a < .104 - .012 * Math.max(0, h) * (1 - h)) return mix3(srgb('#e8842a'), srgb('#f3a646'), smooth(.05, 0, a)); const white = [.965, .965, .955], cap = smooth(.02, .14, h - .10) * smooth(.112, .118, a) * smooth(.262, .235, a + .02 * (m - .5)); const back = smooth(.05, .22, h - .15) * smooth(.30, .36, a) * smooth(.70, .64, a); return mix3(mix3(white, [.60, .62, .65], back), [.035, .035, .04], cap); } });
+// Greater crested tern: a size larger, darker above, a greenish yellow bill and white between bill and cap
+SPECIES.greater_crested_tern = scaled(SPECIES.cape_gannet, .64, { tail: { len: .17, mid: .07, col: () => [.70, .71, .73] }, legs: { col: '#1a1a1a' }, eye: { iris: '#120d0a', ring: '#0c0c0d', rw: 1.2 }, more: { hz: 3.5, seed: 29, glow: .06,
+  wingCol(f, c) { const t = smooth(.72, 1, f) * .5; return [mix3([.42, .44, .48], [.28, .29, .32], t), W0]; }, flightCol: () => [[.31, .32, .35], [.60, .60, .61]] },
+  paint(a, p, h, m) { if (a < .104 - .012 * Math.max(0, h) * (1 - h)) return mix3(srgb('#d9c22f'), srgb('#e9d968'), smooth(.05, 0, a)); const white = [.965, .965, .955], cap = smooth(.02, .14, h - .10) * smooth(.128, .136, a) * smooth(.262, .235, a + .02 * (m - .5)); const back = smooth(.05, .22, h - .15) * smooth(.30, .36, a) * smooth(.70, .64, a); return mix3(mix3(white, [.46, .48, .52], back), [.035, .035, .04], cap); } });
 // Grey-headed gull: smaller and paler than the big gulls of the south, red bill, grey hood
 SPECIES.grey_headed_gull = scaled(SPECIES.kelp_gull, .77, { tail: {}, legs: { col: '#c2402c' }, eye: { iris: '#e9e2c4', ring: '#c23a26', rw: 1.4 }, more: { hz: 3.5, seed: 23, glow: .05,
   wingCol: (f, c) => [mix3([.42, .44, .47], [.50, .52, .55], c), [.66, .67, .69]], flightCol(f, r, prim) { const tip = prim ? smooth(.55, .62, r) * smooth(.95, .90, r) : 0; return [mix3(prim ? [.62, .63, .65] : [.44, .46, .49], [.03, .03, .035], tip), mix3([.50, .51, .53], [.06, .06, .07], tip)]; } },
@@ -347,13 +352,14 @@ export async function create(ctx) {
     const n = [12, 22, 34][quality.level], hi = 2.1 + 1.2 * Math.random(), lx = (Math.random() - .5) * .5, lz = (Math.random() - .5) * .5; for (let i = 0; i < n; i++) { const k = i / n, v = Math.sqrt(19.6 * hi) * (.10 + .90 * k * (.9 + .2 * Math.random())), a = Math.random() * TAU, o = .14 + .30 * (1 - k); fx.drop(x + Math.cos(a) * .1, 0, z + Math.sin(a) * .1, Math.cos(a) * o + lx * k, v, Math.sin(a) * o + lz * k, .34 + v * .19, .30 - .12 * k, .66 - .26 * k, .40, 9.8, Math.random() * .07); }
     for (let i = 0; i < 7; i++) { const a = Math.random() * TAU; fx.drop(x, .05, z, Math.cos(a) * 1.7, 1.5 + Math.random() * 1.3, Math.sin(a) * 1.7, .6, .12, .4, .5, 9.8); } for (let i = 0; i < 3; i++) fx.drop(x, .3, z, 0, 1.2 + i * .9, 0, 1.6, .3, 1.1, .16, 1.6, .2); fx.mark('foam', x, z, .42, .42, 8, { grow: 2.4, opacity: .42 });
   }
+  const TERN = SITES.tern || 'lesser_crested_tern'; // which of the two dives here
   function terns(place, n, host = null) {
-    const it = flock('lesser_crested_tern', place.x, place.z, { y: 14, n: Math.round(n * Qn), reach: 3600, home: { ...place }, host, wave: 6, waveOn: 0, last: 0, snd: 0,
+    const it = flock(TERN, place.x, place.z, { y: 14, n: Math.round(n * Qn), reach: 3600, home: { ...place }, host, wave: 6, waveOn: 0, last: 0, snd: 0,
       start(t) { for (let i = 0; i < it.n; i++) { const a = r() * TAU, R = 9 + 46 * Math.pow(r(), .9), dir = r() < .82 ? 1 : -1; it.birds.push(bird({ id: r(), R, H: 13 + r() * 17, dir, st: r() < .12 ? 4 : 0, tm: 2 + r() * 8, x: it.home.x + Math.sin(a) * R, z: it.home.z + Math.cos(a) * R, y: 13 + r() * 17, h: a + dir * PI / 2, v: 14, ph: r() * 9, rate: .93 + r() * .14, sc: .96 + r() * .08, down: .5, nx: 0 })); } it.birds.forEach((b, i) => { if (i % 9 === 4) { b.scout = 1; b.st = 0; b.dir = i & 1 ? 1 : -1; b.R = 26 + 30 * r(); } }); it.gate(true); },
       gate(jump) { const o = it.leg = flight.outward ? 1 : 0, q = flight.nearest(it.home.x, it.home.z, o ? 0 : flight.TURN, o ? flight.TURN : flight.LEN), p = flight.path(q.s, V()), k = Math.min(.45, 105 / Math.max(q.d, 1)); it.lane = { x: lerp(p.x, it.home.x, k), y: Math.max(28, p.y - 52), z: lerp(p.z, it.home.z, k) }; if (jump) for (const b of it.birds) if (b.scout) { const a = r() * TAU; b.x = it.lane.x + Math.sin(a) * b.R * 1.5; b.z = it.lane.z + Math.cos(a) * b.R * 1.5; b.y = it.lane.y; b.h = a; } },
       run(dt, t) {
         const hx = it.host ? it.host.center.x : it.home.x, hz = it.host ? it.host.center.z : it.home.z; it.cx = damp(it.cx ?? hx, hx, .12, dt); it.cz = damp(it.cz ?? hz, hz, .12, dt);
-        const S = SPECIES.lesser_crested_tern, near0 = camD(it.cx, it.cz); it.wave -= dt; it.waveOn -= dt; let diving = 0; const feast = it.host?.special && it.waveOn < -6; if (it.wave < 0 || feast) { it.wave = 19 + 9 * Math.random(); it.waveOn = 5.5; for (const b of it.birds) if (b.st === 0) b.nx = Math.random() < .62 ? .1 + 4.6 * Math.random() : 0; }
+        const S = SPECIES[TERN], near0 = camD(it.cx, it.cz); it.wave -= dt; it.waveOn -= dt; let diving = 0; const feast = it.host?.special && it.waveOn < -6; if (it.wave < 0 || feast) { it.wave = 19 + 9 * Math.random(); it.waveOn = 5.5; for (const b of it.birds) if (b.st === 0) b.nx = Math.random() < .62 ? .1 + 4.6 * Math.random() : 0; }
         it.last -= dt; if (it.last < 0) { it.last = .5 + 1.3 * Math.random(); const b = it.birds[Math.random() * it.birds.length | 0]; if (b.st === 0 && !b.nx) b.nx = .05; }
         if (it.leg !== (flight.outward ? 1 : 0)) it.gate(near0 > 1800); it.snd -= dt; const near = camD(it.cx, it.cz);
         for (const b of it.birds) {
@@ -433,7 +439,7 @@ export async function create(ctx) {
   // ================= flights on the move =================
   // Small parties going the same way as the aeroplane, a little below it and off to one side. They are slower, so we draw level, look, and leave them behind.
   const TRAVEL = { // v m/s, spacing behind and beside the next bird, share of birds on the long arm, flap: strength; glide: how much they coast
-    lesser_crested_tern: { v: 17, back: 2.7, lat: 1.1, long: .8, amp: .5, coast: .52, cry: 'gull' }, pink_backed_pelican: { v: 15, back: 2.6, lat: 1.9, long: .5, amp: .42, cry: 'pelican' },
+    lesser_crested_tern: { v: 17, back: 2.7, lat: 1.1, long: .8, amp: .5, coast: .52, cry: 'gull' }, greater_crested_tern: { v: 17, back: 3.1, lat: 1.3, long: .8, amp: .5, coast: .52, cry: 'gull' }, pink_backed_pelican: { v: 15, back: 2.6, lat: 1.9, long: .5, amp: .42, cry: 'pelican' },
     greater_flamingo: { v: 16.5, back: 1.75, lat: 1.0, long: .7, amp: .42, coast: .8, cry: 'flamingo' } };
   const HN = 128, lane = { x: 0, y: 0, z: 0, h: 0 }, hs = [0, 0, 0, 0, 0];
   function passing(id, [km, off, below, n]) {
@@ -455,7 +461,7 @@ export async function create(ctx) {
           const lat = b.lat + w * 1.5; b.x = hs[0] - Math.cos(hs[3]) * lat; b.z = hs[2] + Math.sin(hs[3]) * lat; b.y = hs[1] + b.jy + w2 * 1.8; b.h = hs[3] + w * .05; b.ro = bankFor(T.v, hs[4]) + w * .16; b.pi = .02 + w2 * .05;
           if (id === 'pink_backed_pelican') { const fl = beatT - b.k * .5, on = fl > 0 && fl < 5.5; flapping += on ? 1 : 0; b.dih = damp(b.dih, on ? .05 : .085, 2, dt); b.amp = damp(b.amp, on ? T.amp : .012, on ? 3 : 2.2, dt); b.ph += dt * TAU * S.hz * b.rate; }
           else beat(b, S, dt, t, noise2(t * .45 + b.id * 63, b.k * .3) > T.coast ? 0 : 1, T.amp);
-          if (id === 'lesser_crested_tern') { b.down = damp(b.down, .3, 2, dt); b.tuck = .06; } }
+          if (id.endsWith('_tern')) { b.down = damp(b.down, .3, 2, dt); b.tuck = .06; } }
         middle(it); if (id === 'pink_backed_pelican') it.special = flapping < it.n * .25;
         if (camD(it.center.x, it.center.z) < 600) voice(it, T.cry, it.center.x, it.center.y, it.center.z, .35, 7);
       } }); return it;
@@ -464,7 +470,7 @@ export async function create(ctx) {
   // ================= grey-headed gulls: ambient, not in the notebook =================
   const gullS = SPECIES.grey_headed_gull, gulls = [], newGull = (o) => { const b = bird({ id: r(), ph: r() * 9, rate: .92 + .16 * r(), sc: .93 + .13 * r(), dir: r() < .5 ? 1 : -1, v: 11.5, ...o }); gulls.push(b); return b; };
   // places where they always hang about
-  const haunts = [[20.6, 190, 14], [23.4, 120, 9], [28.3, 180, 12], [31.6, 160, 14], [47.6, 560, 10], [86.6, -40, 8], [103.4, 320, 12]].map(([km, off, n]) => ({ ...spot(km, off), n: Math.round(n * Math.max(.5, Qn)), birds: null, quiet: 3 }));
+  const haunts = SITES.gulls.map(([km, off, n]) => ({ ...spot(km, off), n: Math.round(n * Math.max(.5, Qn)), birds: null, quiet: 3 }));
   const FISHING = new Set(['skiboat', 'dhow', 'canoe']), boats = new Map(), strays = [], escort = { next: 22, on: 0, birds: [], quiet: 0 }, far = V(), fwd = V(), right = V(); let scan = 0, strayT = 0;
   function runGulls(dt, t, env) {
     const P = pools.grey_headed_gull; if (!P.ready()) return; const fly = flight.airborne !== false && flight.s > 14000 && flight.s < flight.LEN - 14000;
@@ -513,18 +519,7 @@ export async function create(ctx) {
 
 // ------------------------------------------------------------------ places ------------------------------------------------------------------
 // measured from the line of flight, because what counts is how near we pass: [km along the route (over 32: on the way home), metres to the right of it (- left), number]
-const SITES = {
-  plunges: [[21.4, 330, 22], [26.3, 640, 14], [36.6, 240, 20], [43.2, 250, 22], [52.4, 230, 16], [60.8, 240, 18]],
-  // the sandy inner shore of the Barra spit, the islands and the shore of the bay
-  plovers: [[31.55, -330, 9], [94.15, -235, 12], [100.1, 330, 8]],
-  pelicans: [[29.7, -240, 12, { y: 112, ax: 45, az: 35 }], [88.6, 250, 14, { y: 108, dir: -1, ax: 45, az: 35 }], [98.1, -260, 9, { y: 130, ax: 45, az: 35 }]],
-  flamingos: [[89.5, -230, 130, { rx: 46, rz: 24, la: 85, lb: 110 }], [92.5, 210, 170, { rx: 46, rz: 24, la: 85, lb: 110 }], [97.2, 230, 60, { rx: 30, rz: 14, la: 60, lb: 110 }]],
-  passing: { // [km, metres right, metres below us, number]
-    lesser_crested_tern: [[24.2, 80, 44, 7], [41.2, 85, 40, 9], [57.5, 85, 40, 8]],
-    pink_backed_pelican: [[28.9, -140, 38, 8], [87.4, 140, 40, 9]],
-    greater_flamingo: [[90.8, 120, 50, 15], [95.6, 120, 46, 11]],
-  },
-};
+const SITES = PLACE.birds;
 
 // ------------------------------------------------------------------ for the studio ------------------------------------------------------------------
 // studio.html?m=life/birds&model=lesser_crested_tern&act=fly|glide|dive|float|stand|feed|walk|dance|poses|mid|lo

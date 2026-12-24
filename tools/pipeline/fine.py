@@ -1,7 +1,7 @@
 # 8 m heights and objects for each 1024 m tile near the coast; the far sheet; the index
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import cells as C; from cells import *
 S1=1024
-B=osm['build']; BC=np.array([np.mean(b[4],0) for b in B]); 
+B=osm['build']; BANK=pickle.load(open('out/banks.pkl','rb')) if os.path.exists('out/banks.pkl') else []; BKT=STRtree(BANK); BC=np.array([np.mean(b[4],0) for b in B]); 
 from collections import defaultdict
 BY=defaultdict(list)
 for n,(x,z) in enumerate(BC): BY[int(x//S1),int(z//S1)].append(n)
@@ -21,6 +21,8 @@ def fine(a):
     r=np.random.default_rng((i+500)*7919+j+500); rough=ni.gaussian_filter(r.normal(size=h.shape),.7)*2.2+ni.gaussian_filter(r.normal(size=h.shape),2)*5
     cliff=np.maximum(h,1.2+2.2*sm(0,30,s))*sm(-2,16,s)+rough*rock*sm(0,14,s)*sm(90,40,s)*.8; beach=np.minimum(np.maximum(h,.4),.25+s*.055); b=sand*sm(130,70,s)
     h=np.where(L>0,np.maximum(cliff*(1-b)+beach*b,.25),0); _lh=lakeh(x0,z0,129,8.); h=np.where((K>0)&(L>0),np.where(_lh>=0,_lh,dem(gx,gz).clip(0)),h); q_=ni.maximum_filter(_lh,5); h=np.where((K<1)&(L>0)&(q_>=0)&(q_<7),np.maximum(h,q_+.15),h)
+    if BANK: # a bank at low water is flat and barely dry, with long low swells of sand
+        k=ras(BKT,BANK,X,Z,N,2)[np.ix_(c,c)]>0; h=np.where(k,.22+.38*sm(0,70,s)+.12*np.sin(gx/37.+np.sin(gz/61.))*sm(10,60,s),h)
     open(f'{OUT}/f/{i}_{j}.bin','wb').write(gzip.compress(np.diff(np.r_[0,(h*10).round().astype('i4').ravel()]).astype('i2').tobytes(),9))
     out=[]
     for n in BY.get((i,j),[]):

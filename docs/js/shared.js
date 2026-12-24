@@ -1,6 +1,7 @@
 // Values every module may read. Only main.js and render.js write to them.
 // Grown from shared.js in Mabamba by soldierinwhite (GPL-3.0).
 import * as THREE from 'three';
+import { ID } from './which.js';
 Math.hypot = (a = 0, b = 0, c = 0, d = 0) => Math.sqrt(a * a + b * b + c * c + d * d); // V8's own is several times slower
 
 export const U = {                        // shared uniforms: reference these objects directly in materials
@@ -18,8 +19,8 @@ export const U = {                        // shared uniforms: reference these ob
   uPixel:    { value: .001 },             // angle of one pixel (radians): size on the ground = uPixel * distance
   uSwell:    { value: 1 },                // height of the sea state, about 0.6..1.4
 };
-// December, or August with the humpback whales. Chosen in the notebook's settings, read once when the page loads. ?season=winter for tests.
-export const SEASON = { winter: (() => { try { return (new URLSearchParams(location.search).get('season') || localStorage.getItem('tofo-season')) === 'winter'; } catch { return false; } })() };
+// Tofo only: December, or August with the humpback whales. Chosen in the notebook's settings, read once when the page loads. ?season=winter for tests.
+export const SEASON = { winter: ID === 'tofo' && (() => { try { return (new URLSearchParams(location.search).get('season') || localStorage.getItem('tofo-season')) === 'winter'; } catch { return false; } })() };
 export const quality = { level: 2 };      // 0 low, 1 medium, 2 high. Set before modules are created.
 
 export function rng(seed = 1) {

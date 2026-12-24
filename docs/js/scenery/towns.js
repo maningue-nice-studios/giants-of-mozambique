@@ -1,6 +1,7 @@
 // The towns round Tofo: every mapped roof becomes a house. Footprints: OpenStreetMap (data/o) and, where that has none,
 // Microsoft Global ML Building Footprints (data/m, ODbL). Roofs take their colour from the aerial photograph under them.
 // Also creates scatter.js (palms, trees, bushes, rocks, cars), which wants to know where the houses stand.
+import { PLACE } from '../place.js';
 import * as THREE from 'three';
 import { U, quality, clamp, hash2 } from '../shared.js';
 import { FOG_GLSL } from '../render/fog.js';
@@ -211,7 +212,7 @@ export async function create(ctx) {
   let sinks = [];
   function* build(t) {
     const K = sinks.pop() || new Sink(); K.nv = K.ni[0] = K.ni[1] = 0; const X = t.i * S, Z = t.j * S, first = [new Uint32Array(NB * NB + 1), new Uint32Array(NB * NB + 1)]; let blk = 0, lo = 1e9, hi = -1e9;
-    const town = X < -5500 && Z > -500 && Z < 6500 ? 1 : 0; // Inhambane: old tiled roofs, walls round the yards
+    const q = PLACE.oldTown, town = q && X >= q[0] && X < q[1] && Z > q[2] && Z < q[3] ? 1 : 0; // old tiled roofs, walls round the yards
     const grade = new Array(4); let done = 0;
     for (const h of t.houses) {
       while (blk < h.block) { blk++; first[0][blk] = K.ni[0]; first[1][blk] = K.ni[1]; }

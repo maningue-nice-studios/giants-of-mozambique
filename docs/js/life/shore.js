@@ -1,4 +1,5 @@
 // Life at the water's edge: the riding horses on the beach, and the vervet monkeys of the dune forest.
+import { PLACE } from '../place.js';
 import * as THREE from 'three';
 import { clamp, lerp, smooth, noise2, angleDelta, rng as seeded, U } from '../shared.js';
 import { species } from './shoremodels.js';
@@ -65,9 +66,9 @@ export async function create(ctx) {
         carry.forEach((c, j) => { const p = G[c.k], o = c.k * 16, S_ = sin(p.hd), C_ = cos(p.hd), sat = p.act === 'sit', up = sat ? 0 : .60 * p.sc, f = (sat ? .30 : -.16) * p.sc, a = sat ? c.side * .10 * p.sc : 0; C.put(n + j, C.M[o + 12] + S_ * f + C_ * a, C.M[o + 13] + up, C.M[o + 14] + C_ * f - S_ * a, p.hd + (sat ? PI + c.side * .5 : c.side * .15), c.sc); });
         it.special = chase > .6; if (!it.who) { it.who = [C, 0]; aimed(s, it, C, 0, .3); it.center.set(s.x + C.M[12], C.M[13] + .3, s.z + C.M[14]); } vo(t, s); }); }; }
   const spot = (km, off) => { const p = flight.path(km * 1000, new THREE.Vector3()), h = flight.headingAt(km * 1000, 100); return { x: p.x + cos(h) * off, z: p.z - sin(h) * off }; };
-  troop({ x: 9482, z: 420 }, [9, 14, 18][L], 'Vervet monkeys behind Tofo beach'); troop({ x: 8430, z: -4309 }, [7, 10, 14][L]); troop({ x: 5119, z: -7041 }, [7, 10, 13][L]);
+  for (const [x, z, n, title] of PLACE.monkeys || []) troop({ x, z }, n[L], title);
   const ride = (km, off, n, title) => { const line = Array.from({ length: 7 }, (_, i) => { const p = spot(km - .15 + i * .05, off); return [p.x, p.z]; }); band(line[3][0], line[3][1], line, n, title); };
-  ride(22.75, 75, [4, 5, 6][L]); ride(30.1, 215, [4, 5, 6][L], 'Horses on Barra beach');
+  for (const [km, off, n, title] of PLACE.horses || []) ride(km, off, n[L], title);
 
   let frame = 0;
   return { items, sites, update(dt, t, env) { frame++; const c = camera.position; if (work(L ? 5 : 4)) frame = 0;

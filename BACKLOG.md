@@ -1,18 +1,16 @@
 # Backlog
 
-Ideas for later. None of this is in version one, which is photographs only, at Tofo.
+Ideas for later. None of this is in the game yet.
 
-## A second place to fly over: Maputo Bay
+## The next flights: Maputo to Inhaca, and Bilene
 
-The same kind of flight over Maputo Bay, chosen from the title page.
+What each needs: a file in `tools/pipeline/places/`, its satellite pictures, a list of animals with sources in `research/`, its landmarks, and its words in both languages. How the parts fit: ARCHITECTURE.md, "One game, several flights".
 
-What is already in one place, so a second one can be added beside it:
+## Vilankulo, still to come
 
-- the origin and the size of the mapped square: `docs/js/geo.js` and `tools/pipeline/common.py`
-- the ground, the sea and the line of flight: everything in `docs/data/`, written by `tools/pipeline/`
-- where the animals are: the `SITES` lists in `docs/js/life/*.js`, given as kilometres along the line and metres to the side
-
-What would still have to be done: its own list of animals with sources, its own landmarks and towns, the season and the light for that latitude, and a choice of place on the title page.
+- Let a Mozambican reader go through every Portuguese line, above all the names of the animals and how Tia Celeste talks.
+- Women gathering shellfish at low tide: only with a source for Vilankulo itself.
+- The satellite picture is from July, the flight is in December.
 
 ## Version two: helping animals, at sea and on land
 

@@ -1,6 +1,6 @@
-# How Giants of Tofo works
+# How Giants of Mozambique works
 
-A web page that draws the real coast of Tofo in 3D, flies you along it, and judges the pictures you take. It is all static files: no server, no build step, no accounts. Read this first, then `docs/js/main.js`, which wires everything together.
+A web page that draws the real coast of Mozambique in 3D, flies you along it, and judges the pictures you take. It is all static files: no server, no build step, no accounts. Read this first, then `docs/js/main.js`, which wires everything together.
 
 ![How the parts fit together](architecture/how-it-works.png)
 
@@ -13,12 +13,26 @@ A web page that draws the real coast of Tofo in 3D, flies you along it, and judg
 5. **You press the button.** `player.js` calls `shutter()` in `main.js`. It copies the picture off the screen as a 1080 by 720 JPEG and asks `photo.js` to judge it.
 6. **The picture is kept.** Every frame goes on the camera roll. If it shows a subject and beats your best one, it also goes in the notebook.
 
+## One game, several flights
+
+`which.js` decides which flight this is: `?place=` in the address, else the last one chosen, else the first in its list. Everything that belongs to one flight is in `docs/places/<name>/`:
+
+| File | What is in it |
+|---|---|
+| `place.js` | origin, light, the list for the notebook, where the animals are, the pilot's places |
+| `people.js` | who is on the beaches and in the boats |
+| `sites.js`, `airfield.js` | the landmarks and the airport |
+| `en.js`, `pt.js` | its words, with the same keys in both |
+| `data/` | its map, see below |
+
+`i18n.js` puts these words on top of the shared ones in `js/text/`. What the pilot says travels as a pair, `{ en, pt }`, so that a caption can be turned over with one tap. `store.js` keeps a notebook for each flight. To add a flight: a file in `tools/pipeline/places/`, run the pipeline with `PLACE=<name>`, make the folder above, and add the name to `FLIGHTS` in `which.js`, with three lines for the title page under `flights` in `js/text/`.
+
 ## The parts
 
 | Part | Files in `docs/js` | What it does |
 |---|---|---|
 | Conductor | `main.js` | starts everything, owns the clock, the modes and the saved state |
-| Flight | `flight.js` | moves the plane along `data/route.json`, one point every 100 m, and flies the circles |
+| Flight | `flight.js` | moves the plane along `route.json`, one point every 100 m, and flies the circles |
 | You | `player.js` | mouse, keys and touch; where you look, the zoom, the raised camera |
 | Judge | `photo.js` | what is in the frame, the focus, the stars |
 | Pilot | `pilot.js` | what Tia Celeste says, the place names, the hints |
@@ -55,29 +69,30 @@ A module that throws an error is switched off and the flight goes on, so look in
 
 ## Where the map comes from
 
-The game only reads finished files from `docs/data`. World units are metres: x east, y up, z south, with the origin just west of Tofo (`geo.js`).
+The game only reads finished files from `docs/places/<name>/data`. World units are metres: x east, y up, z south, with an origin of its own for each flight (`origin` in `place.js`).
 
-| In `docs/data` | What it is |
+| In `data` | What it is |
 |---|---|
 | `route.json`, `index.json` | the line of flight; the list of tiles that exist |
 | `c`, `x`, `h` | tiles 4096 m wide: satellite colour, distance to the shore and kind of ground, heights |
 | `f`, `o`, `g` | tiles 1024 m wide: finer heights, houses, roads and gardens |
 | `m`, `far.*`, `farx.webp` | tarred roads for the cars; one coarse sheet out to the horizon |
 
-They were made once by the Python scripts in `tools/pipeline`, in this order:
+They were made once by the Python scripts in `tools/pipeline`, in this order, with `PLACE` set to the name of the flight:
 
 1. `overture.py` reads coast, water, roads and buildings (OpenStreetMap and others).
 2. `land.py` works out what is land and how far everything is from the shore.
 3. `route.py` draws the line of flight along that shore.
 4. `cells.py` makes the large tiles from Sentinel-2 colour and Copernicus heights.
 5. `fine.py`, `ground.py` and `roads.py` make the small tiles, the horizon sheet and the roads.
-6. `bay.py` marks Inhambane Bay as sheltered water.
+6. `clouds.py` takes clouds off the open sea of the horizon sheet (only where the place asks for it).
+7. `bay.py` marks the bays as sheltered water. Run it again after `cells.py`.
 
 `scans.py`, `nature.py` and `palm.py` made the ground, plants and rocks in `docs/assets`. The raw downloads (`raw/`) are not in this repository, so running the pipeline again means fetching them first.
 
 ## How animals are placed
 
-By hand, and nearly all relative to the flight. The files in `life/` hold places such as `{ km: 16.4, right: 330 }`: 16.4 km along the line and 330 m to the right of it, or to the left if negative. Only the monkeys, the beaches and the landmarks are given in world metres. Up to about km 32 is the way out, just inside the beach. After that she flies back outside the surf and home across the bay. Movement is code with some chance in it, so no two flights are quite the same.
+By hand, and nearly all relative to the flight. `place.js` holds places such as `{ km: 16.4, right: 330 }`: 16.4 km along the line and 330 m to the right of it, or to the left if negative. Only the monkeys, the beaches and the landmarks are given in world metres. Every line goes out and comes home, with the coast in the right-hand window for as much of it as possible. Movement is code with some chance in it, so no two flights are quite the same.
 
 ## How a photo is recognised
 
@@ -101,7 +116,7 @@ In the browser, in an IndexedDB database called `giants-of-tofo`. `state` holds 
 2. `life/fish.js`: add its shape and skin to `K`, a function that moves it (copy `turtles`, the simplest), its places to `SITES`, and the pair to the list in `create()`.
 3. `life/fish.js`: add a sentence for it to `LINES`. This one is required: without it the file's own update fails when the animal comes near, and is switched off.
 4. `pilot.js`: add its short call to `COLD`, or she will never point it out.
-5. `data/facts.json` and `research/wildlife.json`: a fact for the notebook, and where it came from.
+5. `data/facts.json` and `research/tofo-wildlife.json`: a fact for the notebook, and where it came from.
 
 Look at the model alone at `/docs/studio.html?m=life/fish&model=whale_shark&dist=20&water=1`, and at a spot on the route at `/docs/index.html?dev&s=16&look=-90,-18&fov=20`. There `s` is kilometres and `look` is degrees from the nose, right being negative.
 

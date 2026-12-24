@@ -1,9 +1,9 @@
 // After sw.js in Mabamba by soldierinwhite (GPL-3.0).
 // Lets the installed game start without a connection. Our own files: newest from the network, the stored copy when offline.
-const STORE = 'giants-of-tofo-1', LIBS = [];
+const STORE = 'giants-of-mozambique-1', LIBS = [];
 const ours = u => u.origin === location.origin && u.href.startsWith(registration.scope), wanted = u => ours(u) || LIBS.includes(u.hostname);
 addEventListener('install', () => skipWaiting());
-addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('giants-of-tofo-') && k !== STORE) await caches.delete(k); await clients.claim(); })()));
+addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('giants-of-mozambique-') && k !== STORE) await caches.delete(k); await clients.claim(); })()));
 const stored = async r => (await caches.open(STORE)).match(r, { ignoreVary: true });
 const keep = async (r, res) => { if (res.ok) await (await caches.open(STORE)).put(r, res); };
 const CODE = /(\/|\.(html|js|css|json|webmanifest))$/; // asked for afresh each time, past the browser's own cache: old and new files must never meet

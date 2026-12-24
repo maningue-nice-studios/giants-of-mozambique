@@ -32,6 +32,6 @@ for r in rows('segment'):
 t=pq.read_table('raw/ov_building.parquet',columns=['geometry','class','subtype','height','num_floors']); G=t['geometry'].to_pylist(); C=t['class'].to_pylist(); S=t['subtype'].to_pylist(); H=t['height'].to_pylist(); F=t['num_floors'].to_pylist()
 for i in range(len(G)):
     g=wkb.loads(G[i]); b=g.bounds
-    if not(35.30<b[0]<35.62 and -24.20<b[1]<-23.70): continue
+    if not(D.HOUSES[0]<b[0]<D.HOUSES[2] and D.HOUSES[1]<b[1]<D.HOUSES[3]): continue
     for p in polys(tr(g)): o['build'].append((C[i] or S[i] or '',str(F[i] or ''),str(H[i] or ''),'',[(round(x,2),round(z,2)) for x,z in p.exterior.coords]))
 pickle.dump(o,open('out/osm.pkl','wb')); print({k:len(v) for k,v in o.items()})

@@ -1,5 +1,6 @@
 // The ground as a photograph sees it. The satellite says roughly what colour and what kind of ground lies where; the relief made in bake.js says how it
 // is cut; the scanned surfaces of scans.js say what it is made of. Used by surface.js, which adds the air and the sea.
+import { PLACE } from '../place.js';
 export const LAYERS = [ // which scans each quality level loads
   ['sandDry', 'slabs', 'boulders', 'scrub', 'soil', 'rockWorn'],
   ['sandDry', 'sandSmooth', 'sandFine', 'slabs', 'boulders', 'crags', 'cliff', 'scrub', 'soil', 'stubble', 'rockWorn', 'rockFine', 'asphalt'],
@@ -41,7 +42,8 @@ Land landAt(vec3 sat, vec4 aux, float s, float px, float k0, float k1, vec4 g1, 
   vec3 aR = mix(vec3(.205, .195, .180), vec3(.262, .205, .145), smoothstep(.50, .74, bed.r * .7 + m2.g * .25 + g1.r * .2)) * mix(1., .62, smoothstep(.40, .30, bed.a)) * mix(.72, 1.2, smoothstep(.08, .3, lb)) * mix(.72, 1.22, clamp(cut * 1.3 - .15 + (g1.a - .45) * .5, 0., 1.)); aR = mix(aR, aR * vec3(1.04, .99, .90) * .85, shore);
   // scans. Far away they fade to nothing by themselves
   Scan S = Scan(vec3(1.), vec2(0.), 1.); float push = 0.;
-  if (veg + soil * .5 > .03) { Scan a = Scan(vec3(1.), vec2(0.), 1.), b = ground(G_scrub, p, dPx, dPy); float stones = smoothstep(.985, .93, N.y + (m2.a - .45) * .12); if (stones > .02) a = scanFade(ground(G_boulders, p, dPx, dPy), stones);
+  if (veg + soil * .5 > .03) { Scan a = Scan(vec3(1.), vec2(0.), 1.), b = ground(G_scrub, p, dPx, dPy); float stones = ${PLACE.soft ? '0.' : 'smoothstep(.985, .93, N.y + (m2.a - .45) * .12)'}; // dunes have none
+     if (stones > .02) a = scanFade(ground(G_boulders, p, dPx, dPy), stones);
     #if LEVEL > 0
     float w = smoothstep(.4, .6, m1.g * .4 + m2.a * .6) * steep; if (w > .02) a = scanMix(a, ground(G_crags, p, dPx, dPy), w);
     #endif

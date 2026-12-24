@@ -1,0 +1,77 @@
+// Todas as palavras que os voos têm em comum, em português. As mesmas chaves, pela mesma ordem, estão em en.js. As palavras de cada voo: places/<nome>/pt.js.
+// Escreve-se como se escreve em Moçambique: acção, direcção, óptimo. A Tia Celeste trata toda a gente por tu.
+const CLOCK = ['Às doze horas', 'À uma hora', 'Às duas horas', 'Às três horas', 'Às quatro horas', 'Às cinco horas', 'Às seis horas', 'Às sete horas', 'Às oito horas', 'Às nove horas', 'Às dez horas', 'Às onze horas'];
+export default {
+  game: 'Gigantes de Moçambique', brand: ['Gigantes', 'de Moçambique'],
+  lang: 'Língua', other: 'In English',
+  flights: {
+    where: 'Onde vamos voar hoje?',
+    vilankulo: { name: 'Vilankulo', sub: 'Bazaruto e a baía, fim da manhã, maré baixa', lead: 'Água turquesa, bancos de areia branca e uma janela aberta. Algures nas ervas marinhas há dugongos. Encontra-os.' },
+    tofo: { name: 'Tofo', sub: 'Inhambane, os recifes e a baía, fim da tarde', lead: 'Uma janela aberta, uma teleobjectiva e o mar do Tofo ao sol do fim da tarde. Encontra o tubarão-baleia.' },
+    soon: 'A seguir: de Maputo a Inhaca, e Bilene',
+  },
+  fail: { card: 'A placa gráfica deixou-nos ficar mal. O teu caderno está a salvo. Recarrega a página para continuar.', webgl: 'Este jogo precisa de WebGL 2. Activa a aceleração por hardware no navegador, ou experimenta outro navegador.', load: 'Alguma coisa correu mal ao carregar. Recarrega a página para tentar outra vez.' },
+  load: { oil: 'A ver o óleo', map: 'A abrir o mapa', wind: 'À espera que o vento acalme', offline: 'Sem ligação. À espera que volte', slow: 'A rede hoje está lenta. Ainda a carregar',
+    steps: ['À escuta das baleias', 'A espreitar as ervas marinhas', 'A selar os cavalos', 'À escuta dos garajaus', 'A acender o farol', 'A varrer as folhas de coqueiro', 'A içar as velas', 'A embrulhar a castanha de caju'] },
+  ui: {
+    code: 'EN', backcode: 'PT', swap: 'Switch to English', // on the language button: what it changes to
+    title: 'Título', takeoff: 'Descolar', flyon: 'Seguir viagem', notebook: 'Caderno', ask: 'Perguntar', circle: 'Dar uma volta aqui', camera: 'Câmara', shoot: 'Tirar a fotografia', stars: n => `${n} de 5 estrelas`,
+    tap: 'Toca para ler isto em inglês', pilot: 'Tia Celeste', frames: n => `${n} foto${n === 1 ? '' : 's'}`,
+    keys: { mouse: 'Rato', wheel: 'Roda', click: 'Clique', space: 'Espaço', look: 'Olhar à volta', raise: 'Levantar a câmara', fly: 'Manter para seguir viagem', circle: 'Dar uma volta aqui', ask: 'Perguntar à Tia Celeste', notebook: 'Caderno', lang: 'As últimas palavras dela em inglês', zoom: 'Aproximar', shoot: 'Tirar a fotografia; manter para várias', steady: 'Segurar com firmeza', lower: 'Baixar a câmara' },
+    yours: 'A tua fotografia', secret: 'Um segredo', isnew: 'Novo no caderno', learn: 'Em inglês',
+    tabs: { sheet: 'Caderno', map: 'Mapa', roll: 'Rolo', set: 'Definições', about: 'Créditos' }, close: 'Fechar', closebook: 'Fechar o caderno', save: 'Guardar a fotografia', saveit: 'Guardar', remove: 'Apagar', open: n => `Abrir ${n || 'a fotografia'}`,
+    of: (a, b) => `${a} de ${b}`, best: s => `Melhor momento: ${s[0].toLowerCase() + s.slice(1)}`, winter: 'Está cá de Junho a Outubro. Voa em Agosto para a procurar: Definições, Época', points: (n, clock, place) => `${n} pontos, às ${clock}${place ? '. Lugar: ' + place : ''}.`,
+    others: n => `Do voo de ${n}`,
+    pickplace: 'Escolhe um lugar para voar já para lá.', nomap: 'O mapa abre-se quando estivermos no ar.', again: n => `${n}. Toca outra vez para voar para lá.`, flyto: n => 'Voar para: ' + n, first: 'Primeira passagem', here: 'Voar para lá', second: 'Segunda passagem',
+    roll: 'As últimas sessenta fotografias, guardadas só neste navegador.', nofilm: 'Ainda não há fotografias. Levanta a câmara e carrega no botão.', coast: 'A costa', taken: (clock, place, mm) => `Às ${clock}, ${mm} mm.${place ? ' Lugar: ' + place + '.' : ''}`,
+    quality: 'Qualidade da imagem', q: { auto: 'Automática', low: 'Leve', medium: 'Média', high: 'Total' }, qhelp: 'A automática escolhe um nível e alivia se o aparelho estiver com dificuldades. A mudança só se nota depois de recarregar a página.',
+    sound: 'Som', on: 'Ligado', off: 'Desligado', season: 'Época', december: 'Dezembro', august: 'Agosto', shelp: 'As baleias-corcunda passam pelo Tofo de Junho a Outubro. Em Agosto podes procurá-las. O jogo carrega outra vez e o teu caderno fica.',
+    flight: 'Voo', fhelp: 'O jogo carrega outra vez sobre a outra costa. Cada voo tem o seu caderno.',
+    pace: 'Ritmo', p: { easy: 'Sem pressa', normal: 'Normal', quick: 'Rápido' }, phelp: 'A velocidade a que passam os pedaços vazios da costa. Ela abranda sempre que há alguma coisa para ver.',
+    looking: 'Olhar à volta', slowly: 'Devagar', normal: 'Normal', fast: 'Depressa', shake: 'Tremor das mãos', natural: 'Natural', steadier: 'Mais firme',
+    newflight: n => 'Novo voo. Partida: ' + n, wipe: 'Começar um caderno novo', sure: 'Apagar mesmo os cadernos de todos os voos e o rolo?',
+    contact: 'Folha com as tuas melhores fotografias', sheet: (loop, day, a, b) => `${loop}, ${day}. ${a} de ${b} no caderno.`,
+    verdict: ['Amanhã a costa ainda cá está.', 'Nada mau para um depósito de combustível.', 'Já levei profissionais que trouxeram menos.', 'Isso já não é um caderno, é um livro.', 'Tens a costa inteira.'],
+    down: 'Em terra, sãos e salvos', sum: (stars, frames) => `${stars} estrela${stars === 1 ? '' : 's'} em ${frames} fotografia${frames === 1 ? '' : 's'}.`, flyagain: 'Voar outra vez', savesheet: 'Guardar a folha',
+  },
+  kinds: { ocean: 'Na água', shore: 'À beira-mar', birds: 'No ar', places: 'Lugares', people: 'Pessoas', secret: 'Ninguém vai acreditar em ti' },
+  team: { manager: 'Gestor da Equipa', designer: 'Líder do Design do Jogo', tester: 'Líder de Testes' },
+  about: {
+    team: 'A equipa', studio: 'Maningue Nice Studios', built: 'Sobre que foi construído',
+    p: ['Construído sobre [Cape of Good Shots](cape), de karischoonbee, o mesmo voo ao longo da costa sul de África: o avião, a luz, o mar e a maneira de jogar vêm de lá. Esse jogo assenta em [Mabamba](mabamba), um safari fotográfico de canoa de soldierinwhite, onde nasceram o motor gráfico, a luz e a avaliação das fotografias. Este jogo cresceu a partir de [Giants of Tofo](tofo), o seu primeiro voo. Todos são software livre, com a licença GNU General Public License, versão 3. [Código-fonte e licença](code)',
+      'Feito com o Claude Code. Desenhado com three.js (MIT). Chão, plantas e pedras: digitalizações da Poly Haven (CC0); o coqueiro foi modelado para este jogo. Letras: Big Shoulders Display e Instrument Sans (SIL OFL).',
+      'O avião, o vento, o mar e a maior parte das aves são gravações reais, cortadas e filtradas por karischoonbee para Cape of Good Shots. Avião e vento: colecção USC Cinema / Sunset Editorial (CC0). Mar: colaboradores de radio aporee e Joseph Sardin (domínio público, CC0). Animais e aves com licença Creative Commons BY 4.0 (creativecommons.org/licenses/by/4.0): David Watts, Richard Littauer, Beaulah, Kate McAlpine, Nicolas Olejnik, A.R. Gregory / The British Library Board, Andreas De Beer, Jacobus Retief, Genghis Attenborough. As outras, CC0. Cada gravação, com o seu autor e a sua licença, está na [lista das gravações](sound). Dugongos, golfinhos, macacos, caranguejeiros, pelicanos e tudo o resto são desenhados pelo próprio jogo.'],
+    coast: 'A costa verdadeira', c: ['Imagens de satélite: contém dados modificados do Copernicus Sentinel, 2026. Altitudes: produzidas com o Copernicus WorldDEM-30 © DLR e.V. 2010-2014 e © Airbus Defence and Space GmbH 2014-2018, fornecido no âmbito do COPERNICUS pela União Europeia e pela ESA; todos os direitos reservados. As organizações responsáveis pelo programa Copernicus não assumem qualquer responsabilidade pela utilização do Copernicus WorldDEM-30.',
+      'Linha de costa, casas e estradas: © [colaboradores do OpenStreetMap](osm) e Overture Maps Foundation, ODbL, com contornos de edifícios da Microsoft ([Global ML Building Footprints](ms), ODbL) e da Google.'],
+  },
+  name: {
+    whale_shark: 'Tubarão-baleia', manta_ray: 'Raia-manta', green_turtle: 'Tartaruga-verde', loggerhead_turtle: 'Tartaruga-cabeçuda', leatherback_turtle: 'Tartaruga coriácea', bottlenose_dolphin: 'Golfinho-roaz', humpback_dolphin: 'Golfinho-corcunda', smalleye_stingray: 'Raia-de-olhos-pequenos', humpback_whale: 'Baleia-corcunda', dugong: 'Dugongo',
+    beach_horse: 'Cavalos na praia', vervet_monkey: 'Macaco-de-cara-preta', greater_flamingo: 'Flamingo-comum', pink_backed_pelican: 'Pelicano-cinzento', crab_plover: 'Caranguejeiro', lesser_crested_tern: 'Garajau-pequeno', greater_crested_tern: 'Garajau-de-bico-amarelo',
+    surfer: 'Surfistas', kite_surfer: 'Kitesurfistas', beach_morning: 'Manhã na praia', dive_boat: 'Barco de mergulho', dhow: 'Dau (barco à vela)', passing_boat: 'Barco de pesca', santa: 'O Pai Natal, de folga',
+  },
+  special: {
+    whale_shark: 'O dorso fora de água', manta_ray: 'A saltar fora de água', green_turtle: 'A vir respirar', loggerhead_turtle: 'A vir respirar', leatherback_turtle: 'A vir respirar', bottlenose_dolphin: 'A saltar fora de água', humpback_dolphin: 'A surfar uma onda', smalleye_stingray: 'A deslizar sobre a areia', humpback_whale: 'A saltar fora de água', dugong: 'O focinho fora de água, a respirar',
+    beach_horse: 'A correr pela água baixa', vervet_monkey: 'Os pequenos a brincar à apanhada', greater_flamingo: 'A levantar voo', pink_backed_pelican: 'A planar em formação', crab_plover: 'O bando em voo', lesser_crested_tern: 'A mergulhar a pique', greater_crested_tern: 'A mergulhar a pique', surfer: 'Em cima de uma onda', dhow: 'Duas velas juntas',
+  },
+  cold: {
+    whale_shark: 'Tubarão-baleia! Vês as pintas?', manta_ray: 'Uma manta! Aquele losango preto, mesmo debaixo da água.', green_turtle: 'Uma tartaruga, a vir respirar.', loggerhead_turtle: 'Tartaruga. Uma cabeçuda, com a cabeça grande.', leatherback_turtle: 'Isto é uma tartaruga muito grande. Uma coriácea! Quase nunca as vejo.', bottlenose_dolphin: 'Golfinhos!', humpback_dolphin: 'Um grupo pequeno de golfinhos, perto da costa. Esses são os tímidos.', smalleye_stingray: 'Uma raia da largura de um carro, sobre a areia clara.', humpback_whale: 'Baleia! Uma corcunda.', dugong: 'Dugongo! Aquela mancha castanha nas ervas marinhas.',
+    beach_horse: 'Cavalos na praia.', vervet_monkey: 'Macaquinhos cinzentos, no capim atrás da praia.', greater_flamingo: 'Flamingos na água baixa.', pink_backed_pelican: 'Pelicanos! À nossa altura.', crab_plover: 'Aves pretas e brancas no lodo. Caranguejeiros.', lesser_crested_tern: 'Garajaus a mergulhar! Ali há peixe.', greater_crested_tern: 'Garajaus a mergulhar! Ali há peixe.', surfer: 'Surfistas.', kite_surfer: 'Papagaios sobre a água!', beach_morning: 'Gente na praia. Acenam sempre.', dive_boat: 'Barco de mergulho, a caminho do recife.', dhow: 'Um dau, com a vela içada.', passing_boat: 'Um barco de pesca.',
+  },
+  calls: { gulls: 'Um barco de pesca, com as gaivotas atrás.' },
+  titles: { whale_sharks: 'Tubarões-baleia juntos' },
+  secret: { santa: 'É dia vinte e quatro. Até ele tem direito a uma folga.' },
+  say: {
+    hello: 'Cinto posto, janela aberta. Tu tratas das fotografias, eu trato do voo.', back: 'Onde é que íamos? Ah, sim.',
+    lookout: (call, h, m, mine) => `${call} ${CLOCK[h]}, a ${m >= 1000 ? 'cerca de um quilómetro' : m + ' metros'}.${mine === 1 ? ' Do meu lado.' : mine === 2 ? ' Do meu lado. Fotografa por trás de mim, ou deixa-me dar uma volta e ficas com ele na tua janela.' : ''}`,
+    full: 'O caderno está cheio. Agora voamos por gosto.', missing: (name, where, km) => `Ainda falta: ${name}. Procura ${where}. ${km ? `A cerca de ${km} quilómetros daqui.` : 'Estamos quase lá.'}`, passed: n => `Por hoje já passámos este lugar: ${n}. Há sempre outro voo.`, last: n => `Hoje já não há mais oportunidades para este: ${n}. Há sempre outro voo.`,
+    first: 'O primeiro no caderno. É assim que começa.', all: 'Estão todos. Todos, todos. Nunca ninguém me tinha feito isto.',
+    five: ['Maningue nice!', 'Maningue nice! Essa eu pendurava na minha parede.', 'Essa merece uma moldura. Maningue nice!', 'E tudo isto por uma janela aberta. Maningue nice!'],
+    circle: { mine: 'É do meu lado. Vou dar a volta para o teres na tua janela.', 0: 'Vamos dar a volta. Com calma.', 1: 'Lá vamos nós à volta.', 2: 'Uma volta, por conta da casa.', high: 'Aqui não. Há terreno alto no caminho.', turning: 'Já estamos a dar a volta.', landing: 'Agora não, vamos aterrar.', ground: 'Deixa-me primeiro tirá-lo do chão.' },
+    across: 'Eu encosto-me para trás, fotografa por aqui. Ou pede-me uma volta, e vem parar à tua janela.', net: 'A costa hoje está a custar a abrir. Vou segurar o avião um bocadinho.',
+  },
+  note: {
+    fifth: s => 'Para a quinta estrela: ' + s, wait: s => s[0].toLowerCase() + s.slice(1), sea: 'um pouco de mar ou de céu na fotografia', front: 'a luz de frente, do outro lado ou no regresso', side: 'o melhor lado', lower: 'um ângulo mais baixo, de mais longe', air: 'um pouco de espaço à volta', tighter: 'um enquadramento mais apertado', whole: 'tudo dentro da fotografia e nada à frente', lit: 'a luz em cima dele', towards: 'que venha na tua direcção, perto e nítido',
+    tight: 'Muito apertado, afasta um pouco', zoom: 'Aproxima, ou pede-lhe uma volta', cut: 'Cortado na margem', blur: 'Um pouco tremido, segura firme', focus: 'Ainda desfocado, espera pela moldura verde', way: 'Alguma coisa à frente', away: 'De costas', against: 'Contra a luz', golden: 'Luz dourada', clear: 'O sol a entrar até ao fundo da água', crowd: 'Um bando inteiro', fills: 'Enche a fotografia', good: 'Bom tamanho', sharp: 'Muito nítido', composed: 'Bem composto',
+    extra: 'Esta não é para o caderno', far: n => `${n}: pequeno demais para contar. Aproxima, ou espera até estarmos mais perto`, hidden: 'Há alguma coisa à frente', roll: 'Uma fotografia para o rolo',
+  },
+};

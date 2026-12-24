@@ -1,4 +1,4 @@
-// The animals of the shore, sculpted from proportions in research/wildlife.json: horse and vervet monkey.
+// The animals of the shore, sculpted from proportions in research/tofo-wildlife.json: horse and vervet monkey.
 // Each species: solids -> three levels of detail, a rig, and a bank of movements. Metres, +z forwards, feet at y = 0.
 import * as THREE from 'three';
 import { clamp, lerp, smooth, noise2, quality } from '../shared.js';

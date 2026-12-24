@@ -3,6 +3,8 @@
 // Approach to sculpting from code after the animals of Mabamba by soldierinwhite (GPL-3.0).
 import * as THREE from 'three';
 import { U, quality, rng as makeRng, clamp, lerp, smooth, damp, angleDelta, noise2 } from '../shared.js';
+import { PLACE } from '../place.js';
+import { both, has } from '../i18n.js';
 import { wet } from '../world/fx.js';
 import { grainTile, seaUniforms, SEA_GLSL } from '../world/sea.js';
 
@@ -116,6 +118,15 @@ const K = {
   bottlenose_dolphin: { L: 2.45, mode: 0, clear: 18, rough: .2, tex: [224, 80],
     shape(d) { const S = new Shape(), L = this.L, p = curve([[0, .012, .012, -.021], [.035, .025, .025, -.02], [.065, .034, .034, -.018], [.082, .058, .068, -.007], [.12, .102, .115, .001], [.2, .146, .160, .003], [.32, .174, .190, .002], [.42, .176, .194, 0], [.55, .146, .168, .002], [.7, .083, .116, .004], [.85, .033, .062, .003], [.95, .020, .030, 0], [1, .012, .010, 0]]); S.loft(p, L, d ? 40 : 10, d ? 22 : 8, {}); DOLPHIN_FINS(S, L, d, { fin: 0x434b52, low: 0x4c545a }); return S.done(); },
     paint() { const back = rgb(0x3b434a), side = rgb(0x6d767b), belly = rgb(0xc3c2ba), dark = rgb(0x23282c), cape = curve([[0, .56], [.10, .60], [.25, .60], [.42, .54], [.55, .56], [.70, .66], [.85, .80], [1, .88]]), o = []; return (t, v) => { const n = fb(t * 40, v * 10); let k = mix3(belly, side, smooth(.20, .40, v + (n - .5) * .08)); k = mix3(k, back, smooth(cape(t, o)[0] - .06, cape(t, o)[0] + .08, v + (n - .5) * .05)); k = mix3(k, dark, max(spot(t, v, .112, .53, .008, .045), .6 * smooth(.014, 0, abs(v - .49)) * smooth(.105, .09, t))); return dim(k, .92 + .16 * n); }; } },
+  // Dugong: up to three metres, a smooth barrel without a fin on the back, paddles in front, the tail of a dolphin, and a wide muzzle that hangs down to the sea grass
+  dugong: { L: 2.7, mode: 0, clear: 22, rough: .55, plain: 1, tex: [256, 112],
+    shape(d) { const S = new Shape(), L = this.L, p = curve([[0, .066, .058, -.046], [.012, .096, .092, -.046], [.04, .114, .118, -.036], [.075, .112, .124, -.020], [.115, .118, .132, -.008], [.16, .144, .158, -.002], [.23, .196, .204, .002], [.33, .238, .240, .003], [.44, .240, .240, .002], [.55, .206, .210, .003], [.67, .146, .158, .005], [.79, .086, .106, .006], [.89, .048, .070, .003], [.95, .030, .040, .001], [1, .016, .012, 0]]);
+      S.loft(p, L, d ? 44 : 11, d ? 24 : 8, {}); const q = { ns: d ? 9 : 3, nu: d ? 5 : 3 }, c = rgb(0x5f594f), e = rgb(0x7a7266), col = (s, u) => mix3(c, e, .6 * noise2(s * 7 + 3, u * 5) + .3 * smooth(.8, 1, s));
+      S.fin([[.050, -.050, .205], [.098, -.080, .235], [.138, -.104, .290], [.152, -.114, .345]], [[.050, -.054, .272], [.086, -.084, .305], [.114, -.104, .345], [.138, -.114, .366]], L, { ...q, th: .026, pair: true, round: .5, col });
+      S.fin([[0, 0, .900], [.050, 0, .938], [.105, 0, .985], [.150, 0, 1.045]], [[0, 0, 1.000], [.046, 0, 1.022], [.096, 0, 1.040], [.150, 0, 1.062]], L, { ...q, th: .020, pair: true, col }); return S.done(); },
+    paint() { const back = rgb(0x69625a), side = rgb(0x7e766a), belly = rgb(0xa89d8d), dark = rgb(0x2a2622), pale = rgb(0xb8ae9e), R = makeRng(41), M = Array.from({ length: 16 }, () => { const t = .24 + .6 * R(), v = .66 + .32 * R(); return [t, v, .02 + .05 * R(), (R() - .5) * .10]; }); // old scars along the back
+      return (t, v) => { const n = fb(t * 26, v * 9); let k = mix3(belly, side, smooth(.22, .46, v + (n - .5) * .12)); k = mix3(k, back, smooth(.55, .82, v + (n - .5) * .2)); k = mix3(k, rgb(0x8d8478), .7 * smooth(.075, .02, t)); for (const [a, b, l, m] of M) { const u = (t - a) / l; if (u > 0 && u < 1) k = mix3(k, pale, .55 * smooth(.012, .004, abs(v - b - m * u))); }
+        k = mix3(k, dark, .85 * max(spot(t, v, .088, .62, .0045, .022), spot(t, v, .010, .93, .006, .035))); return dim(k, .90 + .20 * n); }; } },
   humpback_dolphin: { L: 2.55, mode: 0, clear: 15, rough: .24, tex: [192, 64],
     shape(d) { const S = new Shape(), L = this.L, p = curve([[0, .012, .013, -.02], [.04, .024, .025, -.02], [.08, .032, .033, -.018], [.102, .058, .066, -.006], [.15, .1, .115, .002], [.25, .15, .165, .002], [.36, .17, .192, .004], [.42, .172, .208, .011], [.49, .162, .212, .016], [.57, .142, .178, .009], [.72, .08, .115, .003], [.86, .034, .062, .002], [.95, .02, .03, 0], [1, .012, .01, 0]]); S.loft(p, L, d ? 38 : 10, d ? 20 : 8);
       const q = { ns: d ? 7 : 3, nu: d ? 5 : 3 }, c = rgb(0x4d5051), tip = rgb(0xa5a39c); S.fin([[0, .085, .38], [0, .118, .425], [0, .130, .46]], [[0, .085, .60], [0, .116, .555], [0, .128, .53]], L, { ...q, th: .06, round: .2, col: () => c }); S.fin([[0, .115, .455], [0, .142, .49], [0, .165, .525]], [[0, .115, .54], [0, .14, .532], [0, .164, .538]], L, { ...q, th: .02, col: s => mix3(c, tip, s * .9) });
@@ -320,7 +331,7 @@ class Cruiser { // something that steers: keeps its own heading, speed and depth
 // ---------- whale sharks: slow, spotted, and just under the surface, with a fin and the tip of the tail in the air ----------
 function whaleSharks(ctx, R, site) {
   const n = site.n || 1, L = K.whale_shark.L, A = Array.from({ length: n }, (_, i) => { const c = new Cruiser(R, i * 9 - (n - 1) * 4, i * 13 * (i % 2 ? 1 : -1), site.yaw + (R() - .5) * .5, i ? .76 + R() * .3 : site.size || 1.06); c.hx = c.x; c.hz = c.z; c.deep = -.92 * c.size - i * .25; c.ty = c.y = c.deep; c.clock = 12 + R() * 16; return c; }); let S, best = A[0], breath = 0;
-  const it = item(ctx, 'whale_shark', site.x, site.z, { reach: 2600, size: 7.2, count: n, title: n > 1 ? 'Whale sharks together' : 'Whale shark', need: ['whale_shark'], facing: o => o.set(sin(best.yaw), 0, cos(best.yaw)), build() { S = new School('whale_shark', it.group, n, { near: n }); }, wake() { for (const c of A) { c.x = c.hx; c.z = c.hz; c.state = 0; c.clock = 9 + R() * 14; } },
+  const it = item(ctx, 'whale_shark', site.x, site.z, { reach: 2600, size: 7.2, count: n, title: n > 1 ? 'whale_sharks' : '', need: ['whale_shark'], facing: o => o.set(sin(best.yaw), 0, cos(best.yaw)), build() { S = new School('whale_shark', it.group, n, { near: n }); }, wake() { for (const c of A) { c.x = c.hx; c.z = c.hz; c.state = 0; c.clock = 9 + R() * 14; } },
     swim(dt, t) { const near = it.center.distanceTo(V.eye) < 1500; S.begin(); let bs = -9; tokens = min(140, tokens + dt * 60);
       A.forEach((c, i) => { c.clock -= dt; if (c.clock < 0) { c.state = 1 - c.state; c.clock = c.state ? 13 + R() * 6 : 16 + R() * 14; } const feed = c.state === 1, r = hypot(c.x, c.z), back = atan2(-c.x, -c.z), want = c.yaw + (noise2(t * .045, c.seed) - .5) * 1.1 + angleDelta(c.yaw, back) * smooth(35, 75, r);
         c.tv = feed ? .75 : 1.05; c.ty = feed ? -.60 * c.size : c.deep + .16 * sin(t * .21 + c.seed); c.steer(dt, want, .16); c.up = damp(c.up || 0, feed ? .13 : 0, .7, dt); const s = L * c.size; c.ph = (c.ph + dt * TAU * (.17 + .13 * c.v)) % (TAU * 64); c.amp = damp(c.amp, .085 + .02 * c.v, 1, dt); c.roll = damp(c.roll, clamp(-c.w * .8, -.2, .2), 2, dt);
@@ -357,6 +368,21 @@ function turtles(ctx, R, site) {
       it.special = best.up > .13; mark5(it.pts, site.x + best.x, best.y, site.z + best.z, best.yaw, best.up || 0, L * best.size, .36, .10); it.center.set(site.x + best.x, 0, site.z + best.z); S.end(); } });
   return it;
 }
+// ---------- dugongs: a few together, grazing slowly over the sea grass; up for a breath, nose first, and down again. The calf stays at its mother's side ----------
+function dugongs(ctx, R, site) {
+  const n = site.n || 3, L = K.dugong.L, A = Array.from({ length: n }, (_, i) => { const a = i * 2.4 + R(), q = i ? 7 + 5 * i * .7 : 0, c = new Cruiser(R, cos(a) * q, sin(a) * q, site.yaw + (R() - .5) * .9, .90 + R() * .16); c.hx = c.x; c.hz = c.z; c.clock = 3 + i * 4 + R() * 6; c.y = c.ty = -.9; c.state = 0; return c; });
+  if (site.calf) { const c = new Cruiser(R, 1.2, -.4, site.yaw, .52); c.mother = A[0]; c.y = c.ty = -.7; A.push(c); } let S, best = A[0];
+  const it = item(ctx, 'dugong', site.x, site.z, { reach: 2300, size: L, count: A.length, title: site.calf ? 'dugong_calf' : '', need: ['dugong'], facing: o => o.set(sin(best.yaw), 0, cos(best.yaw)), build() { S = new School('dugong', it.group, A.length, { near: A.length, shadows: !!site.bottom }); }, wake() { for (const c of A) if (!c.mother) { c.x = c.hx; c.z = c.hz; } },
+    swim(dt, t) { S.begin(); let bs = -9; const near = it.center.distanceTo(V.eye) < 1300; tokens = min(140, tokens + dt * 60);
+      A.forEach(c => { const m = c.mother; let up;
+        if (m) { up = m.clock < 3.4 && m.state === 1 || m.up > .1; const tx = m.x + cos(m.yaw) * 1.25 - sin(m.yaw) * .5, tz = m.z - sin(m.yaw) * 1.25 - cos(m.yaw) * .5; c.x = damp(c.x, tx, 1.4, dt); c.z = damp(c.z, tz, 1.4, dt); c.yaw = damp(c.yaw, m.yaw, 1.6, dt); c.v = m.v; c.w = m.w; }
+        else { c.clock -= dt; if (c.clock < 0) { c.state = 1 - c.state; c.clock = c.state ? 6 + R() * 3 : 13 + R() * 11; } up = c.state === 1; const r = hypot(c.x, c.z), want = c.yaw + (noise2(t * .07, c.seed) - .5) * 1.1 + angleDelta(c.yaw, atan2(-c.x, -c.z)) * smooth(16, 32, r); c.tv = up ? .75 : .45; c.steer(dt, want, .28); }
+        const s = L * c.size, deep = -min(site.bottom ? site.bottom - .28 * s : 1.5, 1.25 + .35 * sin(c.seed)); c.ty = up ? -.115 * s : deep; c.y = damp(c.y, c.ty, up ? .85 : .6, dt); c.up = damp(c.up || 0, up ? clamp((c.y - c.ty) / -.5, 0, 1) * .10 + .17 : -.10 * smooth(-.3, -.9, c.y), 1.3, dt); c.roll = damp(c.roll, clamp(-c.w * .9, -.25, .25), 2, dt); c.ph = (c.ph + dt * TAU * (.20 + .16 * c.v)) % (TAU * 64); c.amp = damp(c.amp, up ? .13 : .08, 1.5, dt);
+        const wx = site.x + c.x, wz = site.z + c.z, px = S.put(c.x, c.y + sin(t * 1.05 + c.seed) * .03, c.z, c.yaw, c.up, c.roll, c.size, c.ph, c.amp, up ? .05 : 0, c.bri, site.bottom || 0), sx = sin(c.yaw), sz = cos(c.yaw), out = up && c.y > -.17 * s; if (out && !c.was && px && near) { spray(ctx.fx, wx + sx * s * .4, wz + sz * s * .4, c.yaw, { n: 7, up: 1.3, along: .3, r: .1, size: .16, life: .7, op: .32, wide: .3 }); foam(wx + sx * s * .3, wz + sz * s * .3, .9, .5, 2.4, c.yaw, .55); } c.was = out;
+        if (px && near && out && Math.random() < dt * 1.3) foam(wx + sx * s * .38, wz + sz * s * .38, .45, .25, 1.8, c.yaw + Math.random(), .45); const q = axis(wx, c.y, wz) * 40 + (out ? .02 : 0) + (m ? -.01 : 0) + (c === best ? .008 : 0); if (q > bs) { bs = q; best = c; } });
+      it.special = !!best.was; mark5(it.pts, site.x + best.x, best.y, site.z + best.z, best.yaw, best.up || 0, L * best.size, .13, .08); it.center.set(site.x + best.x, 0, site.z + best.z); S.end(); } });
+  return it;
+}
 // ---------- stingrays over the sand ----------
 function stingrays(ctx, R, site) {
   const n = site.n, L = K.smalleye_stingray.L, A = Array.from({ length: n }, (_, i) => { const c = new Cruiser(R, (R() - .5) * site.r * 1.4, (R() - .5) * site.r * 1.4, R() * TAU, i ? .66 + R() * .42 : 1.18); c.deep = -site.bottom + .22; c.y = c.ty = c.deep; c.clock = R() * 12; return c; }); let S, best = A[0];
@@ -368,20 +394,13 @@ function stingrays(ctx, R, site) {
 }
 
 // ---------- where they are ----------  [kilometres along the flight, metres to the right of it]: the coast is followed twice, once from just inside the beach and once from outside the surf
-const SITES = {
-  whale_sharks: [{ km: 16.4, right: 330 }, { km: 23.6, right: 400, n: 3 }, { km: 35.2, right: -210, n: 2 }, { km: 49.4, right: 190, size: 1.15 }, { km: 58.5, right: -200, n: 2 }],
-  mantas: [{ km: 18.3, right: 380, n: 3 }, { km: 38.6, right: -230, n: 4 }, { km: 53.2, right: 170, n: 5 }, { km: 61.6, right: 230, n: 3 }],
-  turtles: [{ km: 20.0, right: 330, kind: 'green_turtle', n: 2 }, { km: 26.6, right: 300, kind: 'loggerhead_turtle' }, { km: 41.6, right: 330, kind: 'loggerhead_turtle', n: 2 }, { km: 47.2, right: 300, kind: 'green_turtle', n: 2 }, { km: 56.4, right: 190, kind: 'green_turtle' }, { km: 63.4, right: -170, kind: 'leatherback_turtle' }],
-  dolphins: [{ km: 21.9, right: 390, n: 26 }, { km: 44.0, right: 210, n: 34 }, { km: 60.2, right: -240, n: 24 }],
-  surf: [{ km: 25.2, right: 230, out: 85, bottom: 2.6 }, { km: 51.4, right: 520, out: 85, bottom: 2.6 }],
-  rays: [{ km: 55.2, right: 210, n: 2, r: 15, bottom: 2.6 }],
-};
+const SITES = PLACE.fish;
 
 export async function create(ctx) {
   const place = s => { const h = ctx.flight.headingAt(s.km * 1000), p = ctx.flight.path(s.km * 1000); return { ...s, x: p.x + Math.cos(h) * s.right, z: p.z - Math.sin(h) * s.right, yaw: s.yaw ?? h + Math.PI }; };
-  makeFroth(ctx.scene); const R = ctx.rng, seed = () => makeRng(R() * 1e9 | 0), items = []; for (const [k, f] of [['whale_sharks', whaleSharks], ['mantas', mantas], ['turtles', turtles], ['dolphins', dolphinPod], ['surf', surfDolphins], ['rays', stingrays]]) for (const s of SITES[k]) items.push(f(ctx, seed(), place(s)));
-  const said = {}, LINES = { whale_shark: [1150, 'There. That big spotted shadow, right under the surface. That is a whale shark, and it only eats plankton.'], manta_ray: [950, 'Manta rays! Look for the black wings. If you wait, one of them may jump.'], bottlenose_dolphin: [1300, 'Dolphins! Bottlenose. They know this bay better than I do.'], humpback_dolphin: [800, 'Close behind the breakers, humpback dolphins. They are shy, and there are not many.'], green_turtle: [800, 'A green turtle, coming up for air. Zoom right in.'], loggerhead_turtle: [800, 'Turtle! The brown one with the big head is a loggerhead.'], leatherback_turtle: [850, 'That dark one is a leatherback. It is the biggest turtle there is, and here you almost never see one.'], smalleye_stingray: [800, 'Something wide and brown over the sand. A smalleye stingray. That one is rare.'] };
-  let quiet = 0; const hear = dt => { quiet -= dt; if (quiet > 0) return; for (const i of items) if (!said[i.id] && i.visible > .5 && i.dist < LINES[i.id][0] && ctx.flight.warp < .2) { said[i.id] = 1; quiet = 12; ctx.say(LINES[i.id][1]); return; } };
+  makeFroth(ctx.scene); const R = ctx.rng, seed = () => makeRng(R() * 1e9 | 0), items = []; for (const [k, f] of [['whale_sharks', whaleSharks], ['mantas', mantas], ['turtles', turtles], ['dolphins', dolphinPod], ['surf', surfDolphins], ['rays', stingrays], ['dugongs', dugongs]]) for (const s of SITES[k] || []) items.push(f(ctx, seed(), place(s)));
+  const said = {}, NEAR = { whale_shark: 1150, manta_ray: 950, bottlenose_dolphin: 1300, leatherback_turtle: 850, dugong: 1000 };
+  let quiet = 0; const hear = dt => { quiet -= dt; if (quiet > 0) return; for (const i of items) if (!said[i.id] && i.visible > .5 && has('first.' + i.id) && i.dist < (NEAR[i.id] || 800) && ctx.flight.warp < .2) { said[i.id] = 1; quiet = 12; ctx.say(both('first.' + i.id)); return; } };
   return { items, update(dt, t) { look(ctx.camera, t); run(); froth.update(); hear(dt); } };
 }
 

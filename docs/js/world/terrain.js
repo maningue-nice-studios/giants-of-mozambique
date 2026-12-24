@@ -2,6 +2,7 @@
 //   L0 4096 m (Sentinel-2, 8 m a pixel, in this repository)   L1 1024 m and L2 256 m (finer heights; the detail in surface.js does the rest)
 // No open aerial photographs cover Tofo, so nothing is fetched from anybody else's server.
 // plus one coarse sheet for everything out to the horizon. A tile shows its parent's picture until its own has arrived, then fades over.
+import { DATA } from '../which.js';
 import * as THREE from 'three';
 import { U, quality, clamp, lerp } from '../shared.js';
 import { surfaceMaterial, blank } from './surface.js';
@@ -9,8 +10,7 @@ import { createBaker } from './bake.js';
 import { createScans } from './scans.js';
 import { LAYERS } from './land.js';
 
-const S0 = 4096, S1 = 1024, S2 = 256, G = 129, DATA = new URL('../../data/', import.meta.url).href;
-const key = (i, j) => i + '_' + j;
+const S0 = 4096, S1 = 1024, S2 = 256, G = 129;const key = (i, j) => i + '_' + j;
 async function bytes(path) { const r = await fetch(DATA + path); if (!r.ok) throw new Error(path + ' ' + r.status); return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }
 const undelta16 = a => { let p = 0; for (let i = 0; i < a.length; i++) p = a[i] = (a[i] + p) << 16 >> 16; return a; }, undelta8 = a => { let p = 0; for (let i = 0; i < a.length; i++) p = a[i] = (a[i] + p) & 255; return a; };
 const aerial = async () => { throw new Error('no aerial photographs here'); };

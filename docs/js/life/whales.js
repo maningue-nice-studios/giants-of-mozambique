@@ -1,4 +1,5 @@
 // The humpback whales that come up to the coast of Inhambane between June and October to have their calves. Sculpting method after the animal kits in Mabamba by soldierinwhite (GPL-3.0).
+import { both } from '../i18n.js';
 import * as THREE from 'three';
 import { U, SEASON, quality, rng, clamp, lerp, smooth, angleDelta } from '../shared.js';
 import { grainTile } from '../world/sea.js';
@@ -225,7 +226,7 @@ export async function create(ctx) {
   const { flight } = ctx, r = ctx.rng, items = [], fish = leapers([60, 100, 150][quality.level]), p = new THREE.Vector3(), foam = S.foamField(ctx.scene); ctx.scene.add(fish.mesh);
   for (const [n, q] of SITES.entries()) { const s = q.s * 1000, h = flight.headingAt(s, 400), c = Math.cos(h), e = Math.sin(h), id = 'humpback_whale'; flight.path(s, p); const sign = q.leg === 'home' ? -1 : 1;
     items.push(new Pod(ctx, { id, x: p.x + c * q.right, z: p.z - e * q.right, sea: [c * sign, -e * sign], off: 420, yaw: h + (r() < .5 ? 0 : PI) + (r() - .5) * .4, phase: r() * 6, fish, foam, members: n % 2 ? [{ model: id }] : [{ model: id }, { model: id, dx: 14, dz: -16, start: n % 4 }], plan: PLAN[id], special: (p, w) => { const a = w.act; return !!a && !!a.breach && w.at > .5 && w.at < a.dur - 3.4; } })); }
-  let told = false; return { items, sites: SITES, fish, foam, update(dt) { fish.update(dt); foam.update(); if (!told) for (const h of items) if (h.special && h.dist < 1500) { told = true; ctx.say('Humpback! Clean out of the water. Keep the camera on that patch, they often go again.'); } } };
+  let told = false; return { items, sites: SITES, fish, foam, update(dt) { fish.update(dt); foam.update(); if (!told) for (const h of items) if (h.special && h.dist < 1500) { told = true; ctx.say(both('first.humpback_whale')); } } };
 }
 
 // ============================================================ studio ============================================================

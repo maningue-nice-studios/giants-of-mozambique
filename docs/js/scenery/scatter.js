@@ -1,13 +1,14 @@
 // What stands up from the picture: coconut palms, scanned trees, bushes and stones (nature.js), cars on the roads.
 // The pictures are read by a worker, not by the graphics card: what grows where follows their colour, the map of sand and rock, the height, the distance to the sea and the town.
 // Only where a tile has its aerial photograph is that read back, at 4 m a pixel, and every dark green blot in it becomes a tree. Only what the lens can resolve is drawn.
+import { DATA } from '../which.js';
 import * as THREE from 'three';
 import { U, quality, clamp, lerp, smooth, hash2, noise2, rng } from '../shared.js';
 import { pass, draw, target, warmPasses } from '../render/pass.js';
 import { PHOTO_GLSL, PHOTO_KEYS, photoUniforms } from './towns.js';
 import { loadNature } from './nature.js';
 
-const S = 1024, CELL = 128, NC = S / CELL, key = (i, j) => i + '_' + j, DATA = new URL('../../data/', import.meta.url).href;
+const S = 1024, CELL = 128, NC = S / CELL, key = (i, j) => i + '_' + j;
 
 // ---- cars: two lofted skins (body, cabin) and wheels; z forward. style 0 hatchback, 1 SUV, 2 bakkie. k: 0 body, 1 cabin, 2 tyre, 3 wheel; uv: cabin height 0..1 / wheel disc
 const CAR = [{ L: 3.95, W: .87, sill: .24, R: .31, wheel: [1.24, -1.22], belt: [[-1.97, .74], [-1.85, .90], [-1.2, .94], [.75, .90], [1.45, .80], [1.85, .66], [1.97, .52]], roof: [[-1.86, .92], [-1.62, 1.24], [-1.35, 1.40], [-.6, 1.48], [.15, 1.44], [.45, 1.32], [1.02, .90]] },

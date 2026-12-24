@@ -4,7 +4,7 @@ steps:  wait:SECONDS | js:EXPR (awaited, result printed) | until:EXPR (poll trut
 Console errors/exceptions are printed. Each run uses its own private browser + port."""
 import sys,subprocess,tempfile,socket,json,base64,os,time,struct,urllib.request,shutil
 if hasattr(sys.stdout,'reconfigure'): sys.stdout.reconfigure(encoding='utf-8',errors='replace')
-C=os.environ.get("BROWSER_BIN") or next(p for p in ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome","/Applications/Brave Browser.app/Contents/MacOS/Brave Browser","/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"] if os.path.exists(p))
+C=os.environ.get("BROWSER_BIN") or next(p for p in ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome","/Applications/Brave Browser.app/Contents/MacOS/Brave Browser","/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge","/usr/bin/google-chrome","/usr/bin/chromium"] if os.path.exists(p))
 a=sys.argv[1:]; size='1280x720'; LOW='--low' in a   # --low: integrated GPU
 if LOW: a.remove('--low')
 if '--size' in a: i=a.index('--size'); size=a[i+1]; del a[i:i+2]
@@ -15,7 +15,7 @@ if TOUCH: a.remove('--touch')
 url=a.pop(0); W,H=map(int,size.split('x'))
 s=socket.socket(); s.bind(('127.0.0.1',0)); port=s.getsockname()[1]; s.close()
 prof=tempfile.mkdtemp(prefix='shot')
-p=subprocess.Popen([C,'--headless=new',f'--remote-debugging-port={port}',f'--user-data-dir={prof}','--no-first-run','--mute-audio','--hide-scrollbars','--autoplay-policy=no-user-gesture-required','--ignore-gpu-blocklist','--use-angle=metal','--force_low_power_gpu' if LOW else '--force_high_performance_gpu',f'--window-size={W},{H}','about:blank'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+p=subprocess.Popen([C,'--headless=new',f'--remote-debugging-port={port}',f'--user-data-dir={prof}','--no-first-run','--mute-audio','--hide-scrollbars','--autoplay-policy=no-user-gesture-required','--ignore-gpu-blocklist',*(['--use-angle=metal','--force_low_power_gpu' if LOW else '--force_high_performance_gpu'] if sys.platform=='darwin' else ['--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']),f'--window-size={W},{H}','about:blank'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 class WS:
     def __init__(s,u):
         h,path=u[5:].split('/',1); host,pt=h.split(':'); s.s=socket.create_connection((host,int(pt)),timeout=120)
@@ -82,7 +82,7 @@ try:
                 f=n[i]['callFrame']; key=f"{f['functionName'] or '(anon)'} {f['url'].split('/')[-1]}:{f['lineNumber']+1}"; T[key]=T.get(key,0)+dt
             for a_,b_ in sorted(T.items(),key=lambda x:-x[1])[:14]: print(f'{b_/1000:8.0f} ms  {a_}')
         elif k=='until':
-            for _ in range(150):
+            for _ in range(int(float(os.environ.get("SHOT_WAIT",30))*5)):
                 r=js(v)
                 if r and not str(r).startswith('ERR'): break
                 if FAIL: print('STOPPED: page threw'); sys.exit(1)

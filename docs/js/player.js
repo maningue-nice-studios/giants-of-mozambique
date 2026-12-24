@@ -1,6 +1,7 @@
 // The photographer: looks around with the eye, or raises a camera with a 150-1200 mm lens. A raised camera is held on the spot it points at
 // while the aeroplane moves, as a good photographer would, and follows a moving animal once the focus has locked on to it.
 import * as THREE from 'three';
+import { PLACE } from './place.js';
 import { clamp, damp, lerp, noise2, angleDelta, LENS } from './shared.js';
 export const fovOf = mm => 2 * Math.atan(12 / mm) * 180 / Math.PI, mmOf = fov => 12 / Math.tan(fov * Math.PI / 360);
 const EYE = 60;
@@ -13,7 +14,7 @@ export function createPlayer({ camera, canvas, view, flight, terrain, ui, settin
   const reaim = () => { toDir(world.yaw, world.pitch, dir); if (P.held) P.aim.copy(camera.position).addScaledVector(dir, P.aimDist); else hit(dir, P.aim); P.aimDist = P.aim.distanceTo(camera.position); };
   P.raise = (up, at) => { if (up === P.raised) return; P.raised = up; P.auto = false; if (up) { if (P.want < LENS.min || P.want > LENS.max) P.want = 200; P.mm = Math.max(120, P.want * .7); world.yaw = flight.heading + P.yaw; world.pitch = P.pitch; if (at) { v.copy(at).sub(camera.position); world.yaw = Math.atan2(-v.x, -v.z); world.pitch = Math.atan2(v.y, Math.hypot(v.x, v.z)); } reaim(); } else { P.yaw = clamp(angleDelta(flight.heading, world.yaw), -2.9, 2.9); P.pitch = clamp(world.pitch, -1.2, .6); P.target = null; P.slide = 0; P.held = false; P.mine = null; } P.onRaise?.(up); };
   // where she would look herself: along the runway, then down the line of the beach, on the way home across at the coast. Until the player looks round.
-  P.rest = (dt = 0) => { const [y, p] = flight.s < 700 || flight.s > flight.LEN - 700 ? [-1.12, -.10] : flight.outward ? [-1.05, -.35] : [-1.22, -.23]; if (!dt) { P.auto = true; P.yaw = y; P.pitch = p; return; } P.yaw = damp(P.yaw, y, .7, dt); P.pitch = damp(P.pitch, p, .7, dt); };
+  P.rest = (dt = 0) => { const [y, p] = flight.s < 700 || flight.s > flight.LEN - 700 ? [-1.12, -.10] : flight.outward ? PLACE.look.out : PLACE.look.home; if (!dt) { P.auto = true; P.yaw = y; P.pitch = p; return; } P.yaw = damp(P.yaw, y, .7, dt); P.pitch = damp(P.pitch, p, .7, dt); };
   P.zoom = f => { if (!P.raised) { if (f > 1) P.raise(true); return; } const w = P.want * f; if (w < 140 && f < 1 && P.mm < 158) return P.raise(false); P.want = clamp(w, LENS.min, LENS.max); P.onZoom?.(); };
   P.turn = (dx, dy) => { // pixels
     P.moved += Math.abs(dx) + Math.abs(dy); const s = camera.fov * Math.PI / 180 / canvas.clientHeight * (P.raised ? .9 : 1.25) * settings.speed;

@@ -5,9 +5,11 @@ import { Builder, mesh, instances, place, skyline } from './landmarks/kit.js';
 import { loadSkins } from './landmarks/skins.js';
 import { planeGeo } from './landmarks/airfield.js';
 import { loadNature } from './nature.js';
-import { SITES, KEEP, RUNWAY, geo } from './landmarks/sites.js';
+import { geo } from './landmarks/parts.js';
+import { PATH } from '../which.js';
 import * as Mo from './landmarks/models.js';
 import { rng, quality } from '../shared.js';
+const { SITES, KEEP, RUNWAY } = await import(PATH + 'sites.js');
 export const KEEP_OUT = SITES.flatMap(s => (KEEP[s.name] || []).map(([x, z, r]) => ({ x: s.xz[0] + x, z: s.xz[1] + z, r })));
 { const p = { x: SITES[0].xz[0], z: SITES[0].xz[1] }; RUNWAY.start = { x: p.x + RUNWAY.a[0], z: p.z + RUNWAY.a[1] }; RUNWAY.end = { x: p.x + RUNWAY.b[0], z: p.z + RUNWAY.b[1] }; } export { RUNWAY }; // true threshold ends and heading of the runway
 const V3 = THREE.Vector3;
