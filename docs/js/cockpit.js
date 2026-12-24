@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { U, NOISE_GLSL, quality, clamp, damp, smooth, noise2, rng } from './shared.js';
 import { Builder, setDetail, OPEN_GLSL, station } from './cockpit/shape.js';
-import { drawAtlas, KNOTS, rad, R } from './cockpit/paint.js';
+import { drawAtlas, drawCapulana, KNOTS, rad, R } from './cockpit/paint.js';
 import { outside, inside, glass, struts, STRUT, WING, GROUND } from './cockpit/plane.js';
 import { pilot } from './cockpit/pilot.js';
 import { K, P } from './cockpit/kinds.js';
@@ -39,13 +39,13 @@ function material(shared, own, cut, soft) { // soft: so close to the eye that it
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, shared, own);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
-attribute vec4 aK;attribute vec3 aPiv;uniform mat4 uPart[${P.COUNT}];uniform float uCard;varying vec3 vP,vR,vNo;varying vec2 vT;flat varying float vK;varying float vAo;`)
+attribute vec4 aK;attribute vec3 aPiv;uniform mat4 uPart[${P.COUNT}];uniform float uCard;varying vec3 vP,vR,vNo,vNr;varying vec2 vT;flat varying float vK;varying float vAo;`)
       .replace('#include <beginnormal_vertex>', `vec3 objectNormal=normal;vec3 aq=position-aPiv;int ip=int(aK.y+.5);float aw=aK.z;
 if(aw>1.){aq=mix(aq,mat3(uPart[${P.JAW}])*aq,aw-1.);aw=1.;}if(ip>0&&aw>0.){mat4 pm=uPart[ip];aq=mix(aq,(pm*vec4(aq,1.)).xyz,aw);objectNormal=normalize(mix(normal,mat3(pm)*normal,aw));}`)
-      .replace('#include <begin_vertex>', `vec3 transformed=aPiv+aq;vP=transformed;vR=position-aPiv;vNo=objectNormal;vK=aK.x;vAo=aK.w;vT=uv;if(ip==${P.CARD})vT.x+=uCard;`);
+      .replace('#include <begin_vertex>', `vec3 transformed=aPiv+aq;vP=transformed;vR=position-aPiv;vNr=normal;vNo=objectNormal;vK=aK.x;vAo=aK.w;vT=uv;if(ip==${P.CARD})vT.x+=uCard;`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 ${defs}
-uniform sampler2D uAtlas;uniform vec3 uCut;varying vec3 vP,vR,vNo;varying vec2 vT;flat varying float vK;varying float vAo;float sH,sR,sM,sF,gAo,gSun;vec3 gN;
+uniform sampler2D uAtlas,uCapulana;uniform vec3 uCut;varying vec3 vP,vR,vNo,vNr;varying vec2 vT;flat varying float vK;varying float vAo;float sH,sR,sM,sF,gAo,gSun;vec3 gN;
 ${NOISE_GLSL}${SUN}
 #ifdef LEAN
 #define fbm3(p) vn3(p)
@@ -78,6 +78,10 @@ if(k==K_PAINT||k==K_HULL||k==K_WING||k==K_TAIL||k==K_REG){ sR=.23;vec3 q=vP;floa
 else if(k==K_VINYL){float a=vn3(vR*900.),b2=vn3(vR*vec3(320.));sH=(a*.00016+b2*.00022)*fine;al*=.86+.22*fbm3(vP*7.);sR=.60+.18*vn3(vP*40.);float du=smoothstep(.45,.8,vn3(vP*vec3(16.,9.,16.)));al=mix(al,vec3(.33,.29,.24),.055*du*max(vNo.y,0.));}
 else if(k==K_CLOTH){vec3 q=vR*2300.;float w=(sin(q.x)*sin(q.y+q.z)*.5+.5);fine=1.-smoothstep(.0004,.0011,fw);sH=w*.00010*fine+vn3(vR*60.)*.0010;float wear=fbm3(vR*vec3(6.,9.,6.)+3.);al*=mix(.86,.66+.42*w,fine)*(.72+.52*wear);al=mix(al,vec3(dot(al,vec3(.33)))*1.35,smoothstep(.52,.75,wear)*.35);sR=.93;}
 else if(k==K_DENIM){float d=(vR.x*.7+vR.y+vR.z*.55)*4600.,tf=1.-smoothstep(.00010,.00042,fw),t=mix(.5,.5+.5*sin(d),tf),y=vn3(vR*vec3(900.,300.,900.));sH=t*.00005*tf+vn3(vR*90.)*.0004;float w=fbm3(vR*vec3(11.,7.,11.)),sl=vn3(vec3(vR.x*420.,vR.y*60.,vR.z*420.));al*=mix(.9,.68+.34*t+.12*y,fine)*(.74+.42*w)*(.9+.2*sl*mid);al=mix(al,vec3(.36,.42,.46),smoothstep(.50,.85,w)*.14);sR=.90;}
+else if(k==K_CAPULANA){ // printed cotton: the print is laid on from three sides, in the cloth's own space, so it turns with her head
+  vec3 q=vR/(al.g>.5?.125:.165),w=pow(abs(normalize(vNr)),vec3(8.));w/=w.x+w.y+w.z;vec3 pr=texture2D(uCapulana,q.zy).rgb*w.x+texture2D(uCapulana,q.xz).rgb*w.y+texture2D(uCapulana,q.xy).rgb*w.z;
+  float fo=0.;if(al.g>.5){vec3 h=vR+vec3(0.,-.065,-.105);float an=atan(h.x,h.y),d=length(h);fo=1.-abs(vn3(vec3(an*7.5+3.,d*9.,1.))*2.-1.);fo=pow(fo,3.)*smoothstep(.02,.06,d)*(1.-.45*smoothstep(.12,.24,d));}else{float q1=vR.x*26.+vR.z*7.+vn3(vR*9.)*3.;fo=pow(1.-abs(fract(q1*.5)*2.-1.),6.)*.55;} // pleats: on her head they run together at the knot
+  float th=sin(vR.x*5200.)*sin((vR.y+vR.z)*5200.);sH=th*.00003*fine+vn3(vR*70.)*.0006-fo*.0035;al=pr*al.r*(1.-.42*fo)*(.86+.10*th*fine+.22*fbm3(vR*9.));sR=.88;}
 else if(k==K_METAL){sM=1.;sR=.30+.22*vn3(vR*vec3(60.,60.,22.));al*=.82+.25*vn3(vR*31.);}
 else if(k==K_RUBBER){sR=.80;al*=.8+.4*fbm3(vP*22.);sH=vn3(vR*260.)*.0002*fine;}
 else if(k==K_SKIN){float hr=smoothstep(.42,.24,abs(al.r-al.b)/max(al.r,.01));
@@ -100,7 +104,7 @@ else if(k==K_WEB){float r2=sin(vR.y*2600.+vR.x*900.);al*=.75+.35*r2*fine;sR=.72;
 else if(k==K_CORD){al*=.7+.4*sin(vR.y*3000.);sR=.8;}
 diffuseColor.rgb=al;gN=normalize(gl_FrontFacing?vNo:vNo);`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=clamp(sR,.04,1.);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=sM;')
-      .replace('#include <normal_fragment_begin>', `vec3 normal=normalize(vNormal);vec3 vd=normalize(vViewPosition);if(dot(normal,vd)<-.12&&k!=K_SKIN&&k!=K_HAIR&&k!=K_DENIM){normal=-normal;gN=-gN;}vec3 nonPerturbedNormal=normal;
+      .replace('#include <normal_fragment_begin>', `vec3 normal=normalize(vNormal);vec3 vd=normalize(vViewPosition);if(dot(normal,vd)<-.12&&k!=K_SKIN&&k!=K_HAIR&&k!=K_DENIM&&k!=K_CAPULANA){normal=-normal;gN=-gN;}vec3 nonPerturbedNormal=normal;
 {vec3 dx=dFdx(vViewPosition),dy=dFdy(vViewPosition);vec2 dh=vec2(dFdx(sH),dFdy(sH));vec3 r1=cross(dy,normal),r2=cross(normal,dx);float dt=dot(dx,r1);vec3 gr=sign(dt)*(dh.x*r1+dh.y*r2);normal=normalize(abs(dt)*normal-gr);}`).replace('#include <normal_fragment_maps>', '')
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
 { if(vAo>=0.){float o=openness(vP,gN);gAo=vAo*clamp(o*.30,.02,1.);float self=1.-smoothstep(.19,.21,length((vP-vec3(-.28,-.35,.05))*vec3(1.,.42,.55)));gSun=sunIn(vP+gN*.004,self);
@@ -109,7 +113,7 @@ diffuseColor.rgb=al;gN=normalize(gl_FrontFacing?vNo:vNo);`)
   reflectedLight.directDiffuse*=gSun;reflectedLight.directSpecular*=gSun;
   vec3 warm=vAo>=0.?directionalLights[0].color*diffuseColor.rgb*vAo*(.010+.030*max(0.,dot(gN,vec3(0.,-.5,.5)))*.8):vec3(0.);
   if(k==K_SKIN){float hk=al.r-al.b>al.r*.3?1.:.0;float wr=max(0.,(dot(normal,directionalLights[0].direction)+.35)/1.35)-max(0.,dot(normal,directionalLights[0].direction));reflectedLight.directDiffuse+=directionalLights[0].color*al*mix(vec3(.5),vec3(1.,.62,.50),hk)*wr*gSun*.20;}
-  if(k==K_CLOTH||k==K_DENIM||k==K_WEB||k==K_CARPET||k==K_CORD){reflectedLight.directSpecular*=.22;reflectedLight.indirectSpecular*=.3;}else if(k==K_VINYL||k==K_LINER||k==K_RUBBER)reflectedLight.directSpecular*=.6;
+  if(k==K_CLOTH||k==K_DENIM||k==K_CAPULANA||k==K_WEB||k==K_CARPET||k==K_CORD){reflectedLight.directSpecular*=.22;reflectedLight.indirectSpecular*=.3;}else if(k==K_VINYL||k==K_LINER||k==K_RUBBER)reflectedLight.directSpecular*=.6;
   reflectedLight.indirectDiffuse*=gAo;reflectedLight.indirectDiffuse+=warm;reflectedLight.indirectSpecular*=vAo>=0.?(sR<.2||sM>.5?min(1.,gAo*1.5):gAo*gAo*1.4):1.;}`);
   };
   m.customProgramCacheKey = () => 'cockpit' + (cut ? 1 : 0) + quality.level;
@@ -147,7 +151,7 @@ function propMaterial(own) {
 
 export function createCockpit(ctx) {
   const t0 = performance.now(), { flight, cabin, camera } = ctx, level = quality.level, rnd = rng(41);
-  const parts = Array.from({ length: P.COUNT }, () => new THREE.Matrix4()), shared = { uPart: { value: parts }, uAtlas: { value: drawAtlas(level, ctx.flight?.route) }, uCard: { value: 0 } };
+  const parts = Array.from({ length: P.COUNT }, () => new THREE.Matrix4()), shared = { uPart: { value: parts }, uAtlas: { value: drawAtlas(level, ctx.flight?.route) }, uCapulana: { value: drawCapulana(level) }, uCard: { value: 0 } };
   setDetail([.55, .68, .8][level]); const b = new Builder(), marks = [['atlas', performance.now() - t0]]; pilot(b, rnd, level); marks.push(['pilot', performance.now() - t0]); inside(b, rnd, level); outside(b); marks.push(['plane', performance.now() - t0]); // near things first: less is drawn twice
   const g = b.build(k => k === K.HULL || k === K.LINER), gb = new Builder(), sb = new Builder(); glass(gb); struts(sb); const gg = gb.build(), sg = sb.build(), pg = new THREE.RingGeometry(.09, .86, 64, 1);
   function craft(soft) { // the model once more with its own sun; geometry and textures are shared

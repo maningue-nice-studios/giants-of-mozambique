@@ -79,3 +79,15 @@ export function drawAtlas(level, route) {
   { disc(784, 1640, 140, '#0e1011'); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = THREE.RepeatWrapping; return t;
 }
+
+// The cloth of her capulana and her lenço, one print for both; it repeats every fifteen centimetres or so. Drawn for this game: suns with cashews between them.
+// Warm colours and a busy print are for good days. White, red and black together are left alone: that is read as sorcery (revistas.up.ac.mz/waarya, article 19).
+export function drawCapulana(level) {
+  const N = level ? 512 : 256, cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d'); g.scale(N / 512, N / 512); const TAU = Math.PI * 2, YELLOW = '#f0ab1e', ORANGE = '#d9541a', BLUE = '#1c3a86', CREAM = '#fbeccb', GREEN = '#1f7a55';
+  const disc = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }, rays = (x, y, n, r0, r1, w, c) => { g.fillStyle = c; for (let i = 0; i < n; i++) { const a = i / n * TAU; g.beginPath(); g.moveTo(x + Math.cos(a - w) * r0, y + Math.sin(a - w) * r0); g.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1); g.lineTo(x + Math.cos(a + w) * r0, y + Math.sin(a + w) * r0); g.fill(); } }, dots = (x, y, n, r, s, c) => { for (let i = 0; i < n; i++) disc(x + Math.cos(i / n * TAU) * r, y + Math.sin(i / n * TAU) * r, s, c); };
+  const sun = (x, y) => { rays(x, y, 20, 96, 140, .13, ORANGE); disc(x, y, 104, BLUE); dots(x, y, 20, 88, 7, CREAM); disc(x, y, 72, YELLOW); rays(x, y, 12, 40, 70, .2, ORANGE); disc(x, y, 42, GREEN); disc(x, y, 27, CREAM); disc(x, y, 14, BLUE); };
+  const cashew = (x, y, a) => { g.save(); g.translate(x, y); g.rotate(a); g.lineCap = 'round'; for (const [w, c] of [[44, BLUE], [30, CREAM], [12, ORANGE]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.arc(0, 0, 30, -1.7, 1.5); g.stroke(); } g.restore(); };
+  g.fillStyle = YELLOW; g.fillRect(0, 0, 512, 512); g.fillStyle = 'rgba(217,84,26,.55)'; for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) { g.beginPath(); g.arc(i * 32 + (j % 2) * 16, j * 32 + 8, 4, 0, TAU); g.fill(); }
+  for (const x of [0, 512]) for (const y of [0, 512]) sun(x, y); sun(256, 256); for (const [x, y, a] of [[256, 0, .4], [256, 512, .4], [0, 256, 3.5], [512, 256, 3.5]]) cashew(x, y, a);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
