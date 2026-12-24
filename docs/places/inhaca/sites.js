@@ -36,7 +36,8 @@ SITES.push({ name: 'santa_maria', id: 'santa_maria', xz: [19750, -5450], r: 60, 
     b.set('#b9b4a6', K.concrete, .5); const back = [-340 - 262, 340 + 285]; for (const s of back) { const c = at(s, 0, 0), y = H(c[0], c[2]); b.push(c[0], y - 2, c[2], atan2(-v[1], v[0])); b.box(0, 0, 0, 44, 20, 40, { tx: .92, tz: .7 }); b.pop(); }
     b.set('#a9a69c', K.gloss, .4); for (const k of [-W / 2 - .4, W / 2 + .4]) { const cab = []; const c0 = at(back[0], k, 0), c1 = at(back[1], k, 0); cab.push([c0[0], H(c0[0], c0[2]) + 14, c0[2]]); for (let s = -340; s <= 340; s += 20) cab.push(at(s, k * (1 + .08 * Math.abs(s) / 340), deckY(0) + 5 + (T - DECK - 5) * (s / 340) ** 2)); cab.push([c1[0], H(c1[0], c1[2]) + 14, c1[2]]); b.tube(cab, .34, 5); for (let s = -324; s <= 324; s += 12) { const y = deckY(0) + 5 + (T - DECK - 5) * (s / 340) ** 2; b.bar(at(s, k * (1 + .08 * Math.abs(s) / 340), y), at(s, k, deckY(s)), .07, 3); } } yield;
     b.set('#d9d5c8', K.gloss, .3); P.forEach((p, i) => { if (i % 2) return; for (const k of [-1, 1]) { const x = p[0] + side[i][0] * k * W * .47, z = p[2] + side[i][1] * k * W * .47; b.bar([x, p[1], z], [x, p[1] + 9, z], .09, 4); } });
-    const cars = []; for (let i = 3; i < P.length - 3; i++) if (S.r() < .5) { const k = S.r() < .5 ? 1 : -1, o = k * lerp(3.6, 8, S.r() < .5 ? 0 : 1); cars.push({ x: P[i][0] + side[i][0] * o, y: P[i][1] + .02, z: P[i][2] + side[i][1] * o, ry: atan2(side[i][1], -side[i][0]) + (k > 0 ? PI : 0) + PI / 2 }); } S.cars(cars, 2600);
+    // two lanes each way, on the left as everywhere in Mozambique: down to Katembe on the one side, up to the city on the other. The outer lane is the slower one
+    S.traffic(P.slice(2, -2), [[-8.6, 1, 16], [-4.4, 1, 20], [4.4, -1, 20], [8.6, -1, 16]], 5200, [150, 105, 85][quality.level]);
     S.tops = [at(-340, 0, T), at(340, 0, T), at(0, 0, DECK + 4), at(-340, 0, DECK), at(340, 0, DECK), at(-170, 0, DECK), at(170, 0, DECK)]; },
   points: S => S.tops }); }
 

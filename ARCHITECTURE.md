@@ -86,7 +86,7 @@ They were made once by the Python scripts in `tools/pipeline`, in this order, wi
 4. `cells.py` makes the large tiles from Sentinel-2 colour and Copernicus heights.
 5. `fine.py`, `ground.py` and `roads.py` make the small tiles, the horizon sheet and the roads.
 6. `clouds.py` takes clouds off the open sea of the horizon sheet (only where the place asks for it).
-7. `skyline.py`, for a flight over a big city (`SKYLINE` in its file): a plain box for every tall or large building, `data/skyline.bin`, drawn by `js/scenery/skyline.js` far beyond the houses of `towns.js`. `city` in `place.js` says where the ground keeps the satellite's colours.
+7. `skyline.py`, for a flight over a big city (`SKYLINE` in its file): a plain box for every tall or large building, `data/skyline.bin`, drawn by `js/scenery/skyline.js` far beyond the houses of `towns.js`. `city` in `place.js` says where the ground keeps the satellite's colours. Cars on a bridge or a road of a landmark: `S.traffic(path, lanes, far, gap)` in `js/scenery/landmarks.js` drives them; `S.cars` is for parked ones.
 
 Three more things a file in `places/` may say: `BAYS` (points inside lagoons that people know as a bay, with beaches and boats of their own), `LANDING_Y` (the height of the landing field, where the game's ground differs from the map's) and `SLOPE` (a strip that is not level).
 8. `bay.py` marks the bays as sheltered water. Run it again after `cells.py`.
