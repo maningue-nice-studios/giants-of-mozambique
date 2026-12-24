@@ -399,6 +399,7 @@ const SITES = PLACE.fish;
 export async function create(ctx) {
   const place = s => { const h = ctx.flight.headingAt(s.km * 1000), p = ctx.flight.path(s.km * 1000); return { ...s, x: p.x + Math.cos(h) * s.right, z: p.z - Math.sin(h) * s.right, yaw: s.yaw ?? h + Math.PI }; };
   makeFroth(ctx.scene); const R = ctx.rng, seed = () => makeRng(R() * 1e9 | 0), items = []; for (const [k, f] of [['whale_sharks', whaleSharks], ['mantas', mantas], ['turtles', turtles], ['dolphins', dolphinPod], ['surf', surfDolphins], ['rays', stingrays], ['dugongs', dugongs]]) for (const s of SITES[k] || []) items.push(f(ctx, seed(), place(s)));
+  if (PLACE.tracks) items.push(...(await import('./tracks.js')).tracks({ ctx, list: PLACE.tracks, place, item, School, R })); // on the beach by first light
   const said = {}, NEAR = { whale_shark: 1150, manta_ray: 950, bottlenose_dolphin: 1300, leatherback_turtle: 850, dugong: 1000 };
   let quiet = 0; const hear = dt => { quiet -= dt; if (quiet > 0) return; for (const i of items) if (!said[i.id] && i.visible > .5 && has('first.' + i.id) && i.dist < (NEAR[i.id] || 800) && ctx.flight.warp < .2) { said[i.id] = 1; quiet = 12; ctx.say(both('first.' + i.id)); return; } };
   return { items, update(dt, t) { look(ctx.camera, t); run(); froth.update(); hear(dt); } };

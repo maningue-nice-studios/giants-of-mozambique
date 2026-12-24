@@ -37,7 +37,7 @@ A web page that draws the real coast of Mozambique in 3D, flies you along it, an
 | Judge | `photo.js` | what is in the frame, the focus, the stars |
 | Pilot | `pilot.js` | what Tia Celeste says, the place names, the hints |
 | Land and sea | `world/` | map tiles, ground, waves, spray |
-| Animals | `life/` | `fish.js` (everything that swims, except whales), `whales.js`, `birds.js`, `shore.js` |
+| Animals | `life/` | `fish.js` (everything that swims, except whales), `tracks.js` (what turtles leave on the beach, and one still on her way: `tracks` in `place.js`), `whales.js`, `birds.js`, `shore.js` |
 | Places and people | `scenery/`, `secrets.js` | airport, lighthouse, houses, trees, boats, surfers, one surprise |
 | Picture | `render.js`, `render/` | sun, sky, haze, depth of field, the final image |
 | Aeroplane | `cockpit.js`, `cockpit/` | the cabin around you and the plane on the title page |
@@ -87,6 +87,8 @@ They were made once by the Python scripts in `tools/pipeline`, in this order, wi
 5. `fine.py`, `ground.py` and `roads.py` make the small tiles, the horizon sheet and the roads.
 6. `clouds.py` takes clouds off the open sea of the horizon sheet (only where the place asks for it).
 7. `skyline.py`, for a flight over a big city (`SKYLINE` in its file): a plain box for every tall or large building, `data/skyline.bin`, drawn by `js/scenery/skyline.js` far beyond the houses of `towns.js`. `city` in `place.js` says where the ground keeps the satellite's colours.
+
+Three more things a file in `places/` may say: `BAYS` (points inside lagoons that people know as a bay, with beaches and boats of their own), `LANDING_Y` (the height of the landing field, where the game's ground differs from the map's) and `SLOPE` (a strip that is not level).
 8. `bay.py` marks the bays as sheltered water. Run it again after `cells.py`.
 
 `scans.py`, `nature.py` and `palm.py` made the ground, plants and rocks in `docs/assets`. The raw downloads (`raw/`) are not in this repository, so running the pipeline again means fetching them first.

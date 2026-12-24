@@ -94,6 +94,10 @@ SPECIES.lesser_crested_tern = scaled(SPECIES.cape_gannet, .55, { tail: { len: .1
 SPECIES.greater_crested_tern = scaled(SPECIES.cape_gannet, .64, { tail: { len: .17, mid: .07, col: () => [.70, .71, .73] }, legs: { col: '#1a1a1a' }, eye: { iris: '#120d0a', ring: '#0c0c0d', rw: 1.2 }, more: { hz: 3.5, seed: 29, glow: .06,
   wingCol(f, c) { const t = smooth(.72, 1, f) * .5; return [mix3([.42, .44, .48], [.28, .29, .32], t), W0]; }, flightCol: () => [[.31, .32, .35], [.60, .60, .61]] },
   paint(a, p, h, m) { if (a < .104 - .012 * Math.max(0, h) * (1 - h)) return mix3(srgb('#d9c22f'), srgb('#e9d968'), smooth(.05, 0, a)); const white = [.965, .965, .955], cap = smooth(.02, .14, h - .10) * smooth(.128, .136, a) * smooth(.262, .235, a + .02 * (m - .5)); const back = smooth(.05, .22, h - .15) * smooth(.30, .36, a) * smooth(.70, .64, a); return mix3(mix3(white, [.46, .48, .52], back), [.035, .035, .04], cap); } });
+// Common tern, as it looks in our summer, out of breeding dress: small, long-tailed, a dark bill, the black of the cap drawn back from a white forehead
+SPECIES.common_tern = scaled(SPECIES.cape_gannet, .47, { tail: { len: .15, mid: .05, col: () => [.84, .85, .86] }, legs: { col: '#5a2018' }, eye: { iris: '#120d0a', ring: '#0c0c0d', rw: 1.2 }, more: { hz: 4.2, seed: 31, glow: .06,
+  wingCol(f, c) { const t = smooth(.70, 1, f) * .6; return [mix3([.62, .64, .67], [.33, .34, .37], t), W0]; }, flightCol: () => [[.36, .37, .40], [.64, .64, .65]] },
+  paint(a, p, h, m) { if (a < .104 - .012 * Math.max(0, h) * (1 - h)) return mix3([.05, .045, .045], srgb('#7c2a1e'), smooth(.05, .1, a) * .5); const white = [.965, .965, .955], cap = smooth(.02, .14, h - .10) * smooth(.136, .150, a) * smooth(.262, .235, a + .02 * (m - .5)), back = smooth(.05, .22, h - .15) * smooth(.30, .36, a) * smooth(.70, .64, a); return mix3(mix3(white, [.62, .64, .67], back), [.035, .035, .04], cap); } });
 // Grey-headed gull: smaller and paler than the big gulls of the south, red bill, grey hood
 SPECIES.grey_headed_gull = scaled(SPECIES.kelp_gull, .77, { tail: {}, legs: { col: '#c2402c' }, eye: { iris: '#e9e2c4', ring: '#c23a26', rw: 1.4 }, more: { hz: 3.5, seed: 23, glow: .05,
   wingCol: (f, c) => [mix3([.42, .44, .47], [.50, .52, .55], c), [.66, .67, .69]], flightCol(f, r, prim) { const tip = prim ? smooth(.55, .62, r) * smooth(.95, .90, r) : 0; return [mix3(prim ? [.62, .63, .65] : [.44, .46, .49], [.03, .03, .035], tip), mix3([.50, .51, .53], [.06, .06, .07], tip)]; } },
@@ -439,6 +443,7 @@ export async function create(ctx) {
   // ================= flights on the move =================
   // Small parties going the same way as the aeroplane, a little below it and off to one side. They are slower, so we draw level, look, and leave them behind.
   const TRAVEL = { // v m/s, spacing behind and beside the next bird, share of birds on the long arm, flap: strength; glide: how much they coast
+    common_tern: { v: 16, back: 2.4, lat: 1.0, long: .8, amp: .55, coast: .5, cry: 'gull' },
     lesser_crested_tern: { v: 17, back: 2.7, lat: 1.1, long: .8, amp: .5, coast: .52, cry: 'gull' }, greater_crested_tern: { v: 17, back: 3.1, lat: 1.3, long: .8, amp: .5, coast: .52, cry: 'gull' }, pink_backed_pelican: { v: 15, back: 2.6, lat: 1.9, long: .5, amp: .42, cry: 'pelican' },
     greater_flamingo: { v: 16.5, back: 1.75, lat: 1.0, long: .7, amp: .42, coast: .8, cry: 'flamingo' } };
   const HN = 128, lane = { x: 0, y: 0, z: 0, h: 0 }, hs = [0, 0, 0, 0, 0];

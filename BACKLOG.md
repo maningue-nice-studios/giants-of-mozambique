@@ -2,9 +2,17 @@
 
 Ideas for later. None of this is in the game yet.
 
-## The next flight: Bilene
+## Another flight
 
 What each needs: a file in `tools/pipeline/places/`, its satellite pictures, a list of animals with sources in `research/`, its landmarks, and its words in both languages. How the parts fit: ARCHITECTURE.md, "One game, several flights".
+
+## Bilene, still to come
+
+- A Mozambican reader for every Portuguese line.
+- Birds of the lagoon that the sources do name but the game cannot draw yet: pied kingfisher, African fish eagle, grey heron, cormorant. And the hawksbill turtle.
+- Flamingos were in the plan: only with a better source than a travel page.
+- Somebody who knows the place should say whether the Rocha das Tartarugas is where the game has it.
+- Hatchlings on their way to the sea: in these weeks the first nests of October may be due.
 
 ## Maputo to Inhaca, still to come
 

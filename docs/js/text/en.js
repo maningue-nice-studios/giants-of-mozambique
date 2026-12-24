@@ -10,7 +10,7 @@ export default {
     vilankulo: { name: 'Vilankulo', sub: 'Bazaruto and the bay, late morning, low tide', lead: 'Turquoise water, white sandbanks and an open window. Somewhere in the sea grass there are dugongs. Find them.' },
     tofo: { name: 'Tofo', sub: 'Inhambane, the reefs and the bay, late afternoon', lead: 'An open window, a long lens, and the sea off Tofo in the late afternoon sun. Find the whale shark.' },
     inhaca: { name: 'Maputo to Inhaca', sub: 'The city, the bridge, the elephants, and a landing on the island, early morning', lead: 'Up before the traffic. Over the bridge and the plains, and out to an island where we land. Find the elephants.' },
-    soon: 'Next: Bilene',
+    bilene: { name: 'Bilene', sub: 'The lagoon, the Limpopo and the turtle beach, sunrise', lead: 'The sun is barely up, and somebody walked on the beach in the night. Read the tracks, detective. Find the leatherback turtle.' },
   },
   fail: { card: 'The graphics card dropped us. Your notebook is safe. Reload to fly on.', webgl: 'This game needs WebGL 2. Turn on hardware acceleration in your browser, or try another browser.', load: 'Something went wrong while loading. Reload the page to try again.' },
   load: { oil: 'Checking the oil', map: 'Unfolding the map', wind: 'Waiting for the wind to drop', offline: 'No connection. Waiting for it to come back', slow: 'A slow line today. Still loading',

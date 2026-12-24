@@ -1,5 +1,5 @@
 // Which flight this is. ?place=tofo in the address, else the last one chosen on the title page, else the first of the list.
-export const FLIGHTS = ['vilankulo', 'tofo', 'inhaca'];
+export const FLIGHTS = ['vilankulo', 'tofo', 'inhaca', 'bilene'];
 let kept = null; try { kept = localStorage.getItem('giants-place'); } catch {}
 const asked = new URLSearchParams(location.search).get('place');
 export const ID = FLIGHTS.find(f => f === asked) || FLIGHTS.find(f => f === kept) || FLIGHTS[0];

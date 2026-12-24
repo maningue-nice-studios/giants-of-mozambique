@@ -9,14 +9,14 @@ Photo flights over the real coast of Mozambique, by **Maningue Nice Studios**. A
 | ![A dugong and her calf, photographed in the game](docs/media/dugong.jpg) | ![The sandbanks off Vilankulo in the game](docs/media/sandbanks.jpg) |
 |---|---|
 | ![A family of elephants south of Maputo Bay in the game](docs/media/elephants.jpg) | ![The bridge from Maputo to Katembe in the game](docs/media/bridge.jpg) |
+| ![A leatherback turtle going back to the sea after nesting, in the game](docs/media/tracks.jpg) | ![The lagoon of Bilene at sunrise in the game](docs/media/bilene.jpg) |
 
 | Flight | Where | Light | Find first |
 |---|---|---|---|
 | **Vilankulo** | the bay, Santa Carolina, the lighthouse, the dunes and the ocean side of the Bazaruto islands, 178 km | morning, low tide | the dugong |
 | **Tofo** | Inhambane, Tofo, Barra and the bay, 106 km | late afternoon | the whale shark |
 | **Maputo to Inhaca** | the city, the Katembe bridge, the plains of Maputo National Park, Portuguese Island, the lighthouse, and a landing on Inhaca, 190 km | early morning | the elephants |
-
-Next: Bilene.
+| **Bilene** | the lagoon, the Limpopo and the lighthouse of Monte Belo, the long beach where turtles nest, the white dunes and the western lakes, 129 km | sunrise | the leatherback turtle, and her tracks |
 
 It runs in a browser on a laptop, tablet or phone. Nothing to install. Your pictures stay on your own device.
 
@@ -30,7 +30,7 @@ All words are in pairs of files with the same keys: `docs/js/text/en.js` and `pt
 
 This game grew out of **[Giants of Tofo](https://github.com/nlauchande/giants-of-tofo)**, its first flight. Giants of Tofo is built on **[Cape of Good Shots](https://github.com/karischoonbee/overstrand_photography_sim) by [karischoonbee](https://github.com/karischoonbee)**, the same kind of flight along the south coast of Africa: the aeroplane, the pilot, the sea, the light, the notebook and most of the engine come from there, and so do the ground scans and every sound recording, which are used here unchanged. That game is based on **[Mabamba](https://github.com/soldierinwhite/mabamba) by [soldierinwhite](https://github.com/soldierinwhite)**, a photo safari by canoe through a papyrus swamp in Uganda. The renderer, the sky and light, the depth of field, the way photographs are judged, the foundations of the sound engine and the test tools began there. If you like this one, go and play those two.
 
-What is new here, in December 2026: a choice of flights, the whole game in Portuguese and English, and the flight over Vilankulo and the Bazaruto islands with its map, its line of flight, its dugongs, its places and its words. After it came Maputo to Inhaca, with a whole city, elephants, hippos and zebras, and a flight that ends somewhere else than it began.
+What is new here, in December 2026: a choice of flights, the whole game in Portuguese and English, and the flight over Vilankulo and the Bazaruto islands with its map, its line of flight, its dugongs, its places and its words. After it came Maputo to Inhaca, with a whole city, elephants, hippos and zebras, and a flight that ends somewhere else than it began. The last one so far is Bilene, at sunrise, with the tracks that turtles leave on the beach.
 
 The people who made this version are named in the game under Notebook, Credits. Their names live in one place: `TEAM` in `docs/js/place.js`.
 

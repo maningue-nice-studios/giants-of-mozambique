@@ -1,0 +1,153 @@
+{
+ "about": "What the flight over Bilene says, and where it comes from. Read again by a Mozambican eye before you trust it.",
+ "animals": [
+  {
+   "id": "leatherback_turtle",
+   "latin": "Dermochelys coriacea",
+   "facts": "Nests on the beach of Bilene, October to the end of February. That one of them is still on the sand at sunrise, and where, is invented; leatherbacks do now and then finish after dawn",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2018/12/1544513991-Reserva_Bilene_Situacao_Biofisica_Socioeconomica_Actual_Vcorrigida_final_Junho_2008.pdf",
+    "https://en.wikipedia.org/wiki/Leatherback_sea_turtle",
+    "https://flatbacks.dbca.wa.gov.au/sites/default/files/2024-10/2023_619_TurtleMonitoringFieldGuide_FULL%28compressed%29.pdf",
+    "https://coolumcoastcare.org.au/media/2022/03/marine-turtle-field-guide.pdf"
+   ]
+  },
+  {
+   "id": "loggerhead_turtle",
+   "latin": "Caretta caretta",
+   "facts": "Nests on the same beach in the same months, the most frequent of the two",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2018/12/1544513991-Reserva_Bilene_Situacao_Biofisica_Socioeconomica_Actual_Vcorrigida_final_Junho_2008.pdf",
+    "https://flatbacks.dbca.wa.gov.au/sites/default/files/2024-10/2023_619_TurtleMonitoringFieldGuide_FULL%28compressed%29.pdf",
+    "https://coolumcoastcare.org.au/media/2022/03/marine-turtle-field-guide.pdf"
+   ]
+  },
+  {
+   "id": "turtle_tracks",
+   "latin": "",
+   "facts": "Leatherback: about two metres wide, both front flippers together, a line from the tail. Loggerhead: about a metre, flippers in turn. Where this night's tracks lie is invented",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2018/12/1544513991-Reserva_Bilene_Situacao_Biofisica_Socioeconomica_Actual_Vcorrigida_final_Junho_2008.pdf",
+    "https://en.wikipedia.org/wiki/Leatherback_sea_turtle",
+    "https://en.wikipedia.org/wiki/Loggerhead_sea_turtle",
+    "https://flatbacks.dbca.wa.gov.au/sites/default/files/2024-10/2023_619_TurtleMonitoringFieldGuide_FULL%28compressed%29.pdf",
+    "https://coolumcoastcare.org.au/media/2022/03/marine-turtle-field-guide.pdf"
+   ]
+  },
+  {
+   "id": "green_turtle",
+   "latin": "Chelonia mydas",
+   "facts": "Seen all year at the Rocha das Tartarugas, mostly young ones of middle size",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2018/12/1544513991-Reserva_Bilene_Situacao_Biofisica_Socioeconomica_Actual_Vcorrigida_final_Junho_2008.pdf"
+   ]
+  },
+  {
+   "id": "vervet_monkey",
+   "latin": "Chlorocebus pygerythrus",
+   "facts": "Lives in the woods on the dunes of Bilene. The three places in the game are a guess",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2018/12/1544513991-Reserva_Bilene_Situacao_Biofisica_Socioeconomica_Actual_Vcorrigida_final_Junho_2008.pdf"
+   ]
+  },
+  {
+   "id": "common_tern",
+   "latin": "Sterna hirundo",
+   "facts": "On the list of birds of the study. Drawn in the dress it wears here in summer, dark bill and white forehead",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2018/12/1544513991-Reserva_Bilene_Situacao_Biofisica_Socioeconomica_Actual_Vcorrigida_final_Junho_2008.pdf",
+    "https://en.wikipedia.org/wiki/Common_tern",
+    "https://sabap2.birdmap.africa/docs/sabap1/327.pdf"
+   ]
+  },
+  {
+   "id": "bottlenose_dolphin",
+   "latin": "Tursiops aduncus",
+   "facts": "Along this coast all year; the study of Bilene itself does not mention dolphins",
+   "sources": [
+    "https://www.marinemammalhabitat.org/factsheets/mozambique-coastal-breeding-grounds/"
+   ]
+  },
+  {
+   "id": "humpback_dolphin",
+   "latin": "Sousa plumbea",
+   "facts": "Along this coast in shallow water, endangered, caught in nets; the study of Bilene itself does not mention dolphins",
+   "sources": [
+    "https://www.marinemammalhabitat.org/factsheets/mozambique-coastal-breeding-grounds/"
+   ]
+  }
+ ],
+ "left_out": [
+  {
+   "name": "Flamingos",
+   "why": "In the plan, but the only source found for Bilene is a travel page"
+  },
+  {
+   "name": "Pied kingfisher, African fish eagle, grey heron, cormorant",
+   "why": "The study has them at the lagoon, but the game has no models of them yet"
+  },
+  {
+   "name": "Hawksbill turtle",
+   "why": "In the study, no model yet"
+  },
+  {
+   "name": "Ghost crab, suni, red duiker",
+   "why": "In the study; too small or too hidden to photograph from an aeroplane"
+  },
+  {
+   "name": "Crocodile",
+   "why": "Left out on purpose, as in the other flights"
+  },
+  {
+   "name": "Humpback whale",
+   "why": "Passes from July to November"
+  }
+ ],
+ "places": [
+  {
+   "name": "Lagoon of Bilene (Uembje)",
+   "facts": "The only lagoon of this piece of coast that is joined to the sea, from time to time, by the canal of Belacuane or das Dores. Its length is measured on the map of the game",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2018/12/1544513991-Reserva_Bilene_Situacao_Biofisica_Socioeconomica_Actual_Vcorrigida_final_Junho_2008.pdf"
+   ]
+  },
+  {
+   "name": "Turtle rocks",
+   "facts": "Rocha das Tartarugas, also Miradouro: a scarp of about 31 m from which people watch turtles. That it is the point at 25.33 S, 33.24 E is a guess from the satellite picture",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2018/12/1544513991-Reserva_Bilene_Situacao_Biofisica_Socioeconomica_Actual_Vcorrigida_final_Junho_2008.pdf"
+   ]
+  },
+  {
+   "name": "Limpopo",
+   "facts": "About 1,750 km; South Africa, Botswana, Zimbabwe, Mozambique; the great flood of 2000",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Limpopo_River",
+    "https://en.wikipedia.org/wiki/2000_Mozambique_flood"
+   ]
+  },
+  {
+   "name": "Monte Belo lighthouse",
+   "facts": "1914; round white tower of 14 m with a red lantern, rising through the keeper's house of one floor; light 93 m above the sea; about 2 km from the mouth of the Limpopo; seems to have been dark in 2010. Size of the house, windows and shed are a guess",
+   "sources": [
+    "https://ibiblio.org/lighthouse/mozs.htm",
+    "https://ibiblio.org/lighthouse/resources/moz/MonteBelo.htm",
+    "https://en.wikipedia.org/wiki/List_of_lighthouses_in_Mozambique"
+   ]
+  },
+  {
+   "name": "Bilene airfield",
+   "facts": "Out of use. Line of the strip from OpenStreetMap; hut and parked aeroplanes are invented",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bilene"
+   ]
+  },
+  {
+   "name": "White dunes",
+   "facts": "Outline and heights from the satellite; inner dunes of more than 80 m",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2018/12/1544513991-Reserva_Bilene_Situacao_Biofisica_Socioeconomica_Actual_Vcorrigida_final_Junho_2008.pdf"
+   ]
+  }
+ ]
+}
