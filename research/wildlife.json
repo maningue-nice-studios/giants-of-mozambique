@@ -1,0 +1,130 @@
+[
+ {
+  "id": "whale_shark",
+  "latin": "Rhincodon typus",
+  "when_and_where": "all year; 202 seen in aerial surveys 2004-2008, within about 750 m of the coast; sightings later fell by 79 percent",
+  "sources": [
+   "https://www.keybiodiversityareas.org/site/factsheet/49172",
+   "https://doi.org/10.3354/meps10290",
+   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5755488/"
+  ]
+ },
+ {
+  "id": "manta_ray",
+  "latin": "Mobula alfredi, Mobula birostris",
+  "when_and_where": "all year on the reefs off Tofo and Praia da Rocha; more than 1000 reef mantas identified; sightings fell by 88 percent",
+  "sources": [
+   "https://doi.org/10.3354/meps10290",
+   "https://www.keybiodiversityareas.org/site/factsheet/49172"
+  ]
+ },
+ {
+  "id": "green_turtle",
+  "latin": "Chelonia mydas",
+  "when_and_where": "all year",
+  "sources": [
+   "https://www.frontiersin.org/articles/10.3389/fmars.2016.00288"
+  ]
+ },
+ {
+  "id": "loggerhead_turtle",
+  "latin": "Caretta caretta",
+  "when_and_where": "all year; nests at Tofo",
+  "sources": [
+   "https://www.frontiersin.org/articles/10.3389/fmars.2016.00288"
+  ]
+ },
+ {
+  "id": "leatherback_turtle",
+  "latin": "Dermochelys coriacea",
+  "when_and_where": "very rare: two records in the study",
+  "sources": [
+   "https://www.frontiersin.org/articles/10.3389/fmars.2016.00288"
+  ]
+ },
+ {
+  "id": "bottlenose_dolphin",
+  "latin": "Tursiops aduncus",
+  "when_and_where": "all year",
+  "sources": [
+   "https://www.marinemammalhabitat.org/"
+  ]
+ },
+ {
+  "id": "humpback_dolphin",
+  "latin": "Sousa plumbea",
+  "when_and_where": "all year, close to the shore, small groups; endangered",
+  "sources": [
+   "https://www.marinemammalhabitat.org/"
+  ]
+ },
+ {
+  "id": "smalleye_stingray",
+  "latin": "Megatrygon microps",
+  "when_and_where": "all year, rarely seen",
+  "sources": [
+   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6568249/"
+  ]
+ },
+ {
+  "id": "humpback_whale",
+  "latin": "Megaptera novaeangliae",
+  "when_and_where": "June to October only: it is left out of the December flight",
+  "sources": [
+   "https://www.keybiodiversityareas.org/site/factsheet/49172",
+   "https://www.accommodationmozambique.co.za"
+  ]
+ },
+ {
+  "id": "beach_horse",
+  "latin": "Equus caballus",
+  "when_and_where": "rides on Tofo and Barra beaches",
+  "sources": [
+   "https://www.accommodationmozambique.co.za"
+  ]
+ },
+ {
+  "id": "vervet_monkey",
+  "latin": "Chlorocebus pygerythrus",
+  "when_and_where": "coastal forest and gardens at Tofo",
+  "sources": [
+   "https://www.mangobeachtofo.co.za"
+  ]
+ },
+ {
+  "id": "greater_flamingo",
+  "latin": "Phoenicopterus roseus",
+  "when_and_where": "Inhambane Bay and Barra mudflats",
+  "sources": [
+   "https://www.camacdonald.com/birding/africamozambique.htm"
+  ]
+ },
+ {
+  "id": "pink_backed_pelican",
+  "latin": "Pelecanus rufescens",
+  "when_and_where": "quiet water at Barra",
+  "sources": [
+   "https://www.camacdonald.com/birding/africamozambique.htm"
+  ]
+ },
+ {
+  "id": "crab_plover",
+  "latin": "Dromas ardeola",
+  "when_and_where": "about 300 on the mudflats at Barra in the southern summer",
+  "sources": [
+   "https://www.camacdonald.com/birding/africamozambique.htm",
+   "https://www.faansiepeacock.com"
+  ]
+ },
+ {
+  "id": "lesser_crested_tern",
+  "latin": "Thalasseus bengalensis",
+  "when_and_where": "coast and bay",
+  "sources": [
+   "https://www.camacdonald.com/birding/africamozambique.htm"
+  ]
+ },
+ {
+  "note": "Looked at and left out for now: dugong (few or none left in the bay), zebra shark (stays too deep to be seen from the air), ghost crab and flap-necked chameleon (no source found that names Tofo). Humpback calls, sizes and colours of the models follow general references and are not measured at Tofo."
+ }
+]

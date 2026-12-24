@@ -1,0 +1,16 @@
+// The thing nobody will believe without a picture: one man in red. Only in a December flight.
+import * as THREE from 'three';
+import { SEASON } from './shared.js';
+export async function create(ctx) {
+  const { scene, terrain, flight, fx, sound, rng } = ctx, items = [], v = new THREE.Vector3(); if (SEASON.winter) return { items, update() {} };
+  const opts = { fx, rng, quality: ctx.quality }, base = (id, extra) => { const group = new THREE.Group(); scene.add(group); const it = { id, group, center: new THREE.Vector3(0, -900, 0), reach: 2600, size: 10, visible: 0, special: false, ...extra }; items.push(it); return it; };
+  const grab = async (path, name) => { try { return (await import(path))[name]; } catch (e) { console.info('secret without', name, e.message); return null; } };
+  // a point beside the line, d metres to the right of the aeroplane's path
+  const beside = (s, d, out) => { flight.path(s, out); const h = flight.headingAt(s); out.x += Math.cos(h) * d; out.z -= Math.sin(h) * d; out.y = 0; return h; };
+
+  // -- a man in red on a paddle board, just behind the breakers north of Tofo --
+  { const it = base('santa', { size: 2.6, reach: 1600, visible: 1 }), at = 20900; let who = null, wait = false, a = 0, sing = 4, waved = false, again = 0, out = 0; const h0 = beside(at, 200, it.center), back = Array.from({ length: 5 }, () => it.center.clone()); let placed = false; it.points = () => who ? who.points() : back; it.facing = o => o.set(-Math.sin(h0 + a), 0, -Math.cos(h0 + a));
+    it.update = (dt, t) => { if ((again -= dt) < 0 && (!placed || it.dist > 650)) { again = 1; beside(at, 60, v); if (!terrain.shoreAt(v.x, v.z)) return; let d = 60; for (; d < 420 && terrain.shoreAt(v.x, v.z) > -74; d += 4) beside(at, d, v); if (!placed || Math.abs(d - out) > 6) { out = d; it.center.copy(v); for (const p of back) p.copy(v); } placed = true; } if (!placed) return; if (!who) { if (wait || (window.game?.people && !window.game.people.kit.ready)) return; wait = true; grab('./scenery/people.js', 'buildSanta').then(f => { if (!f) return; who = f(opts); it.group.add(who.group); }); return; }
+      a = Math.sin(t * .05) * .35; it.center.x -= Math.sin(h0 + a) * dt * .6; it.center.z -= Math.cos(h0 + a) * dt * .6; it.group.position.set(it.center.x, Math.sin(t * .8) * .12, it.center.z); it.group.rotation.set(Math.sin(t * .8 + 1) * .02, h0 + a + Math.PI, Math.sin(t * .63) * .03); who.update?.(dt, t, ctx.camera); if (it.dist < 520 && !waved) { waved = true; who.setAction?.('wave'); } else if (waved && it.dist > 900) { waved = false; who.setAction?.('paddle'); } if ((sing -= dt) < 0 && it.dist < 700) { sing = 26; sound('carol', it.center, .9); } }; }
+  return { items, update() {} };
+}

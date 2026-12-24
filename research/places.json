@@ -1,0 +1,69 @@
+[
+ {
+  "name": "Inhambane Airport",
+  "world": [
+   -4745,
+   2644
+  ],
+  "facts": "One runway of 1500 m",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Inhambane_Airport"
+  ]
+ },
+ {
+  "name": "Tofinho",
+  "world": [
+   9995,
+   1736
+  ],
+  "facts": "Point break for surfers; monument to people who died for the freedom of Mozambique",
+  "sources": [
+   "https://www.thesurfatlas.com",
+   "https://www.portfoliocollection.com"
+  ]
+ },
+ {
+  "name": "Tofo",
+  "world": [
+   9409,
+   284
+  ],
+  "facts": "Village, dive boats, research on whale sharks and mantas",
+  "sources": [
+   "https://www.keybiodiversityareas.org/site/factsheet/49172"
+  ]
+ },
+ {
+  "name": "Ponta da Barra lighthouse",
+  "world": [
+   8575,
+   -6345
+  ],
+  "facts": "Tower 13 m, light 25 m above the sea",
+  "sources": [
+   "https://www.ibiblio.org/lighthouse/moz.htm"
+  ]
+ },
+ {
+  "name": "Inhambane Bay",
+  "world": [
+   -3000,
+   -3000
+  ],
+  "facts": "Sea grass, mangroves, islands Ilha dos Porcos and Ilha dos Ratos; province of coconut palms and cashews",
+  "sources": [
+   "https://www.esa.int/ESA_Multimedia/Images/2020/10/Inhambane_Bay_Mozambique"
+  ]
+ },
+ {
+  "name": "Inhambane",
+  "world": [
+   -7685,
+   1590
+  ],
+  "facts": "Dhow trade from the 11th century; Vasco da Gama's name Terra de Boa Gente",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Inhambane"
+  ]
+ }
+]
