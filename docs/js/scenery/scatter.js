@@ -3,6 +3,7 @@
 // Only where a tile has its aerial photograph is that read back, at 4 m a pixel, and every dark green blot in it becomes a tree. Only what the lens can resolve is drawn.
 import { DATA } from '../which.js';
 import * as THREE from 'three';
+import { PLACE } from '../place.js';
 import { U, quality, clamp, lerp, smooth, hash2, noise2, rng } from '../shared.js';
 import { pass, draw, target, warmPasses } from '../render/pass.js';
 import { PHOTO_GLSL, PHOTO_KEYS, photoUniforms } from './towns.js';
@@ -103,7 +104,7 @@ export function createScatter(ctx) {
     if (land) {
       const tree = (k, x, z, h, w, lean = 0, low = 1) => { const rr = Math.min(3, w * .3), [y, lo] = foot(x, z, rr), [nx, nz] = slopeAt(x, z); if (y < low) return; taken.push([x, z, w * .5]); plant(big, c, k, x, (y + lo) / 2 - .05 * h * (h < w ? 1 : .3), z, h, w, R(), R(), clamp(lumOf(colour(x, z)) / g0, .82, 1.12), lean, nx, nz); };
       yield;
-      const palms = (x, z) => .35 + .65 * smooth(.36, .60, noise2(x / 210 + 17, z / 210)); // palms stand in groves
+      const palms = (x, z) => PLACE.plains?.some(([a, b, u, v]) => ((x - a) / u) ** 2 + ((z - b) / v) ** 2 < 1) ? .012 : .35 + .65 * smooth(.36, .60, noise2(x / 210 + 17, z / 210)); // palms stand in groves
       for (let j = 0; j < 16; j++) { for (let i = 0; i < 16; i++) { // the satellite has a pixel for every 10 m: likely places on a grid of 8 m, more where the picture is dark and green
           const x = X + (i + R()) * 8, z = Z + (j + R()) * 8, o = R(), [s, sand] = aux(x, z), y = H(x, z); if (s < (c.calm ? 3 : 16)) continue; const dn = towns.density(x, z), bare = clamp(1.05 - sand * 1.25), l = lumOf(colour(x, z)), dark = clamp(1.7 - l / g0 * .8, .2, 1.15), cl = noise2(x / 58 + 3, z / 58) * .6 + noise2(x / 19, z / 19 + 7) * .4;
           if (shut(x, z) || towns.blocked(x + 2, z + 2) || towns.blocked(x - 2, z - 2) || road(x, z, 1)) continue;

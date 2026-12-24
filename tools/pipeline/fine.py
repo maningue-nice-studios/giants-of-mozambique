@@ -33,6 +33,8 @@ def fine(a):
         except: l=0
         try: H=float(str(ht).replace('m',''))
         except: H=0
+        if H>150: H=0   # a slip of the keyboard, not a house
+        if not H and not l and hasattr(D,'floors'): l=D.floors(*BC[n],q.area,(n*2654435761%4294967296)/4294967296)
         simple=q.area/rr.area>.78; pts=c if simple else [tuple(t) for t in q.simplify(.7).exterior.coords[:-1]]
         if len(pts)>24: pts=[tuple(t) for t in q.simplify(2).exterior.coords[:-1]][:40]
         hh=H or (l*3 if l else (3 if q.area<170 else 4.2 if q.area<420 else 6)); code={'church':3,'hotel':2,'apartments':2,'industrial':1,'warehouse':1,'retail':1,'commercial':1}.get(k,0)

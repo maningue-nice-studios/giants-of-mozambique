@@ -1,0 +1,173 @@
+{
+ "about": "What the flight from Maputo to Inhaca says, and where it comes from. Read again by a Mozambican eye before you trust it.",
+ "animals": [
+  {
+   "id": "elephant",
+   "latin": "Loxodonta africana",
+   "facts": "Reserve founded for its elephants in 1932, national park since 2021. Air count of 2021: 180, of which 109 in the main reserve; newer texts say about 400. Where the herds stand in the game is a guess: open grass and lake edges of the main reserve, chosen on the satellite picture",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2022/11/1667382659-Aerial%20Census%20Report_MSR_2021.pdf",
+    "https://en.wikipedia.org/wiki/Maputo_National_Park"
+   ]
+  },
+  {
+   "id": "hippo",
+   "latin": "Hippopotamus amphibius",
+   "facts": "Air count of 2021: 263 in 50 groups, on several waters. That there are groups on Maundo and on Zuáli this morning is a guess",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2022/11/1667382659-Aerial%20Census%20Report_MSR_2021.pdf"
+   ]
+  },
+  {
+   "id": "zebra",
+   "latin": "Equus quagga",
+   "facts": "Air count of 2021: 1,240",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2022/11/1667382659-Aerial%20Census%20Report_MSR_2021.pdf"
+   ]
+  },
+  {
+   "id": "dugong",
+   "latin": "Dugong dugon",
+   "facts": "About ten left in Maputo Bay; eats sea grass. The place in the game, over the shallows north-west of Inhaca, is a guess: sea grass grows there",
+   "sources": [
+    "https://www.cbd.int/doc/meetings/mar/ebsa-sio-01/other/ebsa-sio-01-mozambique-03-en.pdf"
+   ]
+  },
+  {
+   "id": "humpback_dolphin",
+   "latin": "Sousa plumbea",
+   "facts": "About 105 in the bay, mean group 14.9, mostly in its eastern part",
+   "sources": [
+    "https://doi.org/10.1578/AM.30.1.2004.94",
+    "https://www.marinemammalhabitat.org/factsheets/mozambique-coastal-breeding-grounds/"
+   ]
+  },
+  {
+   "id": "bottlenose_dolphin",
+   "latin": "Tursiops aduncus",
+   "facts": "Along this coast all year",
+   "sources": [
+    "https://www.marinemammalhabitat.org/factsheets/mozambique-coastal-breeding-grounds/"
+   ]
+  },
+  {
+   "id": "green_turtle",
+   "latin": "Chelonia mydas",
+   "facts": "Seen around Inhaca and Portuguese Island and on the sea grass",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/01/1548886820-F128.Marine%20Turtles%20in%20Maputo%20Bay.pdf"
+   ]
+  },
+  {
+   "id": "loggerhead_turtle",
+   "latin": "Caretta caretta",
+   "facts": "Nests on the ocean side of Inhaca, October to February, most in November to January; 349 nests in 1988 to 2010, about 16 a year",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/01/1548886820-F128.Marine%20Turtles%20in%20Maputo%20Bay.pdf",
+    "https://www.cbd.int/doc/meetings/mar/ebsa-sio-01/other/ebsa-sio-01-mozambique-03-en.pdf"
+   ]
+  },
+  {
+   "id": "leatherback_turtle",
+   "latin": "Dermochelys coriacea",
+   "facts": "Nests on the ocean side of Inhaca, October to January; 172 nests in 1988 to 2010, about 8 a year",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/01/1548886820-F128.Marine%20Turtles%20in%20Maputo%20Bay.pdf",
+    "https://www.cbd.int/doc/meetings/mar/ebsa-sio-01/other/ebsa-sio-01-mozambique-03-en.pdf"
+   ]
+  },
+  {
+   "id": "greater_flamingo",
+   "latin": "Phoenicopterus roseus",
+   "facts": "Flocks on the flats at the mouth of the Saco of Inhaca",
+   "sources": [
+    "https://weavers.adu.org.za/trip2003mz.php"
+   ]
+  },
+  {
+   "id": "pink_backed_pelican",
+   "latin": "Pelecanus rufescens",
+   "facts": "A few seen at Inhaca; flocks as large as those in the game are luck",
+   "sources": [
+    "https://weavers.adu.org.za/trip2003mz.php",
+    "https://en.wikipedia.org/wiki/Inhaca_Island"
+   ]
+  },
+  {
+   "id": "crab_plover",
+   "latin": "Dromas ardeola",
+   "facts": "Winters on the flats of Inhaca",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Inhaca_Island"
+   ]
+  },
+  {
+   "id": "lesser_crested_tern",
+   "latin": "Thalasseus bengalensis",
+   "facts": "Rests on the sand spits of Inhaca",
+   "sources": [
+    "https://weavers.adu.org.za/trip2003mz.php"
+   ]
+  }
+ ],
+ "left_out": [
+  {
+   "name": "Lesser flamingo",
+   "why": "In the plan, but the sources have it here from July to October, not in December. The greater flamingo is in its place"
+  },
+  {
+   "name": "Great white pelican",
+   "why": "No source that places it on this route in December"
+  },
+  {
+   "name": "Humpback whale",
+   "why": "Passes from July to November"
+  }
+ ],
+ "places": [
+  {
+   "name": "Maputo",
+   "facts": "Lourenço Marques until February 1976; 1,088,449 people in 2017; City of Acacias. Outlines of the houses: OpenStreetMap and Overture. The number of floors is known for about one house in twelve; the rest is a guess by part of town",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Maputo"
+   ]
+  },
+  {
+   "name": "Maputo to Katembe bridge",
+   "facts": "3,041 m, main span 680 m, pylons 141 m, deck about 60 m above the water, longest suspension bridge in Africa, opened in November 2018",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Maputo%E2%80%93Katembe_bridge"
+   ]
+  },
+  {
+   "name": "Maputo National Park",
+   "facts": "Lakes and tracks from OpenStreetMap, ground from Sentinel-2",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Maputo_National_Park"
+   ]
+  },
+  {
+   "name": "Inhaca",
+   "facts": "About 12 by 7 km, 52 km², some 6,000 people, marine station; about 500 m of water between Ponta Torres and Machangulo",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Inhaca_Island"
+   ]
+  },
+  {
+   "name": "Inhaca lighthouse",
+   "facts": "Station of 1894, the present six-sided white concrete tower probably of 1926, 31 m, red lantern. The two houses beside it are a guess",
+   "sources": [
+    "https://www.ibiblio.org/lighthouse/resources/moz/Inhaca.htm",
+    "https://ibiblio.org/lighthouse/mozs.htm"
+   ]
+  },
+  {
+   "name": "Inhaca airstrip",
+   "facts": "650 m of asphalt",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Inhaca_Airport"
+   ]
+  }
+ ]
+}

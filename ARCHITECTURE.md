@@ -86,7 +86,8 @@ They were made once by the Python scripts in `tools/pipeline`, in this order, wi
 4. `cells.py` makes the large tiles from Sentinel-2 colour and Copernicus heights.
 5. `fine.py`, `ground.py` and `roads.py` make the small tiles, the horizon sheet and the roads.
 6. `clouds.py` takes clouds off the open sea of the horizon sheet (only where the place asks for it).
-7. `bay.py` marks the bays as sheltered water. Run it again after `cells.py`.
+7. `skyline.py`, for a flight over a big city (`SKYLINE` in its file): a plain box for every tall or large building, `data/skyline.bin`, drawn by `js/scenery/skyline.js` far beyond the houses of `towns.js`. `city` in `place.js` says where the ground keeps the satellite's colours.
+8. `bay.py` marks the bays as sheltered water. Run it again after `cells.py`.
 
 `scans.py`, `nature.py` and `palm.py` made the ground, plants and rocks in `docs/assets`. The raw downloads (`raw/`) are not in this repository, so running the pipeline again means fetching them first.
 

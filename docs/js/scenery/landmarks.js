@@ -7,6 +7,7 @@ import { planeGeo } from './landmarks/airfield.js';
 import { loadNature } from './nature.js';
 import { geo } from './landmarks/parts.js';
 import { PATH } from '../which.js';
+import { PLACE } from '../place.js';
 import * as Mo from './landmarks/models.js';
 import { rng, quality } from '../shared.js';
 const { SITES, KEEP, RUNWAY } = await import(PATH + 'sites.js');
@@ -31,8 +32,9 @@ export async function create(ctx) {
         if (list.length) loadNature({ renderer: ctx.view.renderer }).then(N => { const p = N.plants(list.length); for (const [k, x, z, o = {}] of list) p.add(k, x, (o.y ?? S.H(x, z)) - .05, z, o); p.commit(); S.parts.push([p.group, S.def.far, 0]); group.add(p.group); p.group.traverse(q => { q.updateMatrixWorld(); }); }).catch(e => console.warn('plants', e.message)); } }; sites.push(S);
     if (def.id) { const c = new V3(p.x, 6, p.z); let pts = null; const it = { id: def.id, group: null, center: c, reach: def.reach, size: def.size, visible: 1, points: () => pts || (S.state === 2 ? (pts = def.points(S).map(q => new V3(p.x + q[0], q[1], p.z + q[2])), c.copy(pts[0]).lerp(pts[pts.length - 1], .35), pts) : [c]) }; if (def.facing) { const f = new V3(...def.facing).normalize(); it.facing = out => out ? out.copy(f) : f; } items.push(it); } }
   function* work(S) { S.b = new Builder(S.def.name.length + 3); S.g = new Builder(S.def.name.length + 9); S.g.bias = .35; const t = (S.def.build || function* () {}).call(S.def, S); while (!t.next().done) yield; if (S.b.n) { yield; S.group.add(mesh(S.b, { receive: !S.def.flat })); } if (S.g.n) { yield; S.group.add(mesh(S.g, { ground: true })); } S.b = S.g = null; S.state = 2; const hz = G.skyAt(S.x, S.z); if (S.def.flat) hz.multiplyScalar(.8); S.group.traverse(o => { if (o.isMesh) skyline(o, hz); }); S.group.traverse(o => { o.updateMatrixWorld(); if (o.isInstancedMesh || o === S.group) o.matrixAutoUpdate = false; }); }
+  let city = null; if (PLACE.city) import('./skyline.js').then(m => m.skyline(ctx)).then(f => { city = f; }).catch(e => console.warn('skyline', e.message));
   function update(dt, t, env) {
-    const cam = camera.position;
+    const cam = camera.position; city?.();
     for (const S of sites) { const d = Math.hypot(S.x - cam.x, S.z - cam.z), far = S.def.far * [.7, .9, 1][quality.level]; S.d = d; if (d < far + 800 && S.state === 0) { S.state = 1; G.load(S.x, S.z, S.def.r).then(() => { S.gen = work(S); }); } const on = S.state === 2 && d < far; S.group.visible = on; if (!on) continue; const zoom = Math.max(1, Math.min(6, 38 / camera.fov)) ; const zk = Math.max(.45, zoom * .4); for (const [m, f, near] of S.parts) m.visible = d < f * zk && d >= near * zk;
       if (d < 3000) { for (const f of S.fleets) if (f.m.visible) { f.list.forEach((o, i) => { const k = f.sway, q = o.p; o.y = .05 * k * Math.sin(t * .9 + q); o.rz = .045 * k * Math.sin(t * 1.15 + q * 1.7); o.rx = .022 * k * Math.sin(t * .8 + q * 2.3); o.ry = o.ry0 + .05 * k * Math.sin(t * .13 + q); place(f.m, i, o); }); f.m.instanceMatrix.needsUpdate = true; } if (d < 1800) S.def.update?.(dt, t, S); } }
     // one site at a time, at most a few milliseconds of building per frame

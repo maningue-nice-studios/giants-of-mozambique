@@ -148,7 +148,15 @@ void marks(inout vec3 c, vec3 r, vec4 n, vec4 m, float wet) { float sd = vKin.x,
     float leg = fract(sd * 7.3 + step(0., r.x) * .37 + step(0., r.z) * .61); if (leg > .62 && r.y > .07 && r.y < .12 + .3 * fract(sd * 13.7 + leg)) c = mix(c, vec3(.34, .31, .27) * hair, smoothstep(.45, .8, leg) * smoothstep(.12 + .3 * fract(sd * 13.7 + leg), .06 + .22 * fract(sd * 13.7 + leg), r.y)); // socks
     c *= mix(1., .72, smoothstep(.45, .75, n.r) * .5); c = mix(c, vec3(.36, .30, .22), .45 * smoothstep(.62, .2, r.y) * smoothstep(.4, .7, n.r) * (1. - wet)); } // sand and mud
   else if (uSp < 3.5) { // vervet monkeys. 0 mother, 1 male, 2 youngster, 3 infant
-    float g = smoothstep(.4, .8, m.b) * .5 + n.r * .5; c *= mix(.82, 1.22, g); if (kd == 3.) c = L < .02 ? vec3(.20, .13, .11) : c * .55; } }
+    float g = smoothstep(.4, .8, m.b) * .5 + n.r * .5; c *= mix(.82, 1.22, g); if (kd == 3.) c = L < .02 ? vec3(.20, .13, .11) : c * .55; }
+  else if (uSp < 4.5) { // plains zebras: upright on the body, fanning out over the rump, across the neck and round the legs. 4 foal
+    float p = r.z + smoothstep(.30, .70, r.z) * smoothstep(.95, 1.2, r.y) * ((r.y - 1.1) * .85 - (r.z - .4) * .35); vec2 q = vec2(-(r.z + .1), r.y - .72); if (r.z < -.1) p = -.1 - (1.5708 - atan(q.y, q.x)) * .43;
+    p = mix(p, r.y * .8, smoothstep(.92, .74, r.y) * smoothstep(.05, .25, r.z)); p += (n.r - .5) * .035 + sd * .1; float f = p * 58., w = fwidth(f), b = smoothstep(-.35 - w * .5, .35 + w * .5, sin(f) + .12); b = mix(b, .52, smoothstep(1.6, 4., w));
+    vec3 pale = mix(vec3(.50, .455, .385), vec3(.30, .22, .15), (kd == 4. ? .5 : 0.) + .30 * smoothstep(.35, .7, n.g) + .25 * smoothstep(.9, .2, r.y)); c = mix(vec3(.020, .017, .015) + (kd == 4. ? vec3(.05, .028, .014) : vec3(0.)), pale, b); if (r.z < -.2 && b > .5) c *= mix(1., .72, smoothstep(.55, 1., sin(f)) * smoothstep(.5, .9, r.y) * (1. - smoothstep(1.5, 4., w)));
+    c = mix(c, vec3(.022, .018, .017), max(smoothstep(1.16, 1.22, r.z), max(smoothstep(.11, .07, r.y), smoothstep(-.84, -.88, r.z) * smoothstep(.96, .88, r.y)))); if (r.y > 1.64 && ax < .05 && r.z < .9) c = mix(c, vec3(.03, .024, .02), smoothstep(1.69, 1.78, r.y + (r.z < .6 ? .12 : 0.))); }
+  else if (uSp < 5.5) { // elephants: grey under the colour of the last mud they lay in
+    if (L > .3) { c *= .9; return; } float mud = smoothstep(.25, .7, n.r + mk * .5 - .2) * .75; c *= mix(.72, 1.2, n.g); c = mix(c, mix(vec3(.21, .165, .125), vec3(.27, .235, .19), mk), mud * smoothstep(-.1, .5, r.y)); c *= mix(.62, 1., smoothstep(.0, .55, r.y)) * (.9 + .2 * m.r); }
+  else if (uSp < 6.5) { c *= mix(.75, 1.2, n.g); c = mix(c, vec3(.045, .035, .034), .45 * smoothstep(.45, .7, n.r) * smoothstep(.5, .9, r.y)); } } // hippos
 // the lit fringe of hair and down at the outline, which plastic does not have
 vec3 fringe(vec3 c, vec3 n, vec3 v, float wet) { float e = 1. - clamp(dot(n, v), 0., 1.), q = e * e * e; vec3 l = (viewMatrix * vec4(uSunF, 0.)).xyz; float b = clamp(.35 - dot(v, l) * .8, 0., 1.) * clamp(dot(n, l) * .8 + .45, 0., 1.); return (c * .8 + .02) * q * (uSkyC * .30 + uSunC * b * .42) * (1. - .8 * wet); }
 `;

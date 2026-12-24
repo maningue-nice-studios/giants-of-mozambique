@@ -70,6 +70,8 @@ export async function create(ctx) {
   const ride = (km, off, n, title) => { const line = Array.from({ length: 7 }, (_, i) => { const p = spot(km - .15 + i * .05, off); return [p.x, p.z]; }); band(line[3][0], line[3][1], line, n, title); };
   for (const [km, off, n, title] of PLACE.horses || []) ride(km, off, n[L], title);
 
+  if (PLACE.herds) (await import('./savanna.js')).herds({ ctx, site, item, crowd, aimed, voice, terrain, L, rr, pick, R }); // the plains behind the bay
+
   let frame = 0;
   return { items, sites, update(dt, t, env) { frame++; const c = camera.position; if (work(L ? 5 : 4)) frame = 0;
       for (const s of sites) { const d = s.d = hypot(c.x - s.x, c.y, c.z - s.z), on = d < s.reach; if (on && !s.asked && (s.sea || terrain.tileAt?.(s.x, s.z) || (s.wait = (s.wait || 0) + dt) > 8)) { s.asked = true; later(s.build(), () => { s.ready = true; s.g.updateMatrixWorld(true); }); } s.g.visible = on && s.ready; if (!s.g.visible) continue; if (t > s.next) { s.next = t + (s.next ? 3 : 1); for (const f of s.settle) f(); } for (const f of s.ticks) f(dt, t, env); s.crowds.forEach((k, i) => { if (k.moving || (frame + i) % 3 === 0 || frame < 4) k.sort(camera); }); } } };

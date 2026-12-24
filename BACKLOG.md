@@ -2,9 +2,15 @@
 
 Ideas for later. None of this is in the game yet.
 
-## The next flights: Maputo to Inhaca, and Bilene
+## The next flight: Bilene
 
 What each needs: a file in `tools/pipeline/places/`, its satellite pictures, a list of animals with sources in `research/`, its landmarks, and its words in both languages. How the parts fit: ARCHITECTURE.md, "One game, several flights".
+
+## Maputo to Inhaca, still to come
+
+- A Mozambican reader for every Portuguese line.
+- Real floors for the houses of Maputo: OpenStreetMap knows them for about one in twelve, the rest is guessed by part of town. The best known buildings (the railway station, the cathedral, the fort) are plain houses still.
+- Lesser flamingos: they were in the plan, but the sources have them here from July to October.
 
 ## Vilankulo, still to come
 

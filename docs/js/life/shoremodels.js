@@ -5,7 +5,7 @@ import { clamp, lerp, smooth, noise2, quality } from '../shared.js';
 import { sculpt, cone, ball, ell, chain, mirror, makeRig, bank, part, spike, bead, merge, coat, coatDepth, ik } from './shorekit.js';
 const ear = ([x, y, z], s, h = .13) => new THREE.SphereGeometry(1, 6, 5).scale(.026, h * .55, .034).translate(0, h * .4, 0).rotateX(.25).rotateZ(-s * .22).translate(x, y, z);
 const { sin, cos, PI } = Math, TAU = PI * 2, c0 = new THREE.Color(), hex = h => new THREE.Color(h), sin1 = u => sin(u * TAU), cos1 = u => cos(u * TAU);
-const bump = (u, a, b, w = .08) => smooth(a - w, a + w, u) * smooth(b + w, b - w, u); // 0..1..0 over a stretch of a clip
+export const bump = (u, a, b, w = .08) => smooth(a - w, a + w, u) * smooth(b + w, b - w, u); // 0..1..0 over a stretch of a clip
 const mixc = (c, h, k) => c.lerp(h, clamp(k));
 
 /* species(name): generator that yields while it works and returns { tiers:[{geo, px}], bank, mats:[near, far], depth, length, main: {bone, points} } */
@@ -15,10 +15,10 @@ export function* species(name) {
   made[name] = {}; const s = SPEC[name](), L = quality.level, tiers = []; const cells = L === 2 ? s.cells : L === 1 ? s.cells.map((c, i) => c * (i ? 1.12 : 1.22)) : s.cells.map((c, i) => c * (i ? 1.3 : 1.6));
   for (let k = 0; k < cells.length; k++) { const g = yield* sculpt(s.prims, { cell: cells[k], rig: s.rig, paint: s.paint, spread: Math.max(s.spread ?? .03, cells[k] * 1.5), displace: k === 0 ? s.displace : null, fat: (s.fat ?? .1) * (k ? cells[k] - cells[0] : 0) }); yield; tiers.push({ geo: k < 2 && s.parts ? merge([g, s.parts(k)]) : g, px: s.px[k] }); yield; }
   const b = bank(s.rig, s.clips); yield; const o = { ready: true, name, tiers, bank: b, length: s.length, coat: s.coat, rows: b.rows, mats: null, depth: [coatDepth(b.tex, false, fig(s)), coatDepth(b.tex, true, fig(s))], rig: s.rig, clips: s.clips, look: s.look };
-  const cf = { ...s.coat, ...fig(s), sp: { beach_horse: 2, vervet_monkey: 3 }[name] ?? 9 }; o.mats = [coat(b.tex, cf), coat(b.tex, { ...cf, far: true })]; o.wetMats = w => o._w ??= [w(coat(b.tex, cf)), w(coat(b.tex, { ...cf, far: true }))]; return made[name] = o;
+  const cf = { ...s.coat, ...fig(s), sp: s.sp ?? { beach_horse: 2, vervet_monkey: 3 }[name] ?? 9 }; o.mats = [coat(b.tex, cf), coat(b.tex, { ...cf, far: true })]; o.wetMats = w => o._w ??= [w(coat(b.tex, cf)), w(coat(b.tex, { ...cf, far: true }))]; return made[name] = o;
 }
 
-const SPEC = {
+export const SPEC = { // more in savannamodels.js
   // ------------------------------------------------------------------------------------------------ horse
   beach_horse() {
     const bay = '#4a3324', pt = '#1b1613', legs = { fore: [[.15, 1.02, .42], [.145, .5, .44], [.145, .14, .43]], hind: [[.15, 1.0, -.46], [.145, .56, -.70], [.145, .14, -.62]] };
@@ -66,7 +66,7 @@ const SPEC = {
 };
 
 /* four legs. gait(): every foot travels straight back along the ground while it carries weight, so nothing slides. ph: phase of [fore left, fore right, hind left, hind right] */
-function quad(legs, F, H, bend = [1, -1]) {
+export function quad(legs, F, H, bend = [1, -1]) {
   const at = new THREE.Vector3(), set = (b, k, s, dy, dz, fold) => { const N = k ? H : F, L = k ? legs.hind : legs.fore, A = b[N[0] + s], B = b[N[1] + s], phi = b.hips.rotation.x + (k ? 0 : b.chest.rotation.x); A.rotation.set(0, 0, 0); A.updateWorldMatrix(true, false); at.setFromMatrixPosition(A.matrixWorld); const turned = ik(A, B, L[0], L[1], L[2], at.y, at.z, L[2][1] + dy, L[2][2] + dz, bend[k], phi), e = b[N[2] + s]; if (e) e.rotation.x = fold - turned; };
   return {
     plant(b, dy, dz) { ['L', 'R'].forEach((s, i) => { set(b, 0, s, dy[i], dz[i], 0); set(b, 1, s, dy[i + 2], dz[i + 2], 0); }); },

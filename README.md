@@ -8,13 +8,15 @@ Photo flights over the real coast of Mozambique, by **Maningue Nice Studios**. A
 
 | ![A dugong and her calf, photographed in the game](docs/media/dugong.jpg) | ![The sandbanks off Vilankulo in the game](docs/media/sandbanks.jpg) |
 |---|---|
+| ![A family of elephants south of Maputo Bay in the game](docs/media/elephants.jpg) | ![Maputo and the bridge to Katembe in the game](docs/media/maputo.jpg) |
 
 | Flight | Where | Light | Find first |
 |---|---|---|---|
 | **Vilankulo** | the bay, Santa Carolina, the lighthouse, the dunes and the ocean side of the Bazaruto islands, 178 km | morning, low tide | the dugong |
 | **Tofo** | Inhambane, Tofo, Barra and the bay, 106 km | late afternoon | the whale shark |
+| **Maputo to Inhaca** | the city, the Katembe bridge, the plains of Maputo National Park, Portuguese Island, the lighthouse, and a landing on Inhaca, 183 km | early morning | the elephants |
 
-Next: Maputo to Inhaca, and Bilene.
+Next: Bilene.
 
 It runs in a browser on a laptop, tablet or phone. Nothing to install. Your pictures stay on your own device.
 
@@ -28,7 +30,7 @@ All words are in pairs of files with the same keys: `docs/js/text/en.js` and `pt
 
 This game grew out of **[Giants of Tofo](https://github.com/nlauchande/giants-of-tofo)**, its first flight. Giants of Tofo is built on **[Cape of Good Shots](https://github.com/karischoonbee/overstrand_photography_sim) by [karischoonbee](https://github.com/karischoonbee)**, the same kind of flight along the south coast of Africa: the aeroplane, the pilot, the sea, the light, the notebook and most of the engine come from there, and so do the ground scans and every sound recording, which are used here unchanged. That game is based on **[Mabamba](https://github.com/soldierinwhite/mabamba) by [soldierinwhite](https://github.com/soldierinwhite)**, a photo safari by canoe through a papyrus swamp in Uganda. The renderer, the sky and light, the depth of field, the way photographs are judged, the foundations of the sound engine and the test tools began there. If you like this one, go and play those two.
 
-What is new here, in December 2026: a choice of flights, the whole game in Portuguese and English, and the flight over Vilankulo and the Bazaruto islands with its map, its line of flight, its dugongs, its places and its words.
+What is new here, in December 2026: a choice of flights, the whole game in Portuguese and English, and the flight over Vilankulo and the Bazaruto islands with its map, its line of flight, its dugongs, its places and its words. After it came Maputo to Inhaca, with a whole city, elephants, hippos and zebras, and a flight that ends somewhere else than it began.
 
 The people who made this version are named in the game under Notebook, Credits. Their names live in one place: `TEAM` in `docs/js/place.js`.
 
@@ -73,7 +75,7 @@ The coastline, beaches, bays, islands, towns and distances are real, at full sca
 - **Heights**: Copernicus DEM GLO-30. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
 - **Coastline, buildings, roads**: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and the Overture Maps Foundation, available under the Open Database License (ODbL), with building footprints by Microsoft ([Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints), ODbL) and Google. The files in `docs/places/*/data/o`, `m` and `g` and the shoreline masks are derived from them and are offered under the ODbL too.
 - **The sun** follows its true path for each place, on 24 December.
-- **Wildlife**: which animals, where and when comes from published sources, collected in [`research/`](research). How many you meet in one flight is luck, and these are very lucky ones: only a few hundred dugongs are left in the bay of Vilankulo, and divers near Tofo now see far fewer whale sharks and mantas than twenty years ago.
+- **Wildlife**: which animals, where and when comes from published sources, collected in [`research/`](research). How many you meet in one flight is luck, and these are very lucky ones: only a few hundred dugongs are left in the bay of Vilankulo, about ten in Maputo Bay, and divers near Tofo now see far fewer whale sharks and mantas than twenty years ago.
 
 Tia Celeste and her aeroplane are made up.
 

@@ -6,6 +6,9 @@ export const LAYERS = [ // which scans each quality level loads
   ['sandDry', 'sandSmooth', 'sandFine', 'slabs', 'boulders', 'crags', 'cliff', 'scrub', 'soil', 'stubble', 'rockWorn', 'rockFine', 'asphalt'],
   ['sandDry', 'sandSmooth', 'sandFine', 'slabs', 'boulders', 'crags', 'cliff', 'scrub', 'soil', 'stubble', 'rockWorn', 'rockFine', 'asphalt'],
 ];
+// a big city from afar: no grass between the roofs, the satellite's own colours, as soon as single plots can no longer be told apart
+const num = v => Number(v).toFixed(1), CITY = !PLACE.city ? '' : `
+  { vec2 q = vP + uOrg.xz; float c = 0.; ${PLACE.city.map(([x, z, a, b]) => `c = max(c, smoothstep(1.12, .92, length((q - vec2(${num(x)}, ${num(z)})) / vec2(${num(a)}, ${num(b)}))));`).join(' ')} c *= smoothstep(.35, 2.2, px) * .92; L.al = mix(L.al, sat * .92, c); L.veg *= 1. - c; }`;
 export const LAND_GLSL = level => /* glsl */`
 #define LEVEL ${level}
 ${level ? '' : '#define G_sandSmooth G_sandDry\n#define G_crags G_boulders\n#define G_asphalt G_soil\n#define G_cliff G_slabs'}
@@ -84,5 +87,5 @@ Land landAt(vec3 sat, vec4 aux, float s, float px, float k0, float k1, vec4 g1, 
       al = mix(al, dust, max(g * .75, verge * .35)); al = mix(al, tar, r); S = scanMix(S, q, r); S = scanFade(S, 1. - .4 * g); float o = 1. - max(r, g); veg *= o; sand *= o; rock *= o; quiet *= o; N = normalize(mix(N, normalize(vN), max(r, g * .7))); } }
   Land L; L.veg = veg; L.sand = sand; L.rock = rock; S = scanFade(S, 1. - photo * .55); al = mix(al * .9, sat, photo * .75);
   float ao = mix(1., clamp(.55 + .9 * cut, .5, 1.15), (1. - sand) * steep); al *= mix(1., .82 + .36 * cut, veg * steep);
-  L.al = min(al * S.mul, vec3(.62)); L.n = normalize(N + vec3(S.push.x, 0., S.push.y) * mix(.55, .9, rock) * (1. - .2 * sand)); L.ao = ao * mix(1., clamp(S.tone, .4, 1.15), .35); return L; }
+  L.al = min(al * S.mul, vec3(.62)); L.n = normalize(N + vec3(S.push.x, 0., S.push.y) * mix(.55, .9, rock) * (1. - .2 * sand)); L.ao = ao * mix(1., clamp(S.tone, .4, 1.15), .35);${CITY} return L; }
 `;

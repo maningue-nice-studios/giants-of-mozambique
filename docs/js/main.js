@@ -11,7 +11,7 @@ import { driftWaves } from './world/sea.js';
 import { ll } from './geo.js';
 import { PLACE } from './place.js';
 import { DATA, ID, fly } from './which.js';
-import { t as tx, both, nameOf, setLang, getLang } from './i18n.js';
+import { t as tx, both, has, nameOf, setLang, getLang } from './i18n.js';
 import { store } from './store.js';
 const Q = new URLSearchParams(location.search), DEV = Q.has('dev'), only = Q.get('only')?.split(','), tick = () => new Promise(r => setTimeout(r));
 const BROKEN = /failed to fetch|importing a module|error loading dynamically|load failed|networkerror|404/i; // what the browsers say when the line drops
@@ -140,7 +140,7 @@ async function boot() {
         if (!busy) flight.update(dt, t, { slow, raised: player.raised, hurry: player.hurry && !player.raised && lag < 5, cruise: lag > 5 ? 110 : CRUISE[S.pace] }); player.update(dt, t); env.hour = flight.hour; env.raised = player.raised; env.yaw = player.lookYaw; }
       env.vel = flight.vel; const was = photo.state; photo.update(dt, player.raised && game.mode === 'fly', player.aim); if (photo.state === 'locked' && was !== 'locked') snd().ui?.('focus'); player.target = photo.state === 'locked' && photo.subject && byId[photo.subject.id].kind !== 'places' && photo.kept > .45 ? photo.subject.a : null; player.slide = photo.takeSlide() || player.slide;
       world(dt); view.setLens(player.raised && game.mode === 'fly' ? { focus: photo.focus, fov: camera.fov } : null); snd().update?.(dt, camera, env);
-      if (game.mode === 'fly') { if (!busy) pilot.update(dt); if ((hud -= dt) < 0 || player.raised) { hud = .1; const s = photo.subject; ui.hud({ hour: wall(flight.hour), place: flight.airborne ? pilot.place : both('home'), count: count(), pos: flight.pos, s: flight.s, warp: flight.warp, up: player.raised, frame: photo.frame(), mm: mmOf(camera.fov), shots: game.shots, state: photo.state, subject: s && s.clear > .3 && s.size > .015 ? { name: nameOf(s.a), x: s.cx, y: s.cy, w: s.w, h: s.h } : null }); } if ((keep += dt) > 20) { keep = 0; save(); } if (flight.done() && !game.landed) { game.landed = true; player.raise(false); setMode('landed'); snd().ui?.('finale'); ui.finale({ count: count(), shots: game.shots, stars: Object.values(game.photos).reduce((n, p) => n + p.stars, 0) }); flight.set(0); flight.speed = 0; store.save({ photos: game.photos, heard: {}, shots: game.shots, settings: S, s: 0 }); } }
+      if (game.mode === 'fly') { if (!busy) pilot.update(dt); if ((hud -= dt) < 0 || player.raised) { hud = .1; const s = photo.subject; ui.hud({ hour: wall(flight.hour), place: flight.airborne ? pilot.place : both(flight.outward || !has('arrive') ? 'home' : 'arrive'), count: count(), pos: flight.pos, s: flight.s, warp: flight.warp, up: player.raised, frame: photo.frame(), mm: mmOf(camera.fov), shots: game.shots, state: photo.state, subject: s && s.clear > .3 && s.size > .015 ? { name: nameOf(s.a), x: s.cx, y: s.cy, w: s.w, h: s.h } : null }); } if ((keep += dt) > 20) { keep = 0; save(); } if (flight.done() && !game.landed) { game.landed = true; player.raise(false); setMode('landed'); snd().ui?.('finale'); ui.finale({ count: count(), shots: game.shots, stars: Object.values(game.photos).reduce((n, p) => n + p.stars, 0) }); flight.set(0); flight.speed = 0; store.save({ photos: game.photos, heard: {}, shots: game.shots, settings: S, s: 0 }); } }
       view.render(dt);
     }
     // Ease quality down if the machine struggles. A step that buys no speed (a display held at 30 frames, a busy processor) is taken back.
