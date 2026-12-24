@@ -9,7 +9,7 @@ const { sin, cos, PI, max, min, abs, atan2 } = Math, TAU = PI * 2, M = new THREE
 const rot = (yaw, pitch = 0, roll = 0, s = 1) => M2.compose(ZERO, Q.setFromEuler(E.set(pitch, yaw, roll, 'YXZ')), ONE.set(s, s, s));
 const C = c => new THREE.Color(c), COL = { white: C('#dedacd'), red: C('#a84438'), yellow: C('#cfa544'), blue: C('#46708f'), teal: C('#4d8079'), orange: C('#bf6a3e'), lime: C('#9aa45a'), navy: C('#34445a'), sand: C('#c4b28e'), rose: C('#a8707c') }, COLS = Object.values(COL);
 
-const LYING = new Set(['lie', 'doze', 'flat', 'side', 'read', 'sit', 'hug_knees', 'chair', 'swim', 'bob', 'paddle', 'sitboard', 'ride', 'kneel', 'bench', 'kayak', 'dig', 'crouch', 'yoga', 'kite']), STANDS = ['idle', 'stand2', 'pocket', 'arms', 'behind', 'shade', 'mug', 'hips', 'point'], RESTS = ['lie', 'doze', 'flat', 'side', 'read'];
+const LYING = new Set(['timbila', 'lie', 'doze', 'flat', 'side', 'read', 'sit', 'hug_knees', 'chair', 'swim', 'bob', 'paddle', 'sitboard', 'ride', 'kneel', 'bench', 'kayak', 'dig', 'crouch', 'yoga', 'kite']), STANDS = ['idle', 'stand2', 'pocket', 'arms', 'behind', 'shade', 'mug', 'hips', 'point'], RESTS = ['lie', 'doze', 'flat', 'side', 'read'];
 const any = (r, a) => a[r() * a.length | 0], EXTRA = { mug: ['mug', COL.white], cane: ['cane', null] };
 // ---------- one figure and what it is doing ----------
 class Actor {
@@ -50,7 +50,7 @@ export async function create(ctx) {
   // u metres along the water, s metres from the waterline (+ inland), measured on the same map that draws the surf
   function beach(id, title, at, along, inland, setup, o = {}) {
     const l0 = Math.hypot(...along), ax = along[0] / l0, az = along[1] / l0, l1 = Math.hypot(...inland), nx = inland[0] / l1, nz = inland[1] / l1, group = new THREE.Group(); group.position.set(at.x, 0, at.z); scene.add(group);
-    const S = { id, at, actors: [], jobs: [], stat: null, built: false, star: null, group, yawSea: atan2(-nx, -nz), yawAlong: atan2(ax, az), r: rng(at.x | 0),
+    const S = { hear: sound, id, at, actors: [], jobs: [], stat: null, built: false, star: null, group, yawSea: atan2(-nx, -nz), yawAlong: atan2(ax, az), r: rng(at.x | 0),
       P(u, s) { let x = at.x + ax * u, z = at.z + az * u; for (let i = 0; i < 9; i++) { const d = clamp((s - terrain.shoreAt(x, z)) * .8, -25, 25); x += nx * d; z += nz * d; } return [x, z]; },
       B: null, strips: [],
       loc(u, s) { const [x, z] = S.P(u, s); return [x - at.x, ground(x, z), z - at.z]; },

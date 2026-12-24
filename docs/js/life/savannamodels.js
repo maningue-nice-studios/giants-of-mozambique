@@ -1,4 +1,4 @@
-// The animals of the plains south of Maputo Bay: elephant, plains zebra and hippopotamus. Built with the kit of the shore: solids, a rig, movements.
+// The animals of the plains: elephant, plains zebra and hippopotamus, and the cattle of the river meadows. Built with the kit of the shore: solids, a rig, movements.
 // Metres, +z forwards, feet at y = 0. The elephant is a grown cow, 2.6 m at the shoulder; savanna.js makes bulls larger and calves smaller.
 import * as THREE from 'three';
 import { smooth, noise2 } from '../shared.js';
@@ -63,4 +63,26 @@ SPEC.hippo = () => {
       graze: { n: 40, pose(b, u) { ears(b, u); b.neck.rotation.x = .42; b.head.rotation.set(.42 + .05 * sin1(u * 4), .12 * sin1(u), 0); still(b); } },
       walk: { n: 28, pose(b, u) { b.head.rotation.x = .08 + .03 * sin1(u * 2); g.gait(b, u, { stride: 1.2, duty: .64, lift: .09, ph: [.25, .75, 0, .5] }); } } },
     strideLen: { walk: 1.2 }, look: { points: [['head', [0, 1.3, 1.3]], ['head', [0, 1.1, 2.0]], ['chest', [0, 1.45, .2]], ['hips', [0, 1.45, -.7]]] } };
+};
+
+// ------------------------------------------------------------------------------------------------ cattle: small, long-horned, a little hump and a loose fold under the neck. Four kinds of coat, painted in shorekit.js
+SPEC.cattle = () => {
+  const skin = '#7a4a2c', dark = '#4a3a30', horn = '#d8cdb0', legs = { fore: [[.15, .84, .44], [.16, .45, .46], [.16, .08, .44]], hind: [[.16, .90, -.52], [.17, .50, -.66], [.17, .08, -.60]] };
+  const rig = makeRig({ hips: { at: [0, 1.08, -.45] }, chest: { at: [0, 1.06, .2], parent: 'hips' }, neck: { at: [0, 1.12, .58], parent: 'chest' }, head: { at: [0, 1.30, .98], parent: 'neck' }, earL: { at: [.09, 1.34, .98], parent: 'head', mirror: true }, foreL: { at: legs.fore[0], parent: 'chest', mirror: true }, wristL: { at: legs.fore[1], parent: 'foreL', mirror: true }, padL: { at: legs.fore[2], parent: 'wristL', mirror: true }, hindL: { at: legs.hind[0], parent: 'hips', mirror: true }, kneeL: { at: legs.hind[1], parent: 'hindL', mirror: true }, soleL: { at: legs.hind[2], parent: 'kneeL', mirror: true }, tail: { at: [0, 1.20, -.80], parent: 'hips' }, tail2: { at: [0, .78, -.88], parent: 'tail' } });
+  const prims = [ell([0, .92, -.02], [.30, .32, .62], { color: skin, bone: 'chest', k: .16 }), ell([0, 1.02, .40], [.23, .30, .28], { color: skin, bone: 'chest', k: .14 }), ell([0, 1.04, -.54], [.25, .24, .30], { color: skin, bone: 'hips', k: .14 }), ell([0, 1.18, -.62], [.16, .09, .20], { color: skin, bone: 'hips', k: .1 }), ell([0, 1.27, .42], [.09, .12, .18], { color: skin, bone: 'chest', k: .1 }), ell([0, .70, -.36], [.13, .10, .15], { color: '#b98f7c', bone: 'hips', k: .08 }),
+    cone([0, 1.08, .50], .20, [0, 1.27, .92], .115, { color: skin, bone: 'neck', k: .12, flat: [.8, 1.15, 1] }), chain([[0, .94, .92, .035], [0, .80, .66, .05], [0, .72, .44, .045]], { color: skin, bone: 'neck', k: .1 }), // the fold under the neck
+    ell([0, 1.29, 1.02], [.105, .115, .13], { color: skin, bone: 'head', k: .06 }), cone([0, 1.25, 1.08], .092, [0, 1.09, 1.32], .062, { color: skin, bone: 'head', k: .05 }), ell([0, 1.07, 1.35], [.066, .052, .05], { color: dark, bone: 'head', k: .025 }),
+    mirror([chain([[.07, 1.38, .98, .030], [.21, 1.42, .99, .026], [.32, 1.54, 1.02, .018], [.33, 1.68, 1.00, .008]], { color: horn, bone: 'head', k: .012 }), ell([.175, 1.31, .96], [.085, .028, .045], { color: skin, bone: 'earL', k: .02, rot: [0, .3, -.2] }),
+      chain([[.14, .92, .42, .125], [.16, .62, .45, .075], [.16, .45, .46, .055]], { color: skin, bone: 'foreL', k: .08 }), chain([[.16, .45, .46, .052], [.16, .25, .45, .036], [.16, .12, .44, .042]], { color: skin, bone: 'wristL', k: .03 }), cone([.16, .09, .44], .046, [.16, .03, .47], .056, { color: dark, bone: 'padL', k: .015, flat: [1, .8, 1.15] }),
+      chain([[.14, .96, -.52, .17], [.17, .70, -.54, .105], [.17, .50, -.66, .055]], { color: skin, bone: 'hindL', k: .1 }), chain([[.17, .50, -.66, .054], [.17, .28, -.63, .038], [.17, .12, -.60, .043]], { color: skin, bone: 'kneeL', k: .03 }), cone([.17, .09, -.60], .046, [.17, .03, -.57], .056, { color: dark, bone: 'soleL', k: .015, flat: [1, .8, 1.15] })]),
+    chain([[0, 1.22, -.78, .034], [0, 1.0, -.87, .024], [0, .78, -.88, .018]], { color: skin, bone: 'tail', k: .03 }), chain([[0, .78, -.88, .018], [0, .52, -.88, .030], [0, .38, -.88, .014]], { color: '#2a2320', bone: 'tail2', k: .02 })];
+  const g = quad(legs, ['fore', 'wrist', 'pad'], ['hind', 'knee', 'sole'], [1, -1]), swish = (b, u, n = 3) => { b.tail.rotation.set(.06, 0, .32 * sin1(u * n)); b.tail2.rotation.z = .4 * sin1(u * n - .12); }, ears = (b, u) => { const f = .3 * bump(u, .3, .4, .03) * sin1(u * 14); b.earL.rotation.z = f; b.earR.rotation.z = -f; };
+  return { sp: 7, rig, prims, trunk: [.95, 1, .55], length: 2.1, cells: [.020, .044, .095, .20], px: [120, 46, 15, 1.6], fat: .2, coat: { scale: .4, comb: 1.6, bump: .4, vary: .22, dry: .82, soaked: .35, dark: .5 },
+    parts: k => [1, -1].map(s => part(bead([s * .092, 1.31, 1.10], .017, k ? 5 : 8), '#120b08', rig, 'head')),
+    clips: {
+      graze: { n: 40, pose(b, u) { ears(b, u); swish(b, u); b.neck.rotation.x = .92; b.head.rotation.set(.30 + .05 * sin1(u * 5), .14 * sin1(u), 0); g.plant(b, [0, 0, 0, 0], [.14, -.10, .06, -.08]); } },
+      graze2: { n: 44, pose(b, u) { ears(b, u); swish(b, u, 2); b.neck.rotation.set(.88, .16, 0); b.head.rotation.set(.34 + .05 * sin1(u * 6), -.12 * sin1(u), 0); g.plant(b, [0, 0, 0, 0], [-.08, .16, -.08, .08]); } },
+      stand: { n: 40, pose(b, u) { ears(b, u); swish(b, u, 4); b.neck.rotation.set(.06, .25 * smooth(.2, .35, u) * smooth(.8, .65, u), 0); b.head.rotation.set(.04 + .03 * sin1(u * 6), 0, 0); g.plant(b, [0, 0, 0, 0], [.04, -.04, .06, -.06]); } },
+      walk: { n: 32, pose(b, u) { swish(b, u, 1); b.neck.rotation.x = .16 + .05 * sin1(u * 2); b.head.rotation.x = .08; b.hips.position.y += .01 * sin1(u * 2); g.gait(b, u, { stride: 1.1, duty: .64, lift: .09, ph: [.25, .75, 0, .5], fold: .5 }); } } },
+    strideLen: { walk: 1.1 }, look: { points: [['head', [0, 1.35, 1.0]], ['head', [0, 1.1, 1.3]], ['chest', [0, 1.35, .3]], ['hips', [0, 1.25, -.6]], ['padL', [.16, .08, .44]], ['soleR', [-.17, .08, -.6]]] } };
 };

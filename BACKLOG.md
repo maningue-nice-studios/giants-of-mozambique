@@ -6,6 +6,12 @@ Ideas for later. None of this is in the game yet.
 
 What each needs: a file in `tools/pipeline/places/`, its satellite pictures, a list of animals with sources in `research/`, its landmarks, and its words in both languages. How the parts fit: ARCHITECTURE.md, "One game, several flights".
 
+## Inharrime lagoons, still to come
+
+- A Mozambican reader for every Portuguese line, and somebody who plays or dances timbila: the instruments, the row of dancers, their clothes and the made-up tune are drawn from descriptions.
+- The names of the lagoons between Quissico and Poelela. The "jade lake" is a name of ours.
+- The keeper's house of Závora: only its size and one floor are known, the rest is a guess.
+
 ## Massinga to Pomene, still to come
 
 - A Mozambican reader for every Portuguese line.

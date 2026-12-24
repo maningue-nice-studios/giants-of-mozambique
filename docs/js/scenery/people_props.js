@@ -57,6 +57,8 @@ export function flagpole(B, x, y, z) { for (const [d, c] of [[0, '#d8362a'], [0,
 const outline = (t, nose, tail) => pow(sin(PI * pow(t, .78)), .62) * lerp(tail, nose, t), pow = (a, b) => Math.pow(max(a, 0), b);
 function board(B, L, W, T, rocker, paint, fins = true) { for (const top of [1, 0]) B.sheet((u, v) => { const w = W * .5 * min(1, pow(sin(PI * clamp(.012 + v * .98)), .46)) * (v > .5 ? 1 : lerp(.82, 1, v * 2)), x = (u - .5) * 2; return [x * w * (top ? 1 : -1), rocker * pow(abs(v - .42) * 1.7, 2.4) + (top ? 1 : -1) * T * .5 * sqrt(max(0, 1 - x * x * .96)) * min(1, sin(PI * clamp(.04 + v * .93)) * 2.4), (v - .5) * L]; }, 8, 20, '#fff', { rough: .22, uv: (c, u, v) => paint(c, u, v, top) }); if (fins) B.sheet((u, v) => [0, -T * .4 - v * .16, -L * .5 + .28 - u * .16 - v * .08], 2, 2, '#222'); }
 export const PROPS = {
+  shield: B => { B.ball(1, '#ffffff', { n: 14, scale: [.27, .46, .03], rough: .95, paint: (c, x, y, z) => c.set(sin(x * 6 + 1) + sin(y * 5 + x * 3) > .5 ? '#e4d8bf' : '#7a5232') }); B.cyl(.012, .012, 1.15, '#5a3d24', { at: [0, 0, -.03], n: 5 }); }, // of hide, as the dancers of the timbila carry it
+  rattle: B => { B.cyl(.012, .012, .34, '#5a3d24', { at: [0, -.12, 0], n: 5 }); B.cyl(.055, .055, .13, '#b9b6ac', { at: [0, .1, 0], n: 10, rough: .35 }); }, // a tin on a stick
   surfboard: B => board(B, 1.98, .52, .062, .10, (c, u, v) => c.set(abs(u - .5) < .018 ? '#b9a27a' : v > .3 && v < .34 ? '#7a8790' : '#ffffff')),
   longboard: B => board(B, 2.8, .58, .07, .13, (c, u, v) => c.set(abs(u - .5) < .02 ? '#8a6a44' : v > .74 && v < .78 || v > .16 && v < .19 ? '#6d5a48' : '#ffffff')),
   fish: B => board(B, 1.75, .56, .066, .08, (c, u, v) => c.set(abs(u - .5) < .014 ? '#c9b48c' : abs(u - .5) > .4 ? '#a9a498' : '#ffffff')),

@@ -1,0 +1,137 @@
+{
+ "about": "What the flight over the lagoons of Inharrime says, and where it comes from. Read again by a Mozambican eye before you trust it. Where exactly each animal is on this afternoon is invented, and so is that the orchestras play by the water.",
+ "music": [
+  {
+   "name": "Timbila of the Chopi",
+   "facts": "Orchestras of xylophones: keys of mwenje wood, a masala shell or gourd under each key, a buzzing membrane, beaters of natural rubber; from a handful to twenty or more instruments, high ones in front and the great bass ones behind; rattles; a row of dancers with shields. Seven equal steps to the octave. A festival at Quissico every August. On the UNESCO list since 2008 (proclaimed 2005)",
+   "sources": [
+    "https://ich.unesco.org/en/RL/chopi-timbila-00133",
+    "https://folkways-media.si.edu/docs/folkways/artwork/FW04318.pdf",
+    "https://ethnomusicologyreview.ucla.edu/printpdf/journal/volume/11/piece/513",
+    "https://journal.ru.ac.za/index.php/africanmusic/article/download/1756/845"
+   ]
+  },
+  {
+   "name": "In the game",
+   "facts": "The tune is made up for the game with seven equal steps to the octave: it is no known piece. The clothes, the number of dancers and the places by the water are a guess",
+   "sources": [
+    "https://journal.ru.ac.za/index.php/africanmusic/article/download/1756/845"
+   ]
+  }
+ ],
+ "animals": [
+  {
+   "id": "manta_ray",
+   "latin": "Mobula alfredi, Mobula birostris",
+   "facts": "On the reefs of Závora, most of them from July to November",
+   "sources": [
+    "https://www.diveworldwide.com/locations/zavora",
+    "https://marinemegafauna.org/conservation-interviews/manta-rays-of-zavora-mozambique-with-nakia-cullain"
+   ]
+  },
+  {
+   "id": "whale_shark",
+   "latin": "Rhincodon typus",
+   "facts": "Seen by divers off Závora",
+   "sources": [
+    "https://www.diveworldwide.com/locations/zavora"
+   ]
+  },
+  {
+   "id": "bottlenose_dolphin",
+   "latin": "Tursiops aduncus",
+   "facts": "Along this whole coast",
+   "sources": [
+    "https://www.marinemammalhabitat.org/factsheets/mozambique-coastal-breeding-grounds/"
+   ]
+  },
+  {
+   "id": "humpback_dolphin",
+   "latin": "Sousa plumbea",
+   "facts": "Along this coast in shallow water, endangered",
+   "sources": [
+    "https://www.marinemammalhabitat.org/factsheets/mozambique-coastal-breeding-grounds/"
+   ]
+  },
+  {
+   "id": "loggerhead_turtle",
+   "latin": "Caretta caretta",
+   "facts": "Nests on this coast from November to March",
+   "sources": [
+    "https://tipas.kew.org/core/factsheets/inharrime-zavora.pdf"
+   ]
+  },
+  {
+   "id": "leatherback_turtle",
+   "latin": "Dermochelys coriacea",
+   "facts": "Nests on this coast from November to March",
+   "sources": [
+    "https://tipas.kew.org/core/factsheets/inharrime-zavora.pdf"
+   ]
+  }
+ ],
+ "left_out": [
+  {
+   "name": "Humpback whales",
+   "why": "Here from June to October, the flight is in December"
+  },
+  {
+   "name": "Forest birds of the dunes",
+   "why": "Sourced at https://www.10000birds.com/birding-lodges-of-the-world-dunes-de-dovela-eco-lodge-mozambique.htm, but there are no models of them yet"
+  },
+  {
+   "name": "Flamingos",
+   "why": "No source for these lagoons"
+  }
+ ],
+ "places": [
+  {
+   "name": "Quissico strip",
+   "facts": "The strip on the edge of the town is in OpenStreetMap and in the satellite picture. The hut and the aeroplane are invented",
+   "sources": [
+    "https://www.openstreetmap.org/"
+   ]
+  },
+  {
+   "name": "The lagoons",
+   "facts": "Quissico, Poelela and the smaller ones; some seventy-five kilometres of channels between Poelela and the sea",
+   "sources": [
+    "https://tipas.kew.org/core/factsheets/inharrime-zavora.pdf",
+    "https://accommodationmozambique.co.za/inhambane/quissico"
+   ]
+  },
+  {
+   "name": "Where the two waters meet",
+   "facts": "The dark river Inharrime and the green lagoon of Poelela are plain in the satellite picture of 2026. Why the river is dark is what people say, not a source",
+   "sources": []
+  },
+  {
+   "name": "The jade lake",
+   "facts": "Its colour is in the satellite picture. The name was made up for the game",
+   "sources": []
+  },
+  {
+   "name": "Lighthouse of Závora",
+   "facts": "1910, a round white tower of sixteen metres beside a house of one floor, without a lantern since 1995, one flash every ten seconds. It stands at the position of the list of lighthouses, where the map has a cluster of buildings on the hill. The cut of the house is a guess",
+   "sources": [
+    "https://ibiblio.org/lighthouse/mozs.htm",
+    "https://en.wikipedia.org/wiki/List_of_lighthouses_in_Mozambique",
+    "https://ibiblio.org/lighthouse/resources/moz/Zavora.htm"
+   ]
+  },
+  {
+   "name": "The Africa Shell",
+   "facts": "A small tanker sunk off Závora by the Admiral Graf Spee on 15 November 1939. The crew went ashore in the boats, the captain was kept on board",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Zavora"
+   ]
+  },
+  {
+   "name": "Sea slugs",
+   "facts": "Over two hundred species found by the divers of Závora",
+   "sources": [
+    "https://www.diveworldwide.com/locations/zavora"
+   ]
+  }
+ ]
+}

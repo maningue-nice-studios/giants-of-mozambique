@@ -156,7 +156,10 @@ void marks(inout vec3 c, vec3 r, vec4 n, vec4 m, float wet) { float sd = vKin.x,
     c = mix(c, vec3(.022, .018, .017), max(smoothstep(1.16, 1.22, r.z), max(smoothstep(.11, .07, r.y), smoothstep(-.84, -.88, r.z) * smoothstep(.96, .88, r.y)))); if (r.y > 1.64 && ax < .05 && r.z < .9) c = mix(c, vec3(.03, .024, .02), smoothstep(1.69, 1.78, r.y + (r.z < .6 ? .12 : 0.))); }
   else if (uSp < 5.5) { // elephants: grey under the colour of the last mud they lay in
     if (L > .3) { c *= .9; return; } float mud = smoothstep(.25, .7, n.r + mk * .5 - .2) * .75; c *= mix(.72, 1.2, n.g); c = mix(c, mix(vec3(.21, .165, .125), vec3(.27, .235, .19), mk), mud * smoothstep(-.1, .5, r.y)); c *= mix(.62, 1., smoothstep(.0, .55, r.y)) * (.9 + .2 * m.r); }
-  else if (uSp < 6.5) { c *= mix(.75, 1.2, n.g); c = mix(c, vec3(.045, .035, .034), .45 * smoothstep(.45, .7, n.r) * smoothstep(.5, .9, r.y)); } } // hippos
+  else if (uSp < 6.5) { c *= mix(.75, 1.2, n.g); c = mix(c, vec3(.045, .035, .034), .45 * smoothstep(.45, .7, n.r) * smoothstep(.5, .9, r.y)); } // hippos
+  else if (uSp < 7.5) { if (L < .035 || L > .35) return; vec3 pale = vec3(.42, .38, .31); // cattle. 0 red-brown, 1 black, 2 dun, 3 white with patches, 4 calf; many have a white belly or a white face
+    vec3 own = kd == 1. ? vec3(.026, .022, .020) : kd == 2. ? vec3(.30, .215, .130) : kd == 4. ? vec3(.24, .135, .075) : vec3(.135, .060, .030); if (kd == 3.) { float q = n.r + (n.g - .5) * .6 + mk * .25; own = mix(sd > .5 ? vec3(.030, .024, .021) : vec3(.15, .065, .033), pale, smoothstep(.50, .56, q)); }
+    if (mk > .62 && kd != 3.) own = mix(own, pale, smoothstep(.76, .70, r.y + (n.r - .5) * .16) * step(.56, r.y)); if (sd > .8 && r.z > 1.02) own = mix(own, pale, .9); c = own * mix(.82, 1.18, n.g); c = mix(c, vec3(.20, .15, .10), .4 * smoothstep(.45, .1, r.y)); } } // mud on the legs
 // the lit fringe of hair and down at the outline, which plastic does not have
 vec3 fringe(vec3 c, vec3 n, vec3 v, float wet) { float e = 1. - clamp(dot(n, v), 0., 1.), q = e * e * e; vec3 l = (viewMatrix * vec4(uSunF, 0.)).xyz; float b = clamp(.35 - dot(v, l) * .8, 0., 1.) * clamp(dot(n, l) * .8 + .45, 0., 1.); return (c * .8 + .02) * q * (uSkyC * .30 + uSunC * b * .42) * (1. - .8 * wet); }
 `;

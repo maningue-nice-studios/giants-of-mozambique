@@ -42,6 +42,9 @@ def cell(a):
     lk=f((lake>0).astype('f4'))
     wtr=np.maximum(r[...,:3]-np.minimum(nir,.06)[...,None]*np.array([.93,.93,.90]),.0012)*np.array([4.6,4.8,5.0]); wtr=ni.gaussian_filter(wtr,(1.3,1.3,0)); wl=np.maximum(r[...,:3]*1.5,.004)
     wtr=np.where(lk[...,None]>.5,wl,wtr); wtr=wtr*(1-foam[...,None])+foam[...,None]*np.clip(r[...,:3]*2.6,0,.85)
+    if getattr(D,'CLEAR',False): # lagoons with reeds and shallows at the edge: the last metres take the colour of the open water next to them
+        qx,qz=np.meshgrid(X+np.arange(M)*8.+4,Z+np.arange(M)*8.+4); still=(D.shelter(qx,qz)<.5)&(lk<.5); clean=(nir<.05)&(sd<-22)
+        if clean.any(): q=ni.distance_transform_edt(~clean,return_distances=False,return_indices=True); w2=ni.gaussian_filter(wtr[q[0],q[1]],(1.5,1.5,0)); wtr=np.where((still&~clean)[...,None],w2,wtr)
     # keep land colour from bleeding into the water and back
     lc=green(r); t=np.clip(sm(-10,10,sd),0,1)[...,None]; col=lc*t+wtr*(1-t); img=(lin2srgb(col)*255+.5)[p8:-p8,p8:-p8].clip(0,255).astype('u1')
     br=r[...,0]; coast=sm(3500,1500,sd); beach=f(ras(BT,BEA,X,Z,N,4).astype('f4')); urb=f(ras(UT,URB,X,Z,N,4).astype('f4'))
