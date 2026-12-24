@@ -27,6 +27,7 @@ base=150+25*np.sin(K/47.)+15*np.sin(K/19.+1); alt=np.maximum(base,hi+85); alt=ni
 g0,g1=np.median(G0[:12]),getattr(D,'LANDING_Y',np.median(G0[-roll//100-1:])); # the heights of the two fields; LANDING_Y where the 8 m ground of the game stands higher than the 32 m one here
 N=len(L); u=N-1-K
 if hasattr(D,'SLOPE'): g0=g1=np.interp((L-A)@d,*np.array(D.SLOPE,float).T)+.5 # a strip that is not level: (metres from its near end, height), as the game has them; the same strip both ways
+if hasattr(D,'LANDING_SLOPE'): g1=np.interp((L-A2)@d2,*np.array(D.LANDING_SLOPE,float).T)+.5 # and the other strip, where she lands on another one
 alt=np.minimum(alt,np.where(K<110,g0+1.8+np.interp(K,[0,7,12,20,42,80],[0,0,10,60,140,260]),9e9)); alt=np.minimum(alt,np.where(u<110,g1+1.8+np.interp(u,[0,q0:=roll/100,q0+5,q0+17,q0+47,q0+97],[0,0,14,60,140,260]),9e9)); y=ni.gaussian_filter1d(alt,2.5); a=np.clip((np.minimum(K,u)-8)/5,0,1); alt=alt*(1-a)+y*a
 print('legs',iA,iB,'of',N,'alt',np.percentile(alt,[5,50,95]),'clearance',(alt-G0)[60:-70].min()); L3=np.c_[L,alt]; np.save('out/loop.npy',L3)
 json.dump(dict(step=100,turn=[iA,iB],p=[[round(float(v),1) for v in q] for q in L3]),open(OUT+'/route.json','w'),separators=(',',':'))

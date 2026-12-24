@@ -6,10 +6,12 @@ export default {
   lang: 'Língua', other: 'In English',
   flights: {
     where: 'Onde vamos voar hoje?',
+    provinces: { cabo: 'Cabo Delgado', nampula: 'Nampula', sofala: 'Sofala', inhambane: 'Inhambane', gaza: 'Gaza', maputo: 'Maputo' },
     vilankulo: { name: 'Vilankulo', sub: 'Bazaruto e a baía, fim da manhã, maré baixa', lead: 'Água turquesa, bancos de areia branca e uma janela aberta. Algures nas ervas marinhas há dugongos. Encontra-os.' },
     tofo: { name: 'Tofo', sub: 'Inhambane, os recifes e a baía, fim da tarde', lead: 'Uma janela aberta, uma teleobjectiva e o mar do Tofo ao sol do fim da tarde. Encontra o tubarão-baleia.' },
     inhaca: { name: 'Maputo a Inhaca', sub: 'A cidade, a ponte, os elefantes e uma aterragem na ilha, de manhã cedo', lead: 'De pé antes do trânsito. Pela ponte e pelas planícies, até uma ilha onde aterramos. Encontra os elefantes.' },
     bilene: { name: 'Bilene', sub: 'A lagoa, o Limpopo e a praia das tartarugas, ao nascer do sol', lead: 'O sol mal acordou, e alguém andou na praia durante a noite. Lê os rastos, detective. Encontra a tartaruga coriácea.' },
+    pomene: { name: 'Massinga a Pomene', sub: 'Morrungulo, os recifes, o mangal e o velho hotel, perto do meio-dia', lead: 'Coqueiros, recifes, um hotel sem hóspedes e um dia sem sombras. Olha para dentro da água e encontra a manta.' },
   },
   fail: { card: 'A placa gráfica deixou-nos ficar mal. O teu caderno está a salvo. Recarrega a página para continuar.', webgl: 'Este jogo precisa de WebGL 2. Activa a aceleração por hardware no navegador, ou experimenta outro navegador.', load: 'Alguma coisa correu mal ao carregar. Recarrega a página para tentar outra vez.' },
   load: { oil: 'A ver o óleo', map: 'A abrir o mapa', wind: 'À espera que o vento acalme', offline: 'Sem ligação. À espera que volte', slow: 'A rede hoje está lenta. Ainda a carregar',

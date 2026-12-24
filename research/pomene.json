@@ -1,0 +1,176 @@
+{
+ "about": "What the flight from Massinga to Pomene says, and where it comes from. Read again by a Mozambican eye before you trust it. Where exactly each animal is on this morning is invented.",
+ "animals": [
+  {
+   "id": "manta_ray",
+   "latin": "Mobula alfredi, Mobula birostris",
+   "facts": "On the reefs off Morrungulo; the study of the reserve has mantas off Pomene",
+   "sources": [
+    "https://www.diveworldwide.com/locations/morrungulo",
+    "https://www.accommodationmozambique.co.za/inhambane/morrungulo-bay",
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/08/1566392513-1543394499-F0887.ESTUDO DAS CONDIÇÕES ECOLÓGICAS E SOCIOECONÓMICAS DA RESERVA NACIONAL DE POMENE.pdf",
+    "https://geziko.safarinow.com/destinations/pomene-bay/Beaches/Pomene-Beach-and-Estuary.aspx"
+   ]
+  },
+  {
+   "id": "whale_shark",
+   "latin": "Rhincodon typus",
+   "facts": "Often over the reefs of Morrungulo in summer",
+   "sources": [
+    "https://www.diveworldwide.com/locations/morrungulo",
+    "https://www.accommodationmozambique.co.za/inhambane/morrungulo-bay"
+   ]
+  },
+  {
+   "id": "dugong",
+   "latin": "Dugong dugon",
+   "facts": "Seen near Pomene, rarely",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/08/1566392513-1543394499-F0887.ESTUDO DAS CONDIÇÕES ECOLÓGICAS E SOCIOECONÓMICAS DA RESERVA NACIONAL DE POMENE.pdf",
+    "https://www.accommodationmozambique.co.za/inhambane/pomene/activities-and-attractions",
+    "https://geziko.safarinow.com/destinations/pomene-bay/Beaches/Pomene-Beach-and-Estuary.aspx"
+   ]
+  },
+  {
+   "id": "bottlenose_dolphin",
+   "latin": "Tursiops aduncus",
+   "facts": "On the reefs of Morrungulo, and in the estuary of Pomene. Which dolphin comes into the estuary, the pages do not say",
+   "sources": [
+    "https://www.diveworldwide.com/locations/morrungulo",
+    "https://www.accommodationmozambique.co.za/inhambane/pomene/activities-and-attractions",
+    "https://www.marinemammalhabitat.org/factsheets/mozambique-coastal-breeding-grounds/"
+   ]
+  },
+  {
+   "id": "humpback_dolphin",
+   "latin": "Sousa plumbea",
+   "facts": "Four kinds of dolphin in the study of the reserve; along this coast in shallow water, endangered",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/08/1566392513-1543394499-F0887.ESTUDO DAS CONDIÇÕES ECOLÓGICAS E SOCIOECONÓMICAS DA RESERVA NACIONAL DE POMENE.pdf",
+    "https://www.marinemammalhabitat.org/factsheets/mozambique-coastal-breeding-grounds/"
+   ]
+  },
+  {
+   "id": "green_turtle",
+   "latin": "Chelonia mydas",
+   "facts": "On the dive sites off Morrungulo; expected to nest in the reserve",
+   "sources": [
+    "https://www.accommodationmozambique.co.za/inhambane/morrungulo-bay",
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/08/1566392513-1543394499-F0887.ESTUDO DAS CONDIÇÕES ECOLÓGICAS E SOCIOECONÓMICAS DA RESERVA NACIONAL DE POMENE.pdf"
+   ]
+  },
+  {
+   "id": "loggerhead_turtle",
+   "latin": "Caretta caretta",
+   "facts": "Nests on the southern beaches from November to March; expected to nest in the reserve",
+   "sources": [
+    "https://www.accommodationmozambique.co.za/inhambane/morrungulo-bay",
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/08/1566392513-1543394499-F0887.ESTUDO DAS CONDIÇÕES ECOLÓGICAS E SOCIOECONÓMICAS DA RESERVA NACIONAL DE POMENE.pdf"
+   ]
+  },
+  {
+   "id": "leatherback_turtle",
+   "latin": "Dermochelys coriacea",
+   "facts": "The same, and seen on the dive sites",
+   "sources": [
+    "https://www.accommodationmozambique.co.za/inhambane/morrungulo-bay",
+    "https://geziko.safarinow.com/destinations/pomene-bay/Beaches/Pomene-Beach-and-Estuary.aspx",
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/08/1566392513-1543394499-F0887.ESTUDO DAS CONDIÇÕES ECOLÓGICAS E SOCIOECONÓMICAS DA RESERVA NACIONAL DE POMENE.pdf"
+   ]
+  },
+  {
+   "id": "vervet_monkey",
+   "latin": "Chlorocebus pygerythrus",
+   "facts": "On the list of mammals of the reserve, with the samango monkey and the baboon. At Morrungulo it is a guess",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/08/1566392513-1543394499-F0887.ESTUDO DAS CONDIÇÕES ECOLÓGICAS E SOCIOECONÓMICAS DA RESERVA NACIONAL DE POMENE.pdf"
+   ]
+  },
+  {
+   "id": "greater_flamingo",
+   "latin": "Phoenicopterus roseus",
+   "facts": "In the study of the reserve; travel pages have flamingos in the estuary",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/08/1566392513-1543394499-F0887.ESTUDO DAS CONDIÇÕES ECOLÓGICAS E SOCIOECONÓMICAS DA RESERVA NACIONAL DE POMENE.pdf",
+    "https://explorajourneys.com/hk/en/destinations-globe/africa-and-indian-ocean/city-guides/wildly-beautiful-pomene",
+    "https://geziko.safarinow.com/destinations/pomene-bay/Beaches/Pomene-Beach-and-Estuary.aspx"
+   ]
+  }
+ ],
+ "left_out": [
+  {
+   "name": "Terns, pelicans, crab plovers, storks",
+   "why": "The list of birds of the study was cut off where it could be read, so no source for them here"
+  },
+  {
+   "name": "Samango monkey, baboon, bushpig, grey duiker, suni, sengi",
+   "why": "In the study; no models yet, or too hidden to photograph from an aeroplane"
+  },
+  {
+   "name": "Tiger, bull and hammerhead sharks, eagle rays",
+   "why": "On the dive pages; no models yet"
+  },
+  {
+   "name": "Humpback whale",
+   "why": "Passes from June to October"
+  },
+  {
+   "name": "Dhows",
+   "why": "No source found for sails in the bay of Pomene"
+  }
+ ],
+ "places": [
+  {
+   "name": "Massinga strip",
+   "facts": "The strip of red earth is in the satellite picture, at the position that OurAirports gives for Massinga Airport. The hut and the aeroplane are invented",
+   "sources": [
+    "https://ourairports.com/airports/MZ-0008/"
+   ]
+  },
+  {
+   "name": "Massinga",
+   "facts": "Streets, houses and the EN1 from OpenStreetMap and Overture; the cars on it are invented",
+   "sources": []
+  },
+  {
+   "name": "Morrungulo",
+   "facts": "Halfway between Inhambane and Pomene, coconut palms, a bakery with fresh bread, reefs from about 8 to 40 m deep",
+   "sources": [
+    "https://www.accommodationmozambique.co.za/inhambane/morrungulo-bay"
+   ]
+  },
+  {
+   "name": "Reserve and mangroves",
+   "facts": "Created in 1964 (Diploma Legislativo 2496, 4 July); about 157 ha of mangrove, six species, four to eight metres high",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/08/1566392513-1543394499-F0887.ESTUDO DAS CONDIÇÕES ECOLÓGICAS E SOCIOECONÓMICAS DA RESERVA NACIONAL DE POMENE.pdf"
+   ]
+  },
+  {
+   "name": "The spit",
+   "facts": "Taken from the satellite picture of 18 July 2026: OpenStreetMap still has its end more than two kilometres further north",
+   "sources": []
+  },
+  {
+   "name": "Hotel Pomene",
+   "facts": "One page says built in 1964, another says abandoned in 1974 about six years after it was built; the game says the sixties and the seventies. The outlines are footprints from the map. Which of them belong to the hotel, how many floors they had and what the walls look like is a guess",
+   "sources": [
+    "https://hotel.travelstart.com/destinations/pomene-bay/PopularAttractions/Pomene-Hotel-Ruins.aspx",
+    "https://www.accommodationmozambique.co.za/inhambane/pomene/activities-and-attractions",
+    "https://www.theeastafrican.co.ke/tea/magazine/pomene-hotel-ruins-mozambique-11095136"
+   ]
+  },
+  {
+   "name": "Blowhole",
+   "facts": "In the rocks of the point below the hotel. Its exact place, and the twelve metres of the spout, are guesses",
+   "sources": [
+    "https://www.accommodationmozambique.co.za/inhambane/pomene/activities-and-attractions"
+   ]
+  },
+  {
+   "name": "Tropic of Capricorn",
+   "facts": "At 23.44 degrees south, about ten kilometres south of the Massinga strip. On 24 December the sun passes almost exactly overhead; solar noon here is at about 11:38",
+   "sources": []
+  }
+ ]
+}

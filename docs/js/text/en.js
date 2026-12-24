@@ -7,10 +7,12 @@ export default {
   lang: 'Language', other: 'Em português', // the words of the button and of a tapped caption, for someone who reads this language
   flights: {
     where: 'Where shall we fly today?',
+    provinces: { cabo: 'Cabo Delgado', nampula: 'Nampula', sofala: 'Sofala', inhambane: 'Inhambane', gaza: 'Gaza', maputo: 'Maputo' },
     vilankulo: { name: 'Vilankulo', sub: 'Bazaruto and the bay, late morning, low tide', lead: 'Turquoise water, white sandbanks and an open window. Somewhere in the sea grass there are dugongs. Find them.' },
     tofo: { name: 'Tofo', sub: 'Inhambane, the reefs and the bay, late afternoon', lead: 'An open window, a long lens, and the sea off Tofo in the late afternoon sun. Find the whale shark.' },
     inhaca: { name: 'Maputo to Inhaca', sub: 'The city, the bridge, the elephants, and a landing on the island, early morning', lead: 'Up before the traffic. Over the bridge and the plains, and out to an island where we land. Find the elephants.' },
     bilene: { name: 'Bilene', sub: 'The lagoon, the Limpopo and the turtle beach, sunrise', lead: 'The sun is barely up, and somebody walked on the beach in the night. Read the tracks, detective. Find the leatherback turtle.' },
+    pomene: { name: 'Massinga to Pomene', sub: 'Morrungulo, the reefs, the mangroves and the old hotel, towards noon', lead: 'Palm trees, reefs, a hotel with no guests, and a day without shadows. Look into the water and find the manta ray.' },
   },
   fail: { card: 'The graphics card dropped us. Your notebook is safe. Reload to fly on.', webgl: 'This game needs WebGL 2. Turn on hardware acceleration in your browser, or try another browser.', load: 'Something went wrong while loading. Reload the page to try again.' },
   load: { oil: 'Checking the oil', map: 'Unfolding the map', wind: 'Waiting for the wind to drop', offline: 'No connection. Waiting for it to come back', slow: 'A slow line today. Still loading',

@@ -2,7 +2,7 @@
 import { SUBJECTS, LISTED, byId } from './subjects.js';
 import { clamp, LENS, SEASON } from './shared.js';
 import { PLACE, TEAM } from './place.js';
-import { ID, DATA, FLIGHTS } from './which.js';
+import { ID, DATA, FLIGHTS, PROVINCES } from './which.js';
 import { t, tr, both, pick, nameOf, getLang, onLang } from './i18n.js';
 const KINDS = ['ocean', 'shore', 'birds', 'places', 'people', 'secret'], TABS = ['sheet', 'map', 'roll', 'set', 'about'], file = () => t('game').toLowerCase().normalize('NFD').replace(/[^a-z]+/g, '-') + '-' + ID;
 const LINKS = { cape: 'https://github.com/karischoonbee/overstrand_photography_sim', mabamba: 'https://github.com/soldierinwhite/mabamba', tofo: 'https://github.com/nlauchande/giants-of-tofo', code: 'https://github.com/maningue-nice-studios/giants-of-mozambique', sound: new URL('../assets/sound/CREDITS.md', import.meta.url).href, osm: 'https://www.openstreetmap.org/copyright', ms: 'https://github.com/microsoft/GlobalMLBuildingFootprints' };
@@ -19,8 +19,8 @@ export function createUI({ root, game }) {
   const tongue = () => el('div.tongue', { role: 'group' }, ['pt', 'en'].map(l => { const b = el('button', { type: 'button', lang: l, 'aria-label': l === 'pt' ? 'Português' : 'English', onclick: () => A.lang(l) }, l.toUpperCase()), f = () => b.setAttribute('aria-pressed', getLang() === l); f(); lines.push(f); return b; }));
   // ---- title ----
   let going = false; const bar = el('b'), loadText = el('span', {}), go = word('button.go', () => going ? 'ui.flyon' : 'ui.takeoff', { type: 'button', disabled: true, onclick: () => A.start?.() });
-  const card = f => { const n = el('button.flight', { type: 'button', 'aria-pressed': f === ID, onclick: () => f === ID ? go.disabled || A.start?.() : A.travel?.(f) }, word('strong', `flights.${f}.name`), word('span', `flights.${f}.sub`)); return n; };
-  const title = live(el('section.title', {}, el('div.name', {}, el('h1', {}, word('span', 'brand.0'), word('span', 'brand.1')), word('p', `flights.${ID}.lead`)), el('div.foot', {}, word('p.where', 'flights.where'), el('div.flights', {}, FLIGHTS.map(card)), el('div.start', {}, go, word('button.quiet', 'ui.notebook', { type: 'button', onclick: () => ui.book(true) }), el('div.load', { role: 'status' }, el('i', {}, bar), loadText))), tongue()), 'ui.title', 'aria-label');
+  const card = f => { const n = el('button.flight', { type: 'button', 'aria-pressed': f === ID, onclick: () => f === ID ? go.disabled || A.start?.() : A.travel?.(f) }, word('strong', `flights.${f}.name`)); return n; }; // on the title page: every province with its flights
+  const title = live(el('section.title', {}, el('div.name', {}, el('h1', {}, word('span', 'brand.0'), word('span', 'brand.1')), word('p', `flights.${ID}.lead`)), el('div.foot', {}, word('p.where', 'flights.where'), word('p.about', `flights.${ID}.sub`), el('div.flights', {}, PROVINCES.map(([p, L]) => el('div.province', {}, word('h2', `flights.provinces.${p}`), el('div', {}, L.map(card))))), el('div.start', {}, go, word('button.quiet', 'ui.notebook', { type: 'button', onclick: () => ui.book(true) }), el('div.load', { role: 'status' }, el('i', {}, bar), loadText))), tongue()), 'ui.title', 'aria-label');
   // ---- in the air ----
   const time = el('b.time'), where = el('span.where'), tally = el('b.tally'), ribbon = el('canvas.ribbon', { 'aria-hidden': 'true' }), place = el('div.place', { 'aria-live': 'polite' });
   const hud = el('div.hud', {}, el('div.tl', {}, time, where), el('div.tr', {}, ribbon, tally), place);
