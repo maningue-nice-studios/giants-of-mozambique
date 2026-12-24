@@ -9,7 +9,7 @@ export default {
     elephant: 'the open plains south of the bay, and the edges of the lakes', hippo: 'the lakes in the middle of the plains', zebra: 'the short grass near the lakes',
     dugong: 'the shallow water at the north-west corner of Inhaca, just before Portuguese Island', humpback_dolphin: 'the eastern side of the bay, between Machangulo and Inhaca', bottlenose_dolphin: 'the ocean, north and east of Inhaca', green_turtle: 'over the sea grass by Portuguese Island', loggerhead_turtle: 'the ocean side of Inhaca', leatherback_turtle: 'the ocean side of Inhaca, a little further out',
     greater_flamingo: 'the shallows by the sandbanks north of Inhaca, and the flats in the south of the island', pink_backed_pelican: 'the mouth of the Maputo river, and high over the bay', crab_plover: 'the waterline of the sandbanks north of Inhaca', lesser_crested_tern: 'wherever little fish come up to the surface',
-    maputo: 'the city side, right after take-off', katembe_bridge: 'the mouth of the harbour, just after the city', portuguese_island: 'the small island north-west of Inhaca', inhaca_light: 'the north-eastern tip of Inhaca', santa_maria: 'the narrow water between Inhaca and Machangulo, near the end',
+    maputo: 'the city side, right after take-off', katembe_bridge: 'the mouth of the harbour, just after the city. We fly one full circle round it', portuguese_island: 'the small island north-west of Inhaca', inhaca_light: 'the north-eastern tip of Inhaca', santa_maria: 'the narrow water between Inhaca and Machangulo, near the end',
     dhow: 'the bay, almost anywhere', beach_morning: 'the beach along the Marginal, Katembe, and the ocean beach of Inhaca', passing_boat: 'the open water', santa: 'the west side of Inhaca, not far from the village',
   },
   fact: {
@@ -34,7 +34,7 @@ export default {
     airport: { name: 'Maputo Airport', say: [] },
     marginal: { name: 'The Marginal', say: ['That long road by the beach is the Marginal, and Costa do Sol is behind us. On a day like today, by ten o\'clock there will be no shade left to sell.'] },
     maputo: { name: 'Maputo', say: ['Maputo, on your side. The high ones up on the hill are Polana, the old town is down by the harbour. A million people, and half of them are looking for parking.'] },
-    bridge: { name: 'The bridge to Katembe', say: ['And there is the bridge. The longest of its kind in Africa: six hundred and eighty metres from tower to tower. No, I will not fly under it. Yes, I have thought about it.'] },
+    bridge: { name: 'The bridge to Katembe', say: ['And there is the bridge. The longest of its kind in Africa: six hundred and eighty metres from tower to tower. I will take you all the way round it. Under it, no. Yes, I have thought about it.'] },
     katembe: { name: 'Katembe', say: ['Katembe. Before the bridge you came here by boat, to eat prawns and look at the city. Now you drive. The prawns have not noticed.'] },
     river: { name: 'The Maputo river', say: ['This brown water is the Maputo river, coming in from the south. Look for pelicans. They like it when somebody else brings the fish.'] },
     plains: { name: 'The elephant plains', say: ['And now, no more city. This is Maputo National Park. Look for something big and grey that moves. If it does not move, it is a bush. I also have been wrong.'] },

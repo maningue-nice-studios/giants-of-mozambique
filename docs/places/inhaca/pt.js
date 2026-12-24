@@ -9,7 +9,7 @@ export default {
     elephant: 'nas planícies abertas a sul da baía, e à beira das lagoas', hippo: 'nas lagoas no meio das planícies', zebra: 'no capim curto perto das lagoas',
     dugong: 'na água baixa do canto noroeste da Inhaca, mesmo antes da Ilha dos Portugueses', humpback_dolphin: 'do lado nascente da baía, entre Machangulo e a Inhaca', bottlenose_dolphin: 'no mar aberto, a norte e a leste da Inhaca', green_turtle: 'sobre as ervas marinhas, junto à Ilha dos Portugueses', loggerhead_turtle: 'do lado do mar aberto, na Inhaca', leatherback_turtle: 'do lado do mar aberto, na Inhaca, um pouco mais para fora',
     greater_flamingo: 'na água baixa dos bancos de areia a norte da Inhaca, e no sul da ilha', pink_backed_pelican: 'na foz do rio Maputo, e lá no alto, sobre a baía', crab_plover: 'à beira da água, nos bancos de areia a norte da Inhaca', lesser_crested_tern: 'onde o peixe miúdo vem à superfície',
-    maputo: 'do lado da cidade, logo depois da descolagem', katembe_bridge: 'à entrada do porto, logo a seguir à cidade', portuguese_island: 'na ilha pequena a noroeste da Inhaca', inhaca_light: 'na ponta nordeste da Inhaca', santa_maria: 'na água apertada entre a Inhaca e Machangulo, já perto do fim',
+    maputo: 'do lado da cidade, logo depois da descolagem', katembe_bridge: 'à entrada do porto, logo a seguir à cidade. Damos uma volta inteira à ponte', portuguese_island: 'na ilha pequena a noroeste da Inhaca', inhaca_light: 'na ponta nordeste da Inhaca', santa_maria: 'na água apertada entre a Inhaca e Machangulo, já perto do fim',
     dhow: 'na baía, quase em todo o lado', beach_morning: 'na praia da Marginal, na Katembe e na praia da Inhaca virada para o mar', passing_boat: 'no mar aberto', santa: 'do lado poente da Inhaca, não muito longe da vila',
   },
   fact: {
@@ -34,7 +34,7 @@ export default {
     airport: { name: 'Aeroporto de Maputo', say: [] },
     marginal: { name: 'A Marginal', say: ['Aquela estrada comprida ao pé da praia é a Marginal, e a Costa do Sol ficou para trás. Num dia como hoje, às dez horas já não há sombra nem para vender.'] },
     maputo: { name: 'Maputo', say: ['Maputo, do teu lado. Os prédios altos lá em cima são a Polana, a Baixa fica ao pé do porto. Um milhão de pessoas, e metade está à procura de estacionamento.'] },
-    bridge: { name: 'A ponte da Katembe', say: ['E ali está a ponte. É a maior deste tipo em África: seiscentos e oitenta metros de torre a torre. Não, não vou passar por baixo. Sim, já pensei nisso.'] },
+    bridge: { name: 'A ponte da Katembe', say: ['E ali está a ponte. É a maior deste tipo em África: seiscentos e oitenta metros de torre a torre. Vou dar-lhe a volta inteira, para a veres de todos os lados. Por baixo, não. Sim, já pensei nisso.'] },
     katembe: { name: 'Katembe', say: ['A Katembe. Antes da ponte vinha-se cá de barco, comer camarão e olhar para a cidade. Agora vem-se de carro. O camarão não deu por nada.'] },
     river: { name: 'O rio Maputo', say: ['Esta água castanha é o rio Maputo, que vem lá do sul. Procura pelicanos. Eles gostam quando é outro a trazer o peixe.'] },
     plains: { name: 'As planícies dos elefantes', say: ['E agora acabou a cidade. Isto é o Parque Nacional de Maputo. Procura uma coisa grande e cinzenta que se mexe. Se não se mexer, é um arbusto. Eu também já me enganei.'] },

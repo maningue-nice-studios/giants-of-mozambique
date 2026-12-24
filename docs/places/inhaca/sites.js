@@ -19,7 +19,7 @@ SITES.push({ name: 'santa_maria', id: 'santa_maria', xz: [19750, -5450], r: 60, 
 
 // ---------------------------------------------------------------- the bridge from Maputo to Katembe: 3,041 m in all, 680 m between its two gates of 141 m; opened in November 2018. Its line is OpenStreetMap's, its measures are from en.wikipedia.org/wiki/Maputo-Katembe_bridge; the look of the gates is drawn after photographs
 { const A = [-20037, -18093], N = [-20194, -17587], Z = [-20382, -16934], mid = [-20288, -17260], L = p => [p[0] - mid[0], p[1] - mid[1]], city = [[-20250, -18709], [-20064, -18587], [-19994, -18518], [-19950, -18437], [-19928, -18332], [-19929, -18243], [-19962, -18162], A], south = [[-20486, -16575], [-20530, -16445], [-20620, -16225], [-20690, -16050], [-20728, -15890], [-20750, -15760], [-20745, -15560], [-20690, -15260], [-20601, -15016]];
-  SITES.push({ name: 'katembe_bridge', id: 'katembe_bridge', xz: mid, r: 1500, far: 12000, reach: 5200, size: 680, facing: [.93, .25, .27], *build(S) {
+  SITES.push({ name: 'katembe_bridge', id: 'katembe_bridge', xz: mid, r: 1500, far: 12000, reach: 5200, size: 680, *build(S) {
     const b = S.b, H = S.H, W = 25.6, T = 141, DECK = 62, u = [(Z[0] - N[0]) / hypot(Z[0] - N[0], Z[1] - N[1]), (Z[1] - N[1]) / hypot(Z[0] - N[0], Z[1] - N[1])], v = [-u[1], u[0]], CON = '#cfcabd', at = (s, k, y) => [u[0] * s + v[0] * k, y, u[1] * s + v[1] * k]; // s: metres from the middle of the bridge, towards Katembe
     const deckY = s => DECK + 3.5 * (1 - (s / 340) ** 2) * (Math.abs(s) < 340 ? 1 : 0);
     // the way the road takes, with its height: up from the city, over the water, down into Katembe

@@ -130,7 +130,7 @@ async function boot() {
 
     // -- worth slowing down for: something ahead or beside us that is not yet well photographed --
     const nose = new THREE.Vector3(), rel = new THREE.Vector3(), CRUISE = { easy: 170, normal: 330, quick: 560 };
-    function worth() { nose.set(-Math.sin(flight.heading), 0, -Math.cos(flight.heading)); for (const it of game.items) { const s = byId[it.id]; if (!s || !(it.dist < 1700)) continue; const p = game.photos[it.id]; if (p && S.pace !== 'easy' && (S.pace === 'quick' || p.stars > 3 && (!s.special || p.special))) continue; const a = rel.copy(it.center).sub(flight.pos).dot(nose); if (a > -420 && a < 1500) return true; } return false; }
+    function worth() { nose.set(-Math.sin(flight.heading), 0, -Math.cos(flight.heading)); for (const it of game.items) { const s = byId[it.id]; if (!s || !(it.dist < (s.kind === 'places' ? clamp(s.size * 2.6, 1700, 2600) : 1700))) continue; /* a city or a great bridge fills the window from further off than an animal */ const p = game.photos[it.id]; if (p && S.pace !== 'easy' && (S.pace === 'quick' || p.stars > 3 && (!s.special || p.special))) continue; const a = rel.copy(it.center).sub(flight.pos).dot(nose); if (a > -420 && a < 1500) return true; } return false; }
     let hud = 0, keep = 0, lag = 0; const look = new THREE.Vector3();
     function frame(dt) {
       t += dt; U.uTime.value = t; const busy = ui.reading || jumping; if (!busy) game.time += dt;

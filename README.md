@@ -8,13 +8,13 @@ Photo flights over the real coast of Mozambique, by **Maningue Nice Studios**. A
 
 | ![A dugong and her calf, photographed in the game](docs/media/dugong.jpg) | ![The sandbanks off Vilankulo in the game](docs/media/sandbanks.jpg) |
 |---|---|
-| ![A family of elephants south of Maputo Bay in the game](docs/media/elephants.jpg) | ![Maputo and the bridge to Katembe in the game](docs/media/maputo.jpg) |
+| ![A family of elephants south of Maputo Bay in the game](docs/media/elephants.jpg) | ![The bridge from Maputo to Katembe in the game](docs/media/bridge.jpg) |
 
 | Flight | Where | Light | Find first |
 |---|---|---|---|
 | **Vilankulo** | the bay, Santa Carolina, the lighthouse, the dunes and the ocean side of the Bazaruto islands, 178 km | morning, low tide | the dugong |
 | **Tofo** | Inhambane, Tofo, Barra and the bay, 106 km | late afternoon | the whale shark |
-| **Maputo to Inhaca** | the city, the Katembe bridge, the plains of Maputo National Park, Portuguese Island, the lighthouse, and a landing on Inhaca, 183 km | early morning | the elephants |
+| **Maputo to Inhaca** | the city, the Katembe bridge, the plains of Maputo National Park, Portuguese Island, the lighthouse, and a landing on Inhaca, 190 km | early morning | the elephants |
 
 Next: Bilene.
 
