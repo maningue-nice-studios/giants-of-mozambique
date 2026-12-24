@@ -1,5 +1,7 @@
 # Giants of Mozambique · Gigantes de Moçambique
 
+**▶ Play here · Jogar aqui: <https://maningue-nice-studios.github.io/giants-of-mozambique/>**
+
 Photo flights over the real coast of Mozambique, by **Maningue Nice Studios**. An open window, a long lens, and Tia Celeste at the controls. You sit in the right-hand seat of a small two-seater. She flies, you work the camera, and every animal, every place and every dhow you photograph goes into your notebook.
 
 **Voos de fotografia sobre a costa verdadeira de Moçambique.** Janela aberta, uma lente comprida, e a Tia Celeste aos comandos. Ela trata do voo, tu tratas das fotografias. O jogo está todo em português e em inglês, e um botão muda a língua a qualquer momento.
@@ -40,9 +42,9 @@ python3 tools/serve.py
 
 Then open http://localhost:8777/docs/ in Chrome, Edge, Firefox or Safari.
 
-## Put it on the web
+## On the web
 
-`docs/` is the whole site. On GitHub: Settings, Pages, Deploy from a branch, then the branch and the folder `/docs`. Nothing has to be built and there is no server.
+The game is online at <https://maningue-nice-studios.github.io/giants-of-mozambique/>. That is the `docs/` folder of the `main` branch, so a change pushed there goes live by itself. Nothing has to be built and there is no server.
 `python3 tools/pack_play.py OUTDIR` writes the same game in about a hundred files, for places that do not take many.
 
 ## Controls
