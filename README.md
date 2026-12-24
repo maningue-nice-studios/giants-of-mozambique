@@ -4,6 +4,9 @@ Photo flights over the real coast of Mozambique, by **Maningue Nice Studios**. A
 
 **Voos de fotografia sobre a costa verdadeira de Moçambique.** Janela aberta, uma lente comprida, e a Tia Celeste aos comandos. Ela trata do voo, tu tratas das fotografias. O jogo está todo em português e em inglês, e um botão muda a língua a qualquer momento.
 
+| ![A dugong and her calf, photographed in the game](docs/media/dugong.jpg) | ![The sandbanks off Vilankulo in the game](docs/media/sandbanks.jpg) |
+|---|---|
+
 | Flight | Where | Light | Find first |
 |---|---|---|---|
 | **Vilankulo** | the bay, Santa Carolina, the lighthouse, the dunes and the ocean side of the Bazaruto islands, 178 km | morning, low tide | the dugong |
