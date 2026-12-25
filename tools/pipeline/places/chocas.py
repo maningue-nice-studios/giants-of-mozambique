@@ -1,0 +1,13 @@
+# Matibane, the bay of Conducia, Chocas Mar and the Cabaceiras. Pictures: Copernicus Sentinel-2A, tiles 37LFD and 37LFE, 24 July 2026.
+ZONE=37; ORIGIN=(684000,8370000); SQUARE=(-12288,8192,12288,40960)
+FAR=(-94208,-94208,188416,188416)
+HOUSES=(40.60,-15.13,40.84,-14.80); DEM=(('S14','S15','S16'),('E039','E040','E041')); S2=('fdb','feb')
+BANKS=True; TIDAL=True; SANDY=True
+RUNWAY=((4300,13650),(3450,13560)); LANDING=((-4269,31915),(-4291,33420))   # Matibane has a strip of 800 by 30 metres (district profile, 2012), but not where: this place is a guess. Lumbo: OurAirports
+# the line of flight: x, z, metres inland of the shore (negative: out at sea), pull towards that line (0: exactly here), leg mark.
+# Off to the west; round the bay of Conducia against the clock, so that the land stays on the right; past the sandbanks to the cape of Chocas and down the long beach; round Cabaceira Pequena, up the channel between the mangroves; out to the island of Sete Paus and round the islets; along Cabaceira Grande with its palace and its church to Mossuril and the salt pans, and down at Lumbo, over the water from the north.
+WP=[(2600,13600,0,0),(1500,14100,0,0),(700,15100,0,0),(300,16500,0,0),(-700,17800,0,0),(-2300,18800,0,0),(-4200,19300,0,0),(-5600,19700,0,0),(-6000,20400,0,0),(-5300,21000,0,0),(-4000,21100,0,0),(-2700,20500,0,0),(-1400,20100,0,0),(100,20300,0,0),(1500,20800,0,0),(2900,20900,0,0),(3750,21600,0,0),(3750,23000,0,0),(4050,24500,0,0),(4500,25600,0,0),(5200,26500,0,0),(6200,27300,0,0),(7200,28000,0,0),(7550,29000,0,0),(7150,30300,0,0),(6400,31400,0,0),(5500,31500,0,0),(4900,30450,0,0),(4250,29850,0,0),(3500,29500,0,0),(3000,28600,0,0),(3150,27600,0,0),(3900,26700,0,0),(5000,26100,0,0),(6500,25700,0,0),(8000,25500,0,0),'turn0',(9200,25700,0,0),(10000,26500,0,0),(10200,27800,0,0),(10100,29200,0,0),(9600,30300,0,0),(8600,31000,0,0),'turn1',(7200,31300,0,0),(5500,31300,0,0),(4150,30600,0,0),(3300,29400,0,0),(2650,28150,0,0),(1750,27550,0,0),(600,27850,0,0),(-600,28500,0,0),(-2000,28600,0,0),(-3200,28000,0,0),(-4000,26900,0,0),(-4800,26100,0,0),(-5900,25900,0,0),(-7100,25900,0,0),(-7800,25000,0,0),(-7800,23700,0,0),(-7000,22700,0,0),(-5800,22700,0,0),(-4950,23600,0,0),(-4700,25000,0,0),(-4350,26700,0,0),(-4200,28300,0,0),(-4230,29600,0,0),(-4250,30700,0,0)]
+WORLD=True; VIEW=(-11000,9000,12000,40000)
+import numpy as np
+def shelter(x,z): # 0: the bays, 1: the open ocean. The line runs from Quitangonha across the mouth of Conducia, along the reef before Chocas and past Goa to the south
+    e=np.interp(z,[-90000,2500,13000,14500,17000,20000,23000,26000,30000,35000,38000,42000,90000],[9000,13400,13300,11500,8000,6500,6500,9000,9200,7600,5000,-2000,-20000]); t=np.clip((x-e+900)/1800,0,1); return .06+.94*t*t*(3-2*t)

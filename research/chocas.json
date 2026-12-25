@@ -1,0 +1,152 @@
+{
+ "about": "What the flight to Chocas Mar says, and where it comes from. Read again by a Mozambican eye before you trust it. Where the animals, the boats and the people are this morning is invented.",
+ "animals": [
+  {
+   "id": "bottlenose_dolphin",
+   "latin": "Tursiops aduncus",
+   "facts": "In the district all year",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/01/1547473677-Perfil_Mossuril.pdf",
+    "https://stwetuproduction.blob.core.windows.net/azure-blob-resources-wetu-production/Resources/21281/1772453620218coral-lodge-fact-sheet.pdf",
+    "https://www.villamoringalodge.com/pt-pt/atividades/"
+   ]
+  },
+  {
+   "id": "humpback_dolphin",
+   "latin": "Sousa plumbea",
+   "facts": "In the district; shallow water near the shore",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/01/1547473677-Perfil_Mossuril.pdf",
+    "https://stwetuproduction.blob.core.windows.net/azure-blob-resources-wetu-production/Resources/21281/1772453620218coral-lodge-fact-sheet.pdf"
+   ]
+  },
+  {
+   "id": "green_turtle",
+   "latin": "Chelonia mydas",
+   "facts": "Four species of turtle nest at Matibane, Crusse and the islands nearby; the profile does not say which one swims before Chocas, green is a guess",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/01/1547473677-Perfil_Mossuril.pdf"
+   ]
+  },
+  {
+   "id": "dugong",
+   "latin": "Dugong dugon",
+   "facts": "Seri-seri in the local language. Very rare, about ten killed in a year (profile of 2012). The game shows one, over dark sea grass; where is invented",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/01/1547473677-Perfil_Mossuril.pdf"
+   ]
+  },
+  {
+   "id": "crab_plover, lesser_crested_tern",
+   "latin": "Dromas ardeola, Thalasseus bengalensis",
+   "facts": "Counted in December 2009 in the Quirimbas, 250 km to the north: 1,433 and 1,631 birds. For Conducia no count was found: that they are here too is a guess",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2018/11/1542716783-F1559._Borghesio%20&%20Gagliardi.Pdf"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "id": "church",
+   "latin": "",
+   "facts": "Nossa Senhora dos Remedios, Cabaceira Grande: 1579, Dominicans, restored in 1765 or 1767, still in use, porch with a tower for two bells, limewashed. Plan: OpenStreetMap. Height, windows and which side is the front: guesses",
+   "sources": [
+    "https://www.mossuriloficial.com/pt/poi/igreja-de-nossa-senhora-dos-remedios/",
+    "https://www.openstreetmap.org"
+   ]
+  },
+  {
+   "id": "palace",
+   "latin": "",
+   "facts": "Summer palace of the governors, 1765, later a naval school. Fig trees in the walls. Plan: OpenStreetMap; storeys, colour, windows and terrace are guesses",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/01/1547473677-Perfil_Mossuril.pdf",
+    "https://mozislands.wordpress.com/2007/10/12/cabaceira-grande/",
+    "https://www.jnomade.org/en/world/mozambique/mossuril-bay/",
+    "https://www.openstreetmap.org"
+   ]
+  },
+  {
+   "id": "cabaceira",
+   "latin": "",
+   "facts": "Fishing village; wells said to be those of Vasco da Gama; a mosque said to be from the 1400s",
+   "sources": [
+    "https://www.corallodgemozambique.com/cabaceira-pequena/"
+   ]
+  },
+  {
+   "id": "chocas, carrusca",
+   "latin": "",
+   "facts": "Sand, village, and a sea that goes out up to 600 metres",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Chocas_Mar",
+    "https://www.accommodationmozambique.co.za/nampula/mossuril-bay/"
+   ]
+  },
+  {
+   "id": "channel",
+   "latin": "",
+   "facts": "Mangroves: about 8,176 ha in the district, half of the old ones turned into salt pans",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/01/1547473677-Perfil_Mossuril.pdf"
+   ]
+  },
+  {
+   "id": "salt_pans",
+   "latin": "",
+   "facts": "West of Mossuril, from OpenStreetMap and the satellite picture",
+   "sources": [
+    "https://www.openstreetmap.org",
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/01/1547473677-Perfil_Mossuril.pdf"
+   ]
+  },
+  {
+   "id": "spit, sandbanks, sete_paus, conducia",
+   "latin": "",
+   "facts": "OpenStreetMap and the satellite picture of 24 July 2026",
+   "sources": [
+    "https://www.openstreetmap.org"
+   ]
+  },
+  {
+   "id": "airport",
+   "latin": "",
+   "facts": "Matibane has a strip of 800 by 30 metres. Where it lies was not found: the place in the game is a guess",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/01/1547473677-Perfil_Mossuril.pdf"
+   ]
+  },
+  {
+   "id": "lumbo",
+   "latin": "",
+   "facts": "OurAirports",
+   "sources": [
+    "https://ourairports.com/countries/MZ/"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "dhows",
+   "latin": "",
+   "facts": "The boats leave at dawn and come back in the middle of the morning; 350 boats registered in 2009. That they come in one fleet, and its size, is drawn freely",
+   "sources": [
+    "https://www.mossuriloficial.com/pt/o-que-fazer-o-que-ver/",
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/01/1547473677-Perfil_Mossuril.pdf"
+   ]
+  },
+  {
+   "id": "gatherers",
+   "latin": "",
+   "facts": "Women on the flats at low water: seen all along the coast, drawn freely here",
+   "sources": [
+    "research/chidenguele.json"
+   ]
+  }
+ ],
+ "left_out": [
+  "Humpback whales: July to October",
+  "Mangrove crabs: too small to see from here",
+  "Birds of the mangrove: the survey of 2004 counted over ninety kinds in the district, but the list was not found"
+ ]
+}

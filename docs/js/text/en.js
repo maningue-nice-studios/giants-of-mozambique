@@ -17,6 +17,7 @@ export default {
     chidenguele: { name: 'Xai-Xai to Chidenguele', sub: 'The lakes, the white dunes and up the Limpopo in the morning', lead: 'A string of lakes, a reef full of pools and a brown river with somebody big in it. Find the hippos.' },
     macaneta: { name: 'Macaneta to Calanga', sub: 'The Incomati, the lakes and dunes of Calanga, afternoon', lead: 'A brown river, green lakes with white dunes in them, and a beach that forgets to end. In the mouth of the river, find the pelicans.' },
     nacala: { name: 'Nacala to Ilha de Moçambique', sub: 'The deep bay, turquoise water and the old capital, afternoon', lead: 'Along the reef, past the bays of Crusse, over the open sea and round the island that gave the country its name. Find the old fort on the point.' },
+    chocas: { name: 'Chocas Mar', sub: 'Conducia, the Cabaceiras and Mossuril, morning, low tide', lead: 'White beaches, green channels in the mangroves, a church from 1579. In the middle of the morning the dhows come home. Be there.' },
     ouro: { name: 'Ponta do Ouro to Santa Maria', sub: 'The park, three lakes and the dolphin coast, morning', lead: 'A black lake, a brown one and a green one, elephants on the shore, and a sea where everybody has a baby this month. Find the dolphins.' },
   },
   fail: { card: 'The graphics card dropped us. Your notebook is safe. Reload to fly on.', webgl: 'This game needs WebGL 2. Turn on hardware acceleration in your browser, or try another browser.', load: 'Something went wrong while loading. Reload the page to try again.' },

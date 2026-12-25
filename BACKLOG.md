@@ -6,6 +6,12 @@ Ideas for later. None of this is in the game yet.
 
 What each needs: a file in `tools/pipeline/places/`, its satellite pictures, a list of animals with sources in `research/`, its landmarks, and its words in both languages. How the parts fit: ARCHITECTURE.md, "One game, several flights".
 
+## Chocas Mar, still to come
+
+- The real strip of Matibane: it exists, but we did not find where. Now it lies south of the village.
+- Photographs of the church and the palace of Cabaceira Grande, to correct their fronts, heights and colours.
+- A model for mangroves; now they are borrowed bushes. And their birds and crabs.
+
 ## Nacala to Ilha de Moçambique, still to come
 
 - A Mozambican reader for every Portuguese line, best of all somebody from the Ilha: the look of the stone town, the palace, the hospital and the fort from inside are guesses in many details.
