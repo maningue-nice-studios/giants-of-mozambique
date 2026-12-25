@@ -1,0 +1,140 @@
+{
+ "about": "What the flight from Wimbe to Murrébuè says, and where it comes from. Read again by a Mozambican eye before you trust it. Where the animals, the boats and the people are this morning is invented.",
+ "animals": [
+  {
+   "id": "bottlenose_dolphin",
+   "latin": "Tursiops aduncus",
+   "facts": "Lives near Pemba all year",
+   "sources": [
+    "https://gbif.org/dataset/907219f3-d0cf-4573-8db5-ca2b99a21127"
+   ]
+  },
+  {
+   "id": "humpback_dolphin",
+   "latin": "Sousa plumbea",
+   "facts": "Seen from the air along this coast in 2007",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2018/12/1545302150-Anadarko%20Aerial%20Census%20Survey%20of%20Marine%20Mammals%20and%20Turtles%202007.PDF"
+   ]
+  },
+  {
+   "id": "green_turtle",
+   "latin": "Chelonia mydas",
+   "facts": "Turtles seen from the air in 2007; a green turtle tried to nest in Pemba (Cambridge, S0025315425000323)",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2018/12/1545302150-Anadarko%20Aerial%20Census%20Survey%20of%20Marine%20Mammals%20and%20Turtles%202007.PDF"
+   ]
+  },
+  {
+   "id": "crab_plover, lesser_crested_tern",
+   "latin": "Dromas ardeola, Thalasseus bengalensis",
+   "facts": "Counted in December 2009 in the Quirimbas, just north of here: 1,433 and 1,631 birds. That they are here too is a guess",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2018/11/1542716783-F1559._Borghesio%20&%20Gagliardi.Pdf"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "id": "wimbe, paquitequete",
+   "latin": "",
+   "facts": "The beach of the town; the old quarter of the fishermen on the point, older than the town of 1898, called Porto Amélia until 1975",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Pemba,_Mozambique",
+    "https://moz.life/a-baia-de-pemba/",
+    "https://www.got2globe.com/en/Editorial/pemba-photos-mozambique-capital-cabo-delgado/"
+   ]
+  },
+  {
+   "id": "harbour",
+   "latin": "",
+   "facts": "Outlines: OpenStreetMap. Ships, containers and the look of the buildings are drawn freely",
+   "sources": [
+    "https://www.openstreetmap.org"
+   ]
+  },
+  {
+   "id": "light_maunhane",
+   "latin": "",
+   "facts": "Square tower, white with a black band, 12 metres",
+   "sources": [
+    "https://ibiblio.org/lighthouse/mozn.htm"
+   ]
+  },
+  {
+   "id": "light_ali",
+   "latin": "",
+   "facts": "Round tower of 8 metres, black with a white band, on a massive white base of 1930",
+   "sources": [
+    "https://ibiblio.org/lighthouse/mozn.htm"
+   ]
+  },
+  {
+   "id": "light_mepira",
+   "latin": "",
+   "facts": "Red post on a white building, 6.5 metres",
+   "sources": [
+    "https://ibiblio.org/lighthouse/mozn.htm"
+   ]
+  },
+  {
+   "id": "baobab",
+   "latin": "Adansonia digitata",
+   "facts": "Baobabs stand on the banks round the town and at Murrébuè. Which ones, and how large, is a guess",
+   "sources": [
+    "https://www.got2globe.com/en/Editorial/pemba-photos-mozambique-capital-cabo-delgado/"
+   ]
+  },
+  {
+   "id": "lagoon",
+   "latin": "",
+   "facts": "Turquoise water behind a reef about 3 km out, sandbanks at low water",
+   "sources": [
+    "https://kitesurfculture.com/kitesurfing-spots/mozambique/1/murrebue-lagoon",
+    "https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/murrebue-cabo-delgado-mozambique-mozambique.html"
+   ]
+  },
+  {
+   "id": "cape, mangroves",
+   "latin": "",
+   "facts": "The north side of the bay and the river mouths in the south, from the satellite picture of 18 May 2026. \"The green cape\" is only what Tia Celeste calls it",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Pemba_Bay",
+    "https://www.openstreetmap.org"
+   ]
+  },
+  {
+   "id": "airport",
+   "latin": "",
+   "facts": "OurAirports",
+   "sources": [
+    "https://ourairports.com/countries/MZ/"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "kite_surfer",
+   "latin": "",
+   "facts": "Kitesurfing at Murrébuè from April to December, on the monsoon from the south; this morning is late in that season",
+   "sources": [
+    "https://kitesurfculture.com/kitesurfing-spots/mozambique/1/murrebue-lagoon",
+    "https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/murrebue-cabo-delgado-mozambique-mozambique.html",
+    "https://mozambiquekite.com/"
+   ]
+  },
+  {
+   "id": "gatherers, dhow, beach_morning",
+   "latin": "",
+   "facts": "Octopus and shells on the flats at low water, dhows and fishing boats: seen by travellers, drawn freely",
+   "sources": [
+    "https://www.got2globe.com/en/Editorial/pemba-photos-mozambique-capital-cabo-delgado/"
+   ]
+  }
+ ],
+ "left_out": [
+  "Humpback whales: June to October",
+  "Spinner dolphins: no model yet",
+  "The Pemba of Tanzania, which some travel pages mix up with this one"
+ ]
+}

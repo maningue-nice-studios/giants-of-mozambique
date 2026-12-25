@@ -6,6 +6,12 @@ Ideas for later. None of this is in the game yet.
 
 What each needs: a file in `tools/pipeline/places/`, its satellite pictures, a list of animals with sources in `research/`, its landmarks, and its words in both languages. How the parts fit: ARCHITECTURE.md, "One game, several flights".
 
+## Wimbe to Murrébuè, still to come
+
+- Someone from Pemba to say which baobabs people know, and to correct the harbour, the airport and the hotels at Wimbe.
+- The name people give to the green cape north of the bay.
+- Spinner dolphins, and the octopus hunters of the flats.
+
 ## Chocas Mar, still to come
 
 - The real strip of Matibane: it exists, but we did not find where. Now it lies south of the village.

@@ -11,4 +11,5 @@ def _load():
 def dem(x,z,order=1):   # Copernicus GLO-30: 1 arc second, the tile named S23 reaches from 23 S up to 22 S
     A=_load(); x=np.asarray(x,'f8');z=np.asarray(z,'f8'); lo,la=TI.transform(x.ravel()+E0,N0-z.ravel()); lo=np.array(lo);la=np.array(la)
     c=(lo-int(D.DEM[1][0][1:])+.5/3600)*3600-.5; r=(1-int(D.DEM[0][0][1:])+.5/3600-la)*3600-.5
-    return ni.map_coordinates(A,[r,c],order=order,mode='nearest',prefilter=False).reshape(x.shape)
+    h=ni.map_coordinates(A,[r,c],order=order,mode='nearest',prefilter=False).reshape(x.shape); k=getattr(D,'DATUM',0) # a lake in place of the sea: heights are counted from its water
+    return np.maximum(h-k,.6) if k else h

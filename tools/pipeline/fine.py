@@ -59,7 +59,7 @@ def far():
     # outside the satellite tile: the picture mirrored at its edge, where that is land for land and sea for sea
     gx2=np.arange(W); gy2=np.arange(H); ok=np.where(~bad.all(0))[0]; l,q=ok[0]+2,ok[-1]-2; ok=np.where(~bad.all(1))[0]; t,u=ok[0]+2,ok[-1]-2; mir=lambda v,lo,hi:lo+np.abs((v-lo+(hi-lo))%(2*(hi-lo))-(hi-lo)); ix=mir(gx2,l,q); iy=mir(gy2,t,u); m=r[np.ix_(iy,ix)]; lnd=land[np.ix_(iy,ix)]
     same=((lnd==land)&~np.isnan(m[...,0]))[...,None]; bd=bad|(np.arange(W)<l)[None]|(np.arange(W)>q)[None]|(np.arange(H)<t)[:,None]|(np.arange(H)>u)[:,None]; sea2=(land<1)&bd; mm=np.where(same,m,fill); mm=np.where(sea2[...,None],np.minimum(mm,deep*1.6),mm); r=np.where(bd[...,None],mm,r); nir=r[...,3]
-    wt=np.maximum(r[...,:3]-np.minimum(nir,.06)[...,None]*np.array([.93,.93,.90]),.0012)*np.array([4.6,4.8,5.0]); wt=np.minimum(ni.gaussian_filter(wt,(2,2,0)),.45); c=np.where(land[...,None]>0,green(r),wt); Image.fromarray((lin2srgb(c)*255+.5).clip(0,255).astype('u1')).save(OUT+'/far.webp',quality=80,method=6)
+    wt=np.maximum(r[...,:3]-np.minimum(np.minimum(nir,.06),.6*r[...,:3].min(-1))[...,None]*np.array([.93,.93,.90]),.0012)*np.array([4.6,4.8,5.0]); wt=np.minimum(ni.gaussian_filter(wt,(2,2,0)),.45); c=np.where(land[...,None]>0,green(r),wt); Image.fromarray((lin2srgb(c)*255+.5).clip(0,255).astype('u1')).save(OUT+'/far.webp',quality=80,method=6)
     sd=(ni.distance_transform_edt(land)-ni.distance_transform_edt(1-land))*64; a=np.stack([np.clip(128+sd/2,0,255),np.where(land>0,60,255),np.where(land>0,40,0)],-1).astype('u1'); Image.fromarray(a).save(OUT+'/farx.webp',lossless=True,method=6)
     return dict(w=wN,h=hN,step=st,x0=FX,z0=FZ)
 if __name__=='__main__':
