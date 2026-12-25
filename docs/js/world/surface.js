@@ -60,7 +60,7 @@ void main() {
   if (uFine > .5) { // aerial photograph: its detail, in the colours of the satellite. The blue haze of the aerial camera comes off first
     vec3 hz0 = vec3(.022, .032, .042), a0 = max(photo(tA, uTA, 0.) - hz0, .002), a1 = max(photoLod(tA, uTA, uBlur) - hz0, .008), w1 = photoLod(tB, uTB, uRes);
     near = mix(wide, w1 * min(a0 / a1, vec3(5.)), uMix); }
-${PLACE.mountains ? `  ${PLACE.levelGLSL || 'float wl = 0.;'} s = max(s, smoothstep(.7, 2.6, vY - wl) * 14.); // steep banks: water does not climb them\n` : ''}  float shade = mountainShade(vHz) * getShadowMask(); vec3 col = vec3(0.), land = vec3(0.);
+${PLACE.mountains ? `  ${PLACE.rivers ? 's = max(s, smoothstep(.975, .93, normalize(vN).y) * 14.);' : `${PLACE.levelGLSL || 'float wl = 0.;'} s = max(s, smoothstep(.7, 2.6, vY - wl) * 14.);`} // steep banks: water does not climb them\n` : ''}  float shade = mountainShade(vHz) * getShadowMask(); vec3 col = vec3(0.), land = vec3(0.);
   float water = smoothstep(.6, -.6, s);
   if (water < 1.) { // ---- land ----
     float photoed = uFine * uMix; Land G = landAt(near, aux, s, px, k0, k1, g1, g2, g3, dY, dUx, dUy, photoed); float sand = G.sand, rock = G.rock, veg = G.veg, f1 = 1. - smoothstep(1., 9., px); vec3 al = G.al * mix(vec3(1.), ${PLACE.copper ? 'vec3(1.03, .97, .84)' : 'vec3(.82, 1.03, .68)'}, clamp(veg * 1.2, 0., 1.) * (1. - sand) * .8), n = G.n; // the rains have come: greener than the picture

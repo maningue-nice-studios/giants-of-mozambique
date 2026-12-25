@@ -27,7 +27,7 @@ export function createPhotographer({ camera, view, items, terrain }) {
     v.copy(pts[0]).sub(camera.position).setY(0).normalize(); const sun = v.x * L.sunDir.x + v.z * L.sunDir.z; // 1: straight into the light, -1: sun behind the photographer
     return { a, id: a.id, special: !!a.special, pts, dist, sun, inside: inside / pts.length, size: Math.max(rad * .24, (x1 - x0) / 2 * .85, (y1 - y0) / 2), w: (x1 - x0) / 2, h: (y1 - y0) / 2, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, hx, hy, face, headIn: Math.abs(hx) < .97 && Math.abs(hy) < .97, clear: 1 };
   }
-  const weigh = m => (live && m.a === live.a ? 1.6 : 1) * /* a bird flying through does not steal the focus */ m.size * (0.3 + m.inside) * (1.4 - clamp(Math.hypot(m.cx, m.cy), 0, 1)) * (0.6 + byId[m.id].level * .15) * (byId[m.id].kind === 'places' ? .45 : 1) * (m.special ? 1.5 : 1);
+  const weigh = m => (live && m.a === live.a ? 1.6 : 1) * /* a bird flying through does not steal the focus */ (byId[m.id].kind === 'places' && m.size > 1 ? 1 / m.size : m.size) * /* a mountain much larger than the frame is the ground under somebody else */ (0.3 + m.inside) * (1.4 - clamp(Math.hypot(m.cx, m.cy), 0, 1)) * (0.6 + byId[m.id].level * .15) * (byId[m.id].kind === 'places' ? .45 : 1) * (m.special ? 1.5 : 1);
   function candidates() { return items.filter(a => a.dist < (a.reach ?? 3000) && (!a.group || a.group.visible)).map(measure).filter(Boolean).sort((p, q) => weigh(q) - weigh(p)); }
 
   // depth-test the best candidates against the real picture; everything is measured before the first wait

@@ -3,8 +3,11 @@ import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); im
 S1=1024
 B=osm['build']; BANK=pickle.load(open('out/banks.pkl','rb')) if os.path.exists('out/banks.pkl') else []; BKT=STRtree(BANK); BC=np.array([np.mean(b[4],0) for b in B]); 
 from collections import defaultdict
+import shapely
 BY=defaultdict(list)
-for n,(x,z) in enumerate(BC): BY[int(x//S1),int(z//S1)].append(n)
+WET=shapely.STRtree([shapely.Polygon(r).buffer(0) for k,n,rs,hs in osm['water'] if n=='piece' for r in rs]) if hasattr(D,'RIVERS') else None # a river moves: a house of an older picture that would stand in the water of today is left out
+for n,(x,z) in enumerate(BC):
+    if WET is None or not len(WET.query(shapely.Point(x,z),'intersects')): BY[int(x//S1),int(z//S1)].append(n)
 RD=[r for r in osm['road'] if r[0] in('motorway','trunk','primary','secondary','tertiary','unclassified','residential','service','track','living_street')]
 def rect(p):
     q=Polygon(p)

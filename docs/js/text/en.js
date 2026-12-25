@@ -7,7 +7,8 @@ export default {
   lang: 'Language', other: 'Em português', // the words of the button and of a tapped caption, for someone who reads this language
   flights: {
     where: 'Where shall we fly today?',
-    provinces: { niassa: 'Niassa', cabo: 'Cabo Delgado', nampula: 'Nampula', tete: 'Tete', zambezia: 'Zambézia', sofala: 'Sofala', inhambane: 'Inhambane', gaza: 'Gaza', maputo: 'Maputo' },
+    provinces: { niassa: 'Niassa', cabo: 'Cabo Delgado', nampula: 'Nampula', tete: 'Tete', zambezia: 'Zambézia', manica: 'Manica', sofala: 'Sofala', inhambane: 'Inhambane', gaza: 'Gaza', maputo: 'Maputo' },
+    chimanimani: { name: 'Chimanimani', sub: 'Monte Binga, the forest of Moribane and the falls, morning', lead: 'From the warm fields of Dombe up to the highest mountain of Mozambique, and down again with the river. Look at the very top: find the people on the roof of the country.' },
     niassa: { name: 'Niassa Reserve', sub: 'Mount Mecula, the red woods and the Lugenda, late afternoon', lead: 'No sea, no road, no light: a river with white sandbanks, woods the colour of copper, and everybody comes to drink. Look for the smoke in the trees, and find the honey hunters.' },
     cahora: { name: 'Cahora Bassa', sub: 'Tete, the great dam, the gorge and the lake, in the morning', lead: 'No sea, but a wall a hundred and seventy metres high with a lake behind it. Down the gorge, once round the dam, and out among the islands.' },
     gurue: { name: 'Gurúè', sub: 'Zambézia, the tea fields and Monte Namuli, in the morning', lead: 'Green tea fields as smooth as a carpet, and behind them granite domes two thousand metres high. Up the valley past the waterfall, once round Monte Namuli, and home over the pickers.' },

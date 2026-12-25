@@ -24,6 +24,7 @@ L=p; h=np.unwrap(np.arctan2(*np.diff(L,axis=0).T)); c=np.abs(ni.gaussian_filter1
 iA,iB=[int(np.abs(idx-M[m]).argmin()) for m in('turn0','turn1')]
 G0=np.maximum(dem(L[:,0],L[:,1]),0); K=np.arange(len(L)); cl,near_,wide_,soft_=getattr(D,'CLEAR_BY',(85,(120,260),9,12)) # how far above the ground, how far to either side that counts, and how smoothly she climbs
 hi=np.max([dem(L[:,0]+math.cos(q)*r_,L[:,1]+math.sin(q)*r_) for q in np.linspace(0,6.283,13)[:-1] for r_ in near_],axis=0)
+for x_,z_,R_,y_ in getattr(D,'HIGH',[]): hi=np.where(np.hypot(L[:,0]-x_,L[:,1]-z_)<R_,np.maximum(hi,y_-cl),hi) # places she wants to look at from above: (x, z, how far round them, how high)
 base=150+25*np.sin(K/47.)+15*np.sin(K/19.+1); alt=np.maximum(base,hi+cl); alt=ni.gaussian_filter1d(ni.maximum_filter1d(alt,wide_),soft_)
 if hasattr(D,'CLEAR_BY'):
     for _ in range(12): alt=alt+ni.gaussian_filter1d(ni.maximum_filter1d(np.maximum(G0+cl+8-alt,0),7),3) # close to the ground, but never into a ridge

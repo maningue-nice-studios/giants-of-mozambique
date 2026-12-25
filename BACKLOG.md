@@ -6,6 +6,12 @@ Ideas for later. None of this is in the game yet.
 
 What each needs: a file in `tools/pipeline/places/`, its satellite pictures, a list of animals with sources in `research/`, its landmarks, and its words in both languages. How the parts fit: ARCHITECTURE.md, "One game, several flights".
 
+## Chimanimani, still to come
+
+- Somebody from Dombe or Sussundenga to read the Portuguese, to look at the fence of hives and the mats, and to say what the falls are called there.
+- A photograph of both falls from the air, to draw them as they are.
+- The forest of Moribane as real, closed forest, not as single trees.
+
 ## Niassa Reserve, still to come
 
 - Somebody from Mecula to read the Portuguese and to look at the honey hunters: how the bundle is lifted, what they carry, what they call.

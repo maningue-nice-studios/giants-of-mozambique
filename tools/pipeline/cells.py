@@ -11,7 +11,7 @@ from multiprocessing import Pool
 G=129
 LAND=pickle.load(open('out/land.pkl','rb')); osm=pickle.load(open('out/osm.pkl','rb')); LT=STRtree(LAND)
 def polys(L): return [Polygon(r[0]).buffer(0) for r in L if len(r[0])>3]
-WAT=[Polygon(r,[h for h in hs if len(h)>3]).buffer(0) for k,n,rs,hs in osm['water'] if not k.startswith('wetland') for r in rs if len(r)>3]; WAT=[p for p in WAT if p.area>9000]; 
+WAT=[(n,Polygon(r,[h for h in hs if len(h)>3]).buffer(0)) for k,n,rs,hs in osm['water'] if not k.startswith('wetland') for r in rs if len(r)>3]; WAT=[p for n,p in WAT if p.area>9000 or n=='piece']; 
 if hasattr(D,'level'): _s=box(X0-9,Z0-9,X1+9,Z1+9).difference(__import__('shapely').unary_union(LAND)); WAT=[p for p in WAT if p.intersection(_s).area<.2*p.area] # the lake and the river below the dam are the sea of this flight
 WT=STRtree(WAT)
 URB=[Polygon(r).buffer(0) for k,n,rs,hs in osm['land'] if k in('residential','commercial','industrial','retail') for r in rs if len(r)>3]; UT=STRtree(URB)

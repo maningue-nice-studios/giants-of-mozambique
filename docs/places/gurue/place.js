@@ -11,7 +11,7 @@ export default {
   mountains: true,                    // the hills stand before the sun, and steep ground is bare rock, see js/world/surface.js and land.js
   granite: true,                      // and that rock is one smooth stone with streaks of water
   open: inTea,    // nothing else grows in the tea and between the macadamia
-  santa: 82.5, santaAt: [-10508, -4285, 34], look: { out: [-1.1, -.24], home: [-1.12, -.27] }, star: 'pickers',
+  santa: 82.5, santaAt: [-10522, -4299, 18], look: { out: [-1.1, -.24], home: [-1.12, -.27] }, star: 'pickers',
   // what the notebook asks for. size: metres that count for framing. level: 1 easy .. 4 rare
   subjects: [
     ['pickers', 'people', 15, 1], ['potatoes', 'people', 13, 2], ['football', 'people', 22, 3],

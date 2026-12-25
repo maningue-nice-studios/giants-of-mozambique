@@ -1,4 +1,4 @@
-// The game of the miombo woods of Niassa: sable antelope, the wildebeest of Niassa and wild dogs. The antelopes are cut from the waterbuck and the dog from the lioness of gamemodels.js: other colours, other horns, other proportions.
+// The game of the miombo woods: sable antelope, the wildebeest of Niassa, wild dogs, and the eland of Chimanimani. The antelopes are cut from the waterbuck and the dog from the lioness of gamemodels.js: other colours, other horns, other proportions.
 // Metres, +z forwards, feet at y = 0.
 import * as THREE from 'three';
 import { clamp, smooth, noise2 } from '../shared.js';
@@ -37,4 +37,16 @@ SPEC.wild_dog = () => {
   const s = dye(SPEC.lioness(), { '#a78a62': '#7d5f3c', '#d8c29a': '#8a6c48', '#3a2a1c': '#17120f' }), dark = '#17120f'; s.sp = 10; s.length = 1.9;
   s.prims.push(mirror([ell([.118, 1.175, .675], [.078, .105, .026], { color: dark, bone: 'head', k: .02, rot: [0, .35, -.25] })]), chain([[0, .52, -.96, .045], [0, .30, -.99, .070], [0, .12, -.92, .030]], { color: '#e8e2d4', bone: 'tail2', k: .03 }), cone([0, .985, .90], .055, [0, .955, 1.03], .040, { color: dark, bone: 'head', k: .03 })); s.prims = s.prims.flat(9);
   s.paint = null; return s;
+};
+
+// ------------------------------------------------------------------------------------------------ eland: the largest of the antelopes, built like an ox: tawny, a deep dewlap, a hump, straight horns with a twist, thin white lines over the back
+SPEC.eland = () => {
+  const s = dye(SPEC.waterbuck(), { [FUR]: '#9c7850', [LEG]: '#a5825a' }), W = hex('#e9e0cc'), M = hex('#3a2a1c'), horn = '#4a3d30'; s.length = 2.35;
+  s.prims.push(ell([0, 1.22, .28], [.14, .13, .26], { color: '#9c7850', bone: 'chest', k: .14 }), ell([0, .86, -.05], [.27, .20, .46], { color: '#a5835c', bone: 'chest', k: .16 }),
+    chain([[0, 1.28, .84, .035], [0, 1.12, .78, .055], [0, .94, .62, .070], [0, .84, .46, .045]], { color: '#947049', bones: ['neck2', 'neck', 'chest', 'chest'], k: .07 }), // the dewlap
+    mirror([chain([[.045, 1.60, .84, .032], [.065, 1.74, .76, .029], [.085, 1.88, .66, .023], [.105, 2.02, .55, .013], [.115, 2.10, .49, .005]], { color: horn, bone: 'head', k: .012 })]),
+    chain([[0, .84, -.80, .025], [0, .60, -.80, .025], [0, .44, -.79, .05], [0, .32, -.78, .015]], { color: '#1a1512', bone: 'tail', k: .02 })); s.prims = s.prims.flat(9);
+  s.coat = { ...s.coat, comb: 1.8, bump: .5, dry: .8 };
+  s.paint = (c, x, y, z, nx, ny) => { if (c.r > .75 || c.r < .012) return; if (z > -.55 && z < .30 && y > .92) mix(c, W, .3 * smooth(.90, .985, Math.sin(z * 30 + noise2(y * 3, z * 2) * .9) * .5 + .5) * smooth(.92, 1.0, y)); if (y > 1.27 && z < .5 && Math.abs(x) < .035) mix(c, M, .7); if (z > .92 && y > 1.52 && Math.abs(x) < .05) mix(c, M, .6); };
+  return s;
 };

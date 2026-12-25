@@ -1,0 +1,155 @@
+{
+ "about": "What the flight over Chimanimani says, and where it comes from. Read again by a Mozambican eye before you trust it, best by somebody from Dombe or Sussundenga. Where the animals and the people are this morning is invented.",
+ "animals": [
+  {
+   "id": "elephant",
+   "latin": "Loxodonta africana",
+   "facts": "About 120 on the lower slopes; frequent in the forest of Moribane, where they damage bananas; a camera at Ndzou, 635 m",
+   "sources": [
+    "https://orca.cardiff.ac.uk/174365/1/CheckList_article_125295_en_1.pdf",
+    "https://www.kew.org/sites/default/files/Chimanimani%20Darwin%20report,%20FINAL.pdf"
+   ]
+  },
+  {
+   "id": "eland",
+   "latin": "Taurotragus oryx",
+   "facts": "Was among the main grazers of the plateau; mostly gone from there since the mid-2000s, when thousands of gold diggers came. Seen by a camera at Nhahomba, 604 m, in the north-east",
+   "sources": [
+    "https://www.kew.org/sites/default/files/Chimanimani%20CEPF%20report%202016_FINAL.pdf",
+    "https://orca.cardiff.ac.uk/174365/1/CheckList_article_125295_en_1.pdf"
+   ]
+  },
+  {
+   "id": "sable",
+   "latin": "Hippotragus niger",
+   "facts": "Several herds in the lower foothills; hardly any on the plateau since the gold rush",
+   "sources": [
+    "https://orca.cardiff.ac.uk/174365/1/CheckList_article_125295_en_1.pdf",
+    "https://www.kew.org/sites/default/files/Chimanimani%20CEPF%20report%202016_FINAL.pdf"
+   ]
+  },
+  {
+   "id": "waterbuck",
+   "latin": "Kobus ellipsiprymnus",
+   "facts": "One picture from a camera at Nhahomba",
+   "sources": [
+    "https://orca.cardiff.ac.uk/174365/1/CheckList_article_125295_en_1.pdf"
+   ]
+  },
+  {
+   "id": "white_necked_raven",
+   "latin": "Corvus albicollis",
+   "facts": "On the list for the Chimanimani mountains",
+   "sources": [
+    "https://www.birdlifezimbabwe.org/Birds%20Checklists/Chimanimani%20checklist%20April%202017.pdf"
+   ]
+  },
+  {
+   "id": "augur_buzzard",
+   "latin": "Buteo augur",
+   "facts": "On the list for the Chimanimani mountains",
+   "sources": [
+    "https://www.birdlifezimbabwe.org/Birds%20Checklists/Chimanimani%20checklist%20April%202017.pdf"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "id": "binga, wall",
+   "facts": "2,436 m, the highest mountain of Mozambique; hard, pale grey quartzite of the Precambrian; the northern face nearly vertical, the eastern side gentle. Border beacon number 71 on the top. On a very clear day the sea can be seen, 190 km away. Shape: height model",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Monte_Binga",
+    "https://tipas.kew.org/?p=2155",
+    "Copernicus DEM GLO-30"
+   ]
+  },
+  {
+   "id": "martins",
+   "facts": "The upper falls of the Mufomodzi, also called Martins' Falls, 19°46'51\"S 33°07'05\"E, 1,500 m. Where the river goes over the edge is in the satellite picture, how deep it falls (about 200 m in steps) in the height model. The form of the rock and of the water close up is a guess",
+   "sources": [
+    "https://www.kew.org/sites/default/files/Chimanimani%20CEPF%20report%202016_FINAL.pdf",
+    "Copernicus DEM GLO-30"
+   ]
+  },
+  {
+   "id": "gossamer",
+   "facts": "Gossamer Falls on the middle Mufomodzi, 19°53'10\"S 33°08'41\"E, 490 m. In the height model the steep reach lies 250 m west of that point, and there it is drawn",
+   "sources": [
+    "https://www.kew.org/sites/default/files/Chimanimani%20CEPF%20report%202016_FINAL.pdf",
+    "Copernicus DEM GLO-30"
+   ]
+  },
+  {
+   "id": "plateau",
+   "facts": "74 plants live only on this range. Frost is frequent above 1,500 m",
+   "sources": [
+    "https://tipas.kew.org/?p=2155"
+   ]
+  },
+  {
+   "id": "gorge",
+   "facts": "Rock paintings of the Later Stone Age in caves and shelters; the pilot does not say where, because some have been damaged",
+   "sources": [
+    "https://www.kew.org/sites/default/files/Chimanimani%20CEPF%20report%202016_FINAL.pdf",
+    "https://www.internationalparks.org/mozambique/Chimanimani"
+   ]
+  },
+  {
+   "id": "moribane",
+   "facts": "Lowland forest, protected since 1953; wild coffee (Coffea salvatrix) in the forests of the buffer zone",
+   "sources": [
+    "https://www.kew.org/sites/default/files/Chimanimani%20Darwin%20report,%20FINAL.pdf"
+   ]
+  },
+  {
+   "id": "swamp",
+   "facts": "A papyrus swamp near Zomba, 19°53'30\"S 33°16'00\"E",
+   "sources": [
+    "https://www.kew.org/sites/default/files/Chimanimani%20Darwin%20report,%20FINAL.pdf"
+   ]
+  },
+  {
+   "id": "dombe, mussapa",
+   "facts": "Houses, roads, rivers and the strip among the round fields east of the town are the map's",
+   "sources": [
+    "OpenStreetMap via Overture Maps"
+   ]
+  },
+  {
+   "id": "north",
+   "facts": "Rotanda, upland in the north-west",
+   "sources": [
+    "https://www.kew.org/sites/default/files/Chimanimani%20CEPF%20report%202016_FINAL.pdf"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "walkers",
+   "facts": "About three hours from the valley to the summit, from cairn to cairn; little water. Who is up there this morning, and the camp on the plateau, is invented",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Monte_Binga"
+   ]
+  },
+  {
+   "id": "hives",
+   "facts": "The people of Mpunga keep elephants out of their fields with a fence of top-bar hives strung between trees. Here it hangs between posts; its exact form and place are a guess",
+   "sources": [
+    "https://www.kew.org/sites/default/files/Chimanimani%20Darwin%20report,%20FINAL.pdf"
+   ]
+  },
+  {
+   "id": "mats",
+   "facts": "Families near Zomba make papyrus mats for sale. The colours and the place are a guess",
+   "sources": [
+    "https://www.kew.org/sites/default/files/Chimanimani%20Darwin%20report,%20FINAL.pdf"
+   ]
+  }
+ ],
+ "pictures": "Copernicus Sentinel-2C, 18 December 2026, tiles 36KVC, 36KVD, 36KWC and 36KWD. Heights: Copernicus DEM GLO-30. The map knows the Mussapa only as a line: its water is that of the satellite picture. Eight houses of the map that would stand in the river of today are left out",
+ "left_out": [
+  "The mines of the war on the passes of the border (https://en.wikipedia.org/wiki/Chimanimani_Mountains): this is a game for families",
+  "Buffalo, on the list of the national parks authority (https://anac.gov.mz/en/parques/chimanimani), but not found by the scientists' cameras",
+  "Samango monkeys, baboons and klipspringer: too small to be photographed from an aeroplane"
+ ]
+}
