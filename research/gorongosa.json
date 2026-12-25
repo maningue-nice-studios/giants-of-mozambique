@@ -1,0 +1,151 @@
+{
+ "about": "What the flight over Gorongosa says, and where it comes from. Read again by a Mozambican eye before you trust it. The satellite picture is of 12 May 2026, when the lake was high after the rains. The flight is set on 24 December: the real camp is then closed (from the middle of December) and its strip too. Where the animals stand this morning is invented.",
+ "animals": [
+  {
+   "id": "lion",
+   "latin": "Panthera leo",
+   "facts": "About thirty were left after the war, many hurt by snares; now more than 200. 49 seen in the aerial count of October 2024, which is no way to count lions. They used the empty houses of the first camp, and lay on the roof",
+   "sources": [
+    "https://therevelator.org/lion-conservationist-homecoming/",
+    "https://gorongosa.org/wp-content/uploads/2024/11/GorongosaAerialWildlifeCount-October-2024.pdf",
+    "https://www.atlasobscura.com/places/the-lion-house-gorongosa-mozambique",
+    "https://blog.sunsafaris.com/?p=5632"
+   ]
+  },
+  {
+   "id": "elephant",
+   "latin": "Loxodonta africana",
+   "facts": "873 in October 2024, said to be fewer than there are; between floodplain and woods, and near the Pungue. Many cows without tusks after the war",
+   "sources": [
+    "https://gorongosa.org/wp-content/uploads/2024/11/GorongosaAerialWildlifeCount-October-2024.pdf",
+    "https://en.wikipedia.org/wiki/Gorongosa_National_Park"
+   ]
+  },
+  {
+   "id": "waterbuck",
+   "latin": "Kobus ellipsiprymnus",
+   "facts": "65,332 in October 2024, on the open floodplain",
+   "sources": [
+    "https://gorongosa.org/wp-content/uploads/2024/11/GorongosaAerialWildlifeCount-October-2024.pdf"
+   ]
+  },
+  {
+   "id": "buffalo",
+   "latin": "Syncerus caffer",
+   "facts": "1,958 in October 2024. Brought back after the war",
+   "sources": [
+    "https://gorongosa.org/wp-content/uploads/2024/11/GorongosaAerialWildlifeCount-October-2024.pdf",
+    "https://en.wikipedia.org/wiki/Gorongosa_National_Park"
+   ]
+  },
+  {
+   "id": "zebra",
+   "latin": "Equus quagga",
+   "facts": "68 in October 2024",
+   "sources": [
+    "https://gorongosa.org/wp-content/uploads/2024/11/GorongosaAerialWildlifeCount-October-2024.pdf"
+   ]
+  },
+  {
+   "id": "hippo",
+   "latin": "Hippopotamus amphibius",
+   "facts": "3,500 in the 1970s, about 100 by 2000; 1,106 in October 2024, in Lake Urema and the rivers",
+   "sources": [
+    "https://gorongosa.org/hippos/",
+    "https://gorongosa.org/wp-content/uploads/2024/11/GorongosaAerialWildlifeCount-October-2024.pdf"
+   ]
+  },
+  {
+   "id": "crocodile",
+   "latin": "Crocodylus niloticus",
+   "facts": "2,748 in October 2024",
+   "sources": [
+    "https://gorongosa.org/wp-content/uploads/2024/11/GorongosaAerialWildlifeCount-October-2024.pdf"
+   ]
+  },
+  {
+   "id": "yellow_billed_stork",
+   "latin": "Mycteria ibis",
+   "facts": "535 nests in the colony on the south shore of Lake Urema, 14 April 2025",
+   "sources": [
+    "https://gorongosa.org/wp-content/uploads/2025/05/Waterbird-colony-count-at-Lake-Urema_report_apr25.pdf"
+   ]
+  },
+  {
+   "id": "pink_backed_pelican",
+   "latin": "Pelecanus rufescens",
+   "facts": "One flew over the colony that day; it does not nest there",
+   "sources": [
+    "https://gorongosa.org/wp-content/uploads/2025/05/Waterbird-colony-count-at-Lake-Urema_report_apr25.pdf"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "id": "lion_house",
+   "latin": "",
+   "facts": "Built about 1940 as the first camp for visitors, given up because of the floods, used by lions. Flat roof, spiral staircase, small museum, restored in 2026. Its place is deduced: the building of 9 by 8.5 metres (Overture Maps) that fits the maps best. Height, openings and the corner of the stairs are guesses",
+   "sources": [
+    "https://atta.travel/resource/gorongosa-safaris-launches-the-lion-house-sleep-out.html",
+    "https://www.atlasobscura.com/places/the-lion-house-gorongosa-mozambique",
+    "https://mapcarta.com/N331722746"
+   ]
+  },
+  {
+   "id": "hippo_house",
+   "latin": "",
+   "facts": "Name and outline: OpenStreetMap. The bar of the 1960s with a platform over the lake, deserted, iron balcony, windows without glass, hippos in the shallows and crocodiles on the bank. The rest is a guess",
+   "sources": [
+    "https://www.openstreetmap.org",
+    "https://www.wanderlustmagazine.com/?p=21920"
+   ]
+  },
+  {
+   "id": "urema, floodplain",
+   "latin": "",
+   "facts": "Up to 200 square kilometres in the rains, 10 at the end of the dry season",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gorongosa_National_Park"
+   ]
+  },
+  {
+   "id": "stork_trees",
+   "latin": "",
+   "facts": "1,040 nests in 127 trees at 18.89975 S, 34.49866 E: storks, darters, cormorants, spoonbills, egrets. The game draws twenty-two trees, and which ones is a guess",
+   "sources": [
+    "https://gorongosa.org/wp-content/uploads/2025/05/Waterbird-colony-count-at-Lake-Urema_report_apr25.pdf"
+   ]
+  },
+  {
+   "id": "chitengo",
+   "latin": "",
+   "facts": "The camp; closed from the middle of December to the end of January. The strip, about 1,200 metres of grass, closed from December to April",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Gorongosa_National_Park",
+    "https://ourairports.com/countries/MZ/"
+   ]
+  },
+  {
+   "id": "mountain",
+   "latin": "",
+   "facts": "Mount Gorongosa, 1,863 metres",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gorongosa_National_Park"
+   ]
+  },
+  {
+   "id": "pungue, vinho",
+   "latin": "",
+   "facts": "River and village: OpenStreetMap and the satellite picture. Clinic and school came with the park",
+   "sources": [
+    "https://www.openstreetmap.org",
+    "https://pulitzercenter.org/stories/working-community"
+   ]
+  }
+ ],
+ "people": [],
+ "left_out": [
+  "Impala (16,291), warthog, sable, nyala, kudu, reedbuck, crowned cranes (182), marabou (47 nests), wild dogs, leopard: they are there, but the game has no models of them yet",
+  "Darters, cormorants and spoonbills are named, not drawn"
+ ]
+}

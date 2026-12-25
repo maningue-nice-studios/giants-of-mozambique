@@ -112,6 +112,12 @@ SPECIES.pink_backed_pelican = scaled(SPECIES.great_white_pelican, .82, { legs: {
   wingCol(f, c) { const w = smooth(.62, .48, f - (1 - c) * .05); return [mix3([.10, .10, .105], [.60, .59, .58], w), [.70, .65, .62]]; }, flightCol: () => [[.075, .072, .075], [.20, .19, .19]] },
   tail: { col: () => [.50, .49, .48] },
   paint(a, p, h, m, S) { const c = S.paint(a, p, h, m); if (a < .39 - .012 * h) return mix3(c, srgb('#e3c9a8'), .55); return mix3([.66, .65, .64], [.80, .74, .71], clamp(m)); } });
+// Yellow-billed stork: the build of the flamingo with a shorter neck, a long straight yellow bill, a red face and black flight feathers
+SPECIES.yellow_billed_stork = scaled(SPECIES.greater_flamingo, 1.04, { legs: { col: '#c4705f' }, eye: { iris: '#4a3018', ring: '#b8402c', rw: 1.6 }, more: { seed: 27, hz: 2.6,
+  wingCol(f, c) { const w = smooth(.52, .40, f) * smooth(.10, .34, c); return [mix3([.030, .030, .033], [.93, .90, .88], w), mix3([.03, .03, .033], [.90, .86, .84], w)]; }, flightCol: () => [[.022, .022, .026], [.035, .035, .04]] },
+  tail: { col: () => [.03, .03, .035] },
+  paint(a, p, h, m) { if (a < .098) return mix3(srgb('#e9b83c'), srgb('#d99a2a'), smooth(.06, 0, a)); if (a < .135) return mix3(srgb('#c23f2a'), srgb('#d8604a'), m); return mix3([.95, .925, .90], srgb('#f0cfc6'), smooth(.72, .95, a) * smooth(.1, .7, h) * .5); } });
+SPECIES.yellow_billed_stork.body.forEach(q => { if (q[0] < .14) { q[4] *= .12; if (q[0] < .1) { q[0] = q[0] * 1.0; q[1] *= .9; q[2] *= .8; q[3] *= .85; } } }); // the bill straight, not bent like a flamingo's
 for (const k of ['cape_gannet', 'kelp_gull', 'african_oystercatcher', 'great_white_pelican']) delete SPECIES[k];
 
 
@@ -419,21 +425,22 @@ export async function create(ctx) {
   }
 
   // ================= pelicans at rest: a crowd on a bar of sand, in the shallows beside it, and in the crowns of the trees behind =================
-  function roost(place, n, o = {}) {
-    const S = SPECIES.pink_backed_pelican, leg = S.legs.l1 + S.legs.l2 - S.legs.y - .01, trees = o.trees || [];
-    const it = flock('pink_backed_pelican', place.x, place.z, { y: 2, n: Math.round(n * Qn), reach: 3800, shy: 1, shade: 5,
+  function roost(place, n, o = {}) { const id = o.kind || 'pink_backed_pelican'; // kind: another bird, all of them in the trees
+    const S = SPECIES[id], leg = S.legs.l1 + S.legs.l2 - S.legs.y - .01, trees = o.trees || [];
+    const it = flock(id, place.x, place.z, { y: 2, n: Math.round(n * Qn), reach: 3800, shy: 1, shade: 5,
       start() {
-        const base = waterline({ x: place.x, z: place.z }, 3); for (let i = 0, tries = 0; i < it.n && tries < 900; tries++) {
-          const T = trees.length && i % 3 === 0 ? trees[(i / 3 | 0) % trees.length] : null, along = (r() + r() - 1) * (o.along ?? 26), inland = -5 + 13 * r();
+        if (o.nests) { const step = Math.max(1, Math.floor(o.nests.length / it.n)); for (let i = 0; i < it.n && i * step < o.nests.length; i++) { const [x, y, z] = o.nests[i * step]; it.birds.push(bird({ id: r(), tree: true, afloat: false, x: place.x + x, z: place.z + z, y: y + .06 + leg, h: r() * TAU, legs: 1, up: 1, fold: 1, sc: .92 + .14 * r(), tm: 3 + 12 * r(), open: 0 })); } return; } // one on each nest: [metres east, up, south]
+        const base = o.kind ? place : waterline({ x: place.x, z: place.z }, 3); for (let i = 0, tries = 0; i < it.n && tries < 900; tries++) {
+          const T = trees.length && (o.kind || i % 3 === 0) ? trees[(o.kind ? i : i / 3 | 0) % trees.length] : null, along = (r() + r() - 1) * (o.along ?? 26), inland = -5 + 13 * r();
           const x = T ? place.x + T[0] + (r() - .5) * T[3] * .5 : base.x - base.gz * along + base.gx * inland, z = T ? place.z + T[1] + (r() - .5) * T[3] * .5 : base.z + base.gx * along + base.gz * inland; if (it.birds.some(b => (b.x - x) ** 2 + (b.z - z) ** 2 < (T ? 1 : .8))) continue;
-          const y = T ? ground(x, z) + T[2] * (.93 - .04 * r()) : terrain.heightAt(x, z), afloat = !T && y < -.35; it.birds.push(bird({ id: r(), tree: !!T, afloat, x, z, y: afloat ? .02 : Math.max(y, -.3) + (T ? .1 : leg), h: r() * TAU, legs: afloat ? 0 : 1, up: 1, fold: 1, sc: .92 + .14 * r(), tm: 3 + 12 * r(), open: 0 })); i++; } },
+          const y = T ? ground(x, z) + T[2] * (.93 - .04 * r()) : terrain.heightAt(x, z), afloat = !T && y < -.35; it.birds.push(bird({ id: r(), tree: !!T, afloat, x, z, y: afloat ? .02 : Math.max(y, -.3) + (T ? o.kind ? leg : .1 : leg), h: r() * TAU, legs: afloat ? 0 : 1, up: 1, fold: 1, sc: .92 + .14 * r(), tm: 3 + 12 * r(), open: 0 })); i++; } },
       run(dt, t) {
         let wide = 0; for (const b of it.birds) {
           b.tm -= dt; if (b.tm < 0) { b.open = b.open || b.afloat ? 0 : Math.random() < .45 ? 1 : 0; b.tm = b.open ? 5 + 6 * Math.random() : 7 + 14 * Math.random(); } // now and then one opens its wings to the sun
           b.fold = damp(b.fold, 1 - b.open, 2.2, dt); b.dih = damp(b.dih, b.open ? .22 : .05, 2.2, dt); b.amp = damp(b.amp, b.open && b.tm > 3 ? .16 : 0, 2, dt); b.ph += dt * TAU * .9; wide += b.fold < .3 ? 1 : 0; b.star = b.fold < .3 ? .2 : 0;
           const preen = smooth(.56, .68, noise2(t * .13 + b.id * 90, b.id * 31)); b.down = damp(b.down, b.open ? 0 : preen * .55, 2, dt); b.yaw = damp(b.yaw, (noise2(t * .22, b.id * 60) - .5) * 1.7, 2, dt); if (b.afloat) { b.h += (noise2(t * .1, b.id * 44) - .5) * .25 * dt; b.x += Math.sin(b.h) * .12 * dt * Math.sin(t * .05 + b.id * 9); b.z += Math.cos(b.h) * .12 * dt * Math.sin(t * .05 + b.id * 9); b.y = .02 + .03 * Math.sin(t * 1.2 + b.id * 40); }
         }
-        it.special = wide > 0; middle(it); if (camD(place.x, place.z) < 700) voice(it, 'pelican', it.center.x, 2, it.center.z, .3, 13);
+        it.special = wide > 0; middle(it); if (!o.kind && camD(place.x, place.z) < 700) voice(it, 'pelican', it.center.x, 2, it.center.z, .3, 13);
       } }); return it;
   }
 
@@ -464,6 +471,7 @@ export async function create(ctx) {
   const TRAVEL = { // v m/s, spacing behind and beside the next bird, share of birds on the long arm, flap: strength; glide: how much they coast
     common_tern: { v: 16, back: 2.4, lat: 1.0, long: .8, amp: .55, coast: .5, cry: 'gull' },
     lesser_crested_tern: { v: 17, back: 2.7, lat: 1.1, long: .8, amp: .5, coast: .52, cry: 'gull' }, greater_crested_tern: { v: 17, back: 3.1, lat: 1.3, long: .8, amp: .5, coast: .52, cry: 'gull' }, pink_backed_pelican: { v: 15, back: 2.6, lat: 1.9, long: .5, amp: .42, cry: 'pelican' },
+    yellow_billed_stork: { v: 14, back: 3.0, lat: 2.0, long: .6, amp: .34, coast: .42 },
     greater_flamingo: { v: 16.5, back: 1.75, lat: 1.0, long: .7, amp: .42, coast: .8, cry: 'flamingo' } };
   const HN = 128, lane = { x: 0, y: 0, z: 0, h: 0 }, hs = [0, 0, 0, 0, 0];
   function passing(id, [km, off, below, n]) {
@@ -487,7 +495,7 @@ export async function create(ctx) {
           else beat(b, S, dt, t, noise2(t * .45 + b.id * 63, b.k * .3) > T.coast ? 0 : 1, T.amp);
           if (id.endsWith('_tern')) { b.down = damp(b.down, .3, 2, dt); b.tuck = .06; } }
         middle(it); if (id === 'pink_backed_pelican') it.special = flapping < it.n * .25;
-        if (camD(it.center.x, it.center.z) < 600) voice(it, T.cry, it.center.x, it.center.y, it.center.z, .35, 7);
+        if (T.cry && camD(it.center.x, it.center.z) < 600) voice(it, T.cry, it.center.x, it.center.y, it.center.z, .35, 7);
       } }); return it;
   }
 
@@ -497,7 +505,7 @@ export async function create(ctx) {
   const haunts = SITES.gulls.map(([km, off, n]) => ({ ...spot(km, off), n: Math.round(n * Math.max(.5, Qn)), birds: null, quiet: 3 }));
   const FISHING = new Set(['skiboat', 'dhow', 'canoe']), boats = new Map(), strays = [], escort = { next: 22, on: 0, birds: [], quiet: 0 }, far = V(), fwd = V(), right = V(); let scan = 0, strayT = 0;
   function runGulls(dt, t, env) {
-    const P = pools.grey_headed_gull; if (!P.ready()) return; const fly = flight.airborne !== false && flight.s > 14000 && flight.s < flight.LEN - 14000;
+    if (SITES.nogulls) return; const P = pools.grey_headed_gull; if (!P.ready()) return; const fly = flight.airborne !== false && flight.s > 14000 && flight.s < flight.LEN - 14000;
     for (const h of haunts) { const d = camD(h.x, h.z); if (d > 2600) continue; h.birds ??= Array.from({ length: h.n }, () => { const R = 18 + 70 * r(), a = r() * TAU; return bird({ id: r(), ph: r() * 9, rate: .92 + .16 * r(), sc: .93 + .13 * r(), dir: r() < .5 ? 1 : -1, v: 11, R, H: 7 + 34 * r() * r(), x: h.x + Math.sin(a) * R, z: h.z + Math.cos(a) * R, y: 20 }); }); if ((h.quiet -= dt) < 0 && d < 900) { h.quiet = 4 + 7 * Math.random(); say('gull', sp.set(h.x, 10, h.z), .5); } for (const b of h.birds) { soar(b, gullS, dt, t, h.x, b.H, h.z, b.R, 10.5, { wander: 1.5, turn: .8, hv: 9 }); P.draw(b); } }
     // behind the fishing boats: a loose, swirling cloud that keeps up with the stern
     if ((scan -= dt) < 0) { scan = 1; for (const o of ctx.boats || []) if (!boats.has(o) && o.item && FISHING.has(o.kind)) boats.set(o, { o: o.item, rec: o, birds: null, last: V().copy(o.item.center), v: V(), quiet: 1 }); }

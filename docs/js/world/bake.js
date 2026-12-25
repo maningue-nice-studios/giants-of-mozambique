@@ -46,6 +46,7 @@ export function createBaker(renderer) {
         sum += see * w; }
       float in_ = clamp(sum / 5.2, 0., 1.) * smoothstep(.02, .22, open);
       if (s <= 0.) c.g = c.g * mix(.3, 1., smoothstep(0., .6, in_));
+      ${PLACE.savanna ? 'in_ = 0.; if (s <= 0.) c.g = min(c.g, .1);' : ''} // a lake inland: no swell at all
       gl_FragColor = vec4(c.rgb, in_); }`, uni({ uWall: { value: Array.from({ length: MAXW }, () => new THREE.Vector4()) }, uWalls: { value: 0 } }));
   const water = pass(/* glsl */`${COMMON}
     vec3 lin(vec3 c) { return c * c * (c * .305306 + .682171) + c * .012523; }

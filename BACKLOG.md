@@ -6,6 +6,13 @@ Ideas for later. None of this is in the game yet.
 
 What each needs: a file in `tools/pipeline/places/`, its satellite pictures, a list of animals with sources in `research/`, its landmarks, and its words in both languages. How the parts fit: ARCHITECTURE.md, "One game, several flights".
 
+## Gorongosa, still to come
+
+- Somebody from the park to say if the Lion House stands where we put it, and what it and the Hippo House look like now.
+- The other animals of the plain: impala, warthog, sable, nyala, crowned cranes, marabou, wild dogs. And darters and spoonbills in the stork trees.
+- Sounds: a lion at dawn, and the storks clapping their bills.
+- The same flight in October, when the lake is small.
+
 ## Wimbe to Murrébuè, still to come
 
 - Someone from Pemba to say which baobabs people know, and to correct the harbour, the airport and the hotels at Wimbe.

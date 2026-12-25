@@ -1,0 +1,14 @@
+# Gorongosa: the floodplain and the Lake Urema, with no sea at all. Pictures: Copernicus Sentinel-2C, 12 May 2026, tiles 36KXE and 36KXD, when the lake stood high after the rains; Sentinel-2A, 13 June 2026, where that pass ends.
+ORIGIN=(652000,7908000); SQUARE=(-20480,-20480,20480,20480)
+FAR=(-94208,-94208,188416,188416)
+HOUSES=(34.20,-19.12,34.72,-18.72); DEM=(('S18','S19','S20'),('E033','E034','E035')); S2=('xea','xda','xeb','xdb'); LATER=('xeb','xdb')
+LAKE=(-9000,-13000,14000,5000); DATUM=18.5   # Lake Urema takes the place of the sea; its water lies 18.5 metres above the real one
+BANKS=False; TIDAL=False; SANDY=False
+RUNWAY=((-9500,6950),(-8700,6180)); LANDING=((-9500,6950),(-8700,6180))   # the grass strip of Chitengo, as the satellite sees it. Off towards the north-east, and in again the same way
+# the line of flight: x, z, metres inland of the shore (negative: out over the water), pull towards that line (0: exactly here), leg mark.
+# Out over the woods to the plain of the Mussicadzi and once round the Lion House; round the north of the lake with the clock, so that the water stays on the right; past the Hippo House; down the Urema, and home along the Pungue with its sandbanks.
+WP=[(-7850,5150,0,0),(-7550,3700,0,0),(-7650,2000,0,0),(-7750,400,0,0),(-7700,-1300,0,0),(-7300,-2050,0,0),(-6650,-1900,0,0),(-6400,-1200,0,0),(-6750,-650,0,0),(-7350,-700,0,0),(-7750,-1300,0,0),(-7750,-2700,0,0),(-7430,-4500,0,0),(-7050,-6300,0,0),(-6300,-7800,0,0),(-5300,-8700,0,0),(-3500,-8800,0,0),(-1800,-9300,0,0),(200,-9700,0,0),(1700,-10700,0,0),(3000,-12000,0,0),(5000,-12500,0,0),(6900,-11700,0,0),(8000,-10300,0,0),(9000,-8700,0,0),(10400,-7700,0,0),(11450,-6500,0,0),(11800,-4900,0,0),(11450,-3200,0,0),(11200,-1300,0,0),(11500,700,0,0),(11700,2300,0,0),(10700,3100,0,0),(9500,2500,0,0),(8300,800,0,0),(7200,650,0,0),(6000,1650,0,0),(4500,1850,0,0),'turn0',(2700,1100,0,0),(1000,300,0,0),(-600,-800,0,0),(-2200,-1900,0,0),'turn1',(-3700,-2300,0,0),(-4700,-1300,0,0),(-5600,-100,0,0),(-7000,-350,0,0),(-8500,-900,0,0),(-10200,-400,0,0),(-11900,900,0,0),(-13500,2600,0,0),(-14600,4500,0,0),(-14700,6400,0,0),(-13500,7600,0,0),(-11800,7750,0,0),(-10100,7950,0,0),(-8600,8300,0,0),(-7600,9500,0,0),(-7250,10900,0,0),(-8100,12000,0,0),(-9600,12050,0,0),(-11100,11500,0,0),(-12400,10800,0,0),(-13350,10150,0,0),(-12800,9550,0,0),(-11700,8950,0,0)]
+WORLD=True; VIEW=(-20000,-20000,20000,20000)
+import numpy as np
+def shelter(x,z): return np.zeros_like(np.asarray(x,'f8'))+.0 # a lake: no swell anywhere
+SLOPE=[(-240, 19.2), (-180, 19.0), (-120, 17.2), (-60, 14.8), (0, 14.5), (60, 14.4), (120, 14.0), (180, 13.6), (240, 13.5), (300, 13.8), (360, 13.8), (420, 13.5), (480, 13.3), (540, 13.0), (600, 12.7), (660, 12.6), (720, 12.6), (780, 12.6), (840, 12.6), (900, 12.4), (960, 12.3), (1020, 12.2), (1080, 12.1), (1140, 12.1), (1200, 12.0), (1260, 11.9)] # the strip rises and falls with the plain
