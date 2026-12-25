@@ -1,0 +1,5 @@
+// Where people stand on the shore of the lake, and the clearings round them. The beaches are real; who is on them is invented.
+export const SPOTS = [[9.6, 412, 6, 22, -1], [22.4, 480, 6, 22, -1], [54.8, 576, 6, 22, -1], [73.2, 556, 9, 24, -1], [140.4, 260, 9, 24, 1], [151, 404, 6, 22, 1]]; // fish on tables: [km, metres right, tables, metres from the water, the water on her side of them (-1) or beyond (1)]
+export const BEACHES = [['beach_chuanga', 8.2, 408], ['beach_messumba', 12.0, 384], ['beach_nkwichi', 60.7, 500], ['beach_cobue', 74.2, 540], ['beach_evening', 144.2, 384], ['beach_evening', 153, 320]];
+const GAPS = [[-2393, 25431], [-3384, 24684], [-3840, 22691], [-8088, 13904], [-8687, -15032], [-9977, -20896], [-4560, -29950], [-4167, -30712], [-5165, 15805], [-3769, 19261], [-2198, 25531], [-741, 26564], [-9778, -19382], [-9735, -19400], [-3708, 19438], [-3790, 19425]]; // the same places in world metres
+export const open = (x, z) => GAPS.some(g => (g[0] - x) ** 2 + (g[1] - z) ** 2 < 9200); // no trees between her window and the people

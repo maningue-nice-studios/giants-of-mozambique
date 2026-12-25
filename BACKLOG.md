@@ -6,6 +6,12 @@ Ideas for later. None of this is in the game yet.
 
 What each needs: a file in `tools/pipeline/places/`, its satellite pictures, a list of animals with sources in `research/`, its landmarks, and its words in both languages. How the parts fit: ARCHITECTURE.md, "One game, several flights".
 
+## Lake Niassa, still to come
+
+- Somebody from Metangula or Cóbuè to read the Portuguese and to look at the church of Cóbuè, the boats, the tables of usipa and the ferry.
+- Somebody who dives there, or a photograph from the air: can the nests of sand be seen from above, and where are they on this shore?
+- The names of the fish as people say them there.
+
 ## Chimanimani, still to come
 
 - Somebody from Dombe or Sussundenga to read the Portuguese, to look at the fence of hives and the mats, and to say what the falls are called there.

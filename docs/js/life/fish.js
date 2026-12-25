@@ -64,6 +64,13 @@ function skin(w, h, paint) {
 const spot = (t, v, a, b, ra, rb) => Math.exp(-(((t - a) / ra) ** 2 + ((v - b) / rb) ** 2)), fb = (x, y) => noise2(x, y) * .6 + noise2(x * 2.1 + 5, y * 2.1) * .4;
 
 // ---------- the animals ----------  shape(d): d = 1 close, 0 far.   Lengths are fractions of L
+const CICHLID = o => ({ L: o.L, mode: 1, clear: 24, rough: .4, plain: 1, tex: [128, 64],
+  shape(d) { const S = new Shape(), L = this.L, p = curve([[0, .02, .05, -.03], [.04, .055, .13, -.02], [.12, .10, .24, 0], [.22, .125, .32, .012], [.36, .125, .345, .012], [.5, .10, .29, .010], [.62, .066, .20, .006], [.74, .036, .125, .002], [.82, .024, .10, 0], [.86, .012, .10, 0]]); S.loft(p, L, d ? 26 : 9, d ? 16 : 8, { t1: .86, ease: 1 });
+    const fin = rgb(o.fin), edge = rgb(o.edge || o.fin), q = { ns: d ? 4 : 2, nu: 3, th: .012 }; S.fin([[0, .15, .24], [0, .21, .27], [0, .235, .32]], [[0, .07, .72], [0, .16, .76], [0, .225, .74]], L, { ...q, col: s => mix3(fin, edge, smooth(.7, 1, s)) }); S.fin([[0, -.11, .56], [0, -.17, .62], [0, -.19, .66]], [[0, -.05, .73], [0, -.12, .75], [0, -.17, .73]], L, { ...q, col: () => fin });
+    S.fin([[0, .0, .82], [0, .07, .90], [0, .135, .985]], [[0, .0, .97], [0, .06, .99], [0, .125, 1.02]], L, { ...q, col: s => mix3(fin, edge, s * .5) }); S.fin([[0, .0, .82], [0, -.07, .90], [0, -.125, .98]], [[0, .0, .97], [0, -.06, .99], [0, -.12, 1.01]], L, { ...q, col: s => mix3(fin, edge, s * .5) });
+    S.fin([[.055, -.02, .27], [.11, -.04, .31], [.15, -.06, .36]], [[.055, -.06, .31], [.10, -.075, .37], [.14, -.075, .40]], L, { ...q, pair: true, col: () => fin }); return S.done(); },
+  paint() { const back = rgb(o.back), side = rgb(o.side), belly = rgb(o.belly), dark = rgb(0x0a0c10), c = k => rgb(o[k]); return (t, v) => { const n = fb(t * 30, v * 8); let k = mix3(mix3(belly, side, smooth(.15, .4, v)), back, smooth(.62, .92, v)); if (o.bars) k = mix3(k, c('bars'), .85 * smooth(.35, .6, sin(t * 48)) * smooth(.2, .16, abs(v - .62) - .2) * smooth(.16, .22, t)); if (o.spots) for (const a of [.3, .5, .68]) k = mix3(k, c('spots'), .8 * spot(t, v, a, .62, .03, .08)); if (o.line) k = mix3(k, c('line'), .9 * smooth(.05, .02, abs(v - .86)));
+    if (o.blaze) k = mix3(k, c('blaze'), smooth(.74, .84, v + .1 * smooth(.1, .0, t)) * smooth(1.2, .9, v + .2 * (t > .8)) * (t < .5 ? 1 : .55)); return mix3(dim(k, .85 + .3 * n), dark, spot(t, v, .10, .66, .014, .05)); }; } });
 const DOLPHIN_FINS = (S, L, d, o) => { const q = { ns: d ? 9 : 3, nu: d ? 5 : 3 }, back = rgb(o.fin), low = rgb(o.low || o.fin);
   S.fin([[0, .075, .425], [0, .115, .47], [0, .148, .515], [0, .172, .553]], [[0, .075, .575], [0, .105, .553], [0, .136, .556], [0, .172, .566]].map(r => o.dorsal ? [r[0], r[1], r[2]] : r), L, { ...q, th: .022, col: (s, u) => mix3(back, dim(back, 1.25), (1 - abs(u - .55) * 2) * .5) });
   S.fin([[.045, -.042, .225], [.085, -.075, .262], [.115, -.10, .31], [.13, -.115, .358]], [[.045, -.045, .292], [.075, -.074, .315], [.10, -.098, .342], [.122, -.114, .366]], L, { ...q, th: .02, pair: true, col: () => low });
@@ -82,6 +89,16 @@ function scutes(o, rows, kind) { // the pattern of the shell. t runs from head t
     let k = mix3(top, alt, smooth(.35, .7, ray)); if (!kind) k = mix3(k, edge, .45 * smooth(.62, .78, ray)); k = mix3(k, seam, .85 * smooth(.045, .012, line)); k = mix3(k, edge, .5 * smooth(.95, 1, x)); return dim(k, .85 + .3 * n); };
 }
 const K = {
+  // Cichlids of Lake Niassa: short, deep and flat from side to side, one long fin along the back. How they are coloured: research/lago.json
+  cichlid: CICHLID({ L: .24, back: 0x16264f, side: 0x1f4c9a, belly: 0x101a38, fin: 0x2b5fae, edge: 0xe8f0f4, blaze: 0xeaf2f6 }),
+  cichlid_copper: CICHLID({ L: .22, back: 0x4a5a63, side: 0xc0763a, belly: 0x8f5a34, fin: 0x54789a, edge: 0xf2d9a0 }),
+  cichlid_hen: CICHLID({ L: .20, back: 0x8a8a72, side: 0xc9c8b4, belly: 0xe9e8dc, fin: 0xbdbba6, spots: 0x4e4c40 }),
+  mbuna_blue: CICHLID({ L: .13, back: 0x2f6fd0, side: 0x5aa2ea, belly: 0x7fb6ea, fin: 0x9cc8f0, bars: 0x14204a }),
+  mbuna_gold: CICHLID({ L: .12, back: 0xd9a21f, side: 0xf2c53a, belly: 0xf6dc86, fin: 0xf3cf5a, line: 0x2a2118 }),
+  // Otter: long and low in the water, a flat head and a thick tail
+  otter: { L: 1.1, mode: 0, clear: 9, rough: .3, plain: 1, stiff: .3, low: .10, tex: [128, 64],
+    shape(d) { const S = new Shape(), L = this.L, p = curve([[0, .045, .036, .012], [.025, .082, .062, .014], [.07, .108, .086, .014], [.115, .108, .086, .010], [.16, .104, .088, .002], [.22, .118, .105, -.004], [.32, .142, .128, -.008], [.44, .15, .132, -.010], [.54, .128, .115, -.012], [.61, .088, .082, -.016], [.70, .062, .056, -.022], [.84, .042, .036, -.030], [.95, .022, .020, -.036], [1, .008, .008, -.038]]); S.loft(p, L, d ? 36 : 12, d ? 18 : 8); return S.done(); },
+    paint() { const back = rgb(0x4a3222), low = rgb(0x6e5038), pale = rgb(0xe0cda8), dark = rgb(0x120d0a); return (t, v) => { const n = fb(t * 40, v * 14); let k = mix3(low, back, smooth(.3, .6, v + (n - .5) * .2)); k = mix3(k, pale, smooth(.36, .24, v) * smooth(.25, .19, t) * (.6 + .5 * smooth(.45, .6, noise2(t * 70, v * 14)))); k = mix3(k, dark, max(smooth(.014, .006, t), spot(t, v, .052, .66, .008, .035))); return dim(k, .88 + .24 * n); }; } },
   // Whale shark: 5.4 to 8.7 m long off Tofo. A broad flat head with the mouth right at the front, ridges down the flanks, and the white spots and bars that tell one from another
   whale_shark: { L: 7.2, mode: 1, clear: 26, rough: .5, plain: 1, tex: [1024, 320],
     shape(d) { const S = new Shape(), L = this.L, p = curve([[0, .085, .020, .004], [.008, .128, .040, .003], [.03, .158, .066, .001], [.07, .172, .090, -.002], [.13, .176, .112, -.004], [.20, .180, .130, -.004], [.29, .176, .142, -.002], [.38, .160, .140, 0], [.48, .132, .124, .002], [.58, .100, .102, .004], [.67, .072, .078, .005], [.75, .052, .058, .006], [.81, .044, .042, .006], [.86, .030, .034, .007], [.90, .012, .028, .010], [.93, .004, .018, .012]]); S.loft(p, L, d ? 54 : 13, d ? 34 : 10, { t1: .93, sq: .35 });
@@ -365,7 +382,7 @@ function turtles(ctx, R, site) {
   const name = site.kind, n = site.n || 1, L = K[name].L, A = Array.from({ length: n }, (_, i) => { const c = new Cruiser(R, i * 7 - n * 2, (R() - .5) * 14, R() * TAU, .9 + R() * .2); c.hx = c.x; c.hz = c.z; c.clock = i * 9 + R() * 6; c.y = c.ty = -.5; return c; }); let S, best = A[0];
   const it = item(ctx, name, site.x, site.z, { reach: 1700, size: L * .95, count: n, need: [name], facing: o => o.set(sin(best.yaw), 0, cos(best.yaw)), build() { S = new School(name, it.group, n, { near: n, shadows: !!site.bottom }); }, wake() { for (const c of A) { c.x = c.hx; c.z = c.hz; } },
     swim(dt, t) { S.begin(); let bs = -9; tokens = min(140, tokens + dt * 60); A.forEach((c, i) => { c.clock -= dt; if (c.clock < 0) { c.state = (c.state + 1) % 2; c.clock = c.state ? 9 + R() * 5 : 13 + R() * 9; } const up = c.state === 1, r = hypot(c.x, c.z), want = c.yaw + (noise2(t * .09, c.seed) - .5) * 1.4 + angleDelta(c.yaw, atan2(-c.x, -c.z)) * smooth(18, 34, r);
-        c.tv = up ? .22 : .62; c.ty = up ? -.085 * L : -.62 - .25 * noise2(t * .1, c.seed + 5); c.steer(dt, want, .35); c.ph = (c.ph + dt * TAU * (up ? .16 : .30)) % (TAU * 64); c.amp = damp(c.amp, up ? .10 : .30, 1.5, dt); c.up = damp(c.up || 0, up ? .20 : 0, 1.1, dt); c.roll = damp(c.roll, clamp(-c.w * .8, -.3, .3), 2, dt); const y = c.y + sin(t * 1.1 + c.seed) * .035;
+        c.tv = up ? .22 : .62; c.ty = up ? -(K[name].low || .085) * L : -.62 - .25 * noise2(t * .1, c.seed + 5); c.steer(dt, want, .35); c.ph = (c.ph + dt * TAU * (up ? .16 : .30)) % (TAU * 64); c.amp = damp(c.amp, (up ? .10 : .30) * (K[name].stiff || 1), 1.5, dt); c.up = damp(c.up || 0, up ? .20 : 0, 1.1, dt); c.roll = damp(c.roll, clamp(-c.w * .8, -.3, .3), 2, dt); const y = c.y + sin(t * 1.1 + c.seed) * .035;
         const px = S.put(c.x, y, c.z, c.yaw, clamp(c.pitch, -.2, .2) + c.up, c.roll, c.size, c.ph, c.amp, 0, c.bri, site.bottom || 0), wx = site.x + c.x, wz = site.z + c.z; if (px && up && c.up > .1 && Math.random() < dt * .9) foam(wx + sin(c.yaw) * L * .4, wz + cos(c.yaw) * L * .4, .3, .16, 1.5, c.yaw + Math.random(), .45); const q = axis(wx, y, wz) * 40 + (up ? .01 : 0) + (c === best ? .008 : 0); if (q > bs) { bs = q; best = c; } });
       it.special = best.up > .13; mark5(it.pts, site.x + best.x, best.y, site.z + best.z, best.yaw, best.up || 0, L * best.size, .36, .10); it.center.set(site.x + best.x, 0, site.z + best.z); S.end(); } });
   return it;
@@ -402,9 +419,10 @@ export async function create(ctx) {
   const place = s => { const h = ctx.flight.headingAt(s.km * 1000), p = ctx.flight.path(s.km * 1000); return { ...s, x: p.x + Math.cos(h) * s.right, z: p.z - Math.sin(h) * s.right, yaw: s.yaw ?? h + Math.PI }; };
   makeFroth(ctx.scene); const R = ctx.rng, seed = () => makeRng(R() * 1e9 | 0), items = []; for (const [k, f] of [['whale_sharks', whaleSharks], ['mantas', mantas], ['turtles', turtles], ['dolphins', dolphinPod], ['surf', surfDolphins], ['rays', stingrays], ['dugongs', dugongs]]) for (const s of SITES[k] || []) items.push(f(ctx, seed(), place(s)));
   if (PLACE.tracks) items.push(...(await import('./tracks.js')).tracks({ ctx, list: PLACE.tracks, place, item, School, R })); // on the beach by first light
-  const said = {}, NEAR = { whale_shark: 1150, manta_ray: 950, bottlenose_dolphin: 1300, leatherback_turtle: 850, dugong: 1000 };
+  let lake = null; if (PLACE.nests || PLACE.flies) { lake = (await import('./lake.js')).lake({ ctx, place, item, School, R, turtles, seed }); items.push(...lake); } // Lake Niassa
+  const said = {}, NEAR = { whale_shark: 1150, manta_ray: 950, bottlenose_dolphin: 1300, leatherback_turtle: 850, dugong: 1000, cichlids: 700, mbuna: 650, lake_flies: 3200, lamps: 1500, otter: 600 };
   let quiet = 0; const hear = dt => { quiet -= dt; if (quiet > 0) return; for (const i of items) if (!said[i.id] && i.visible > .5 && has('first.' + i.id) && i.dist < (NEAR[i.id] || 800) && ctx.flight.warp < .2) { said[i.id] = 1; quiet = 12; ctx.say(both('first.' + i.id)); return; } };
-  return { items, update(dt, t) { look(ctx.camera, t); run(); froth.update(); hear(dt); } };
+  return { items, update(dt, t) { look(ctx.camera, t); run(); froth.update(); lake?.lit?.(); hear(dt); } };
 }
 
 // ---------- for the studio ----------

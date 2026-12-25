@@ -1,0 +1,186 @@
+{
+ "about": "What the flight over Lake Niassa says, and where it comes from. Read again by a Mozambican eye before you trust it, best by somebody from Metangula or Cóbuè. Where the animals and the people are this afternoon is invented.",
+ "animals": [
+  {
+   "id": "cichlids",
+   "latin": "Cichlidae, among them Copadichromis, Mchenga, Dimidiochromis and Trematocranus",
+   "facts": "The star. Somewhere between 700 and 1,000 species of cichlid in the lake, nearly all of them found nowhere else; new ones are still being described. On sandy ground the males build nests: craters up to 3 m across, or castles with a base of about 1 m, side by side in great arenas. One arena on the Malawian side was 4 km long, with more than 50,000 males, in 3 to 9 m of water. The females carry the eggs and young in their mouths. A male of Metangula, almost black with a white head, is the model for the blue fish here. THAT THE NESTS CAN BE SEEN FROM AN AEROPLANE IS A GUESS from their size, the depth and the clear water; the fish themselves are drawn larger than life would show them from up there, and the places of the nests on the Mozambican shore are invented",
+   "sources": [
+    "https://ecosystems.psu.edu/research/labs/stauffer/publications/2000s/2001-mckaye-stauffer-turner-konings-sato-jaquaricultaqsci9-fishesbuildbowers-1.pdf",
+    "https://link.springer.com/doi/10.1007/BF00005175",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3845871",
+    "https://www.smithsonianmag.com/science-nature/mystery-lake-malawi-180971442/",
+    "https://biblioteca.biofund.org.mz/biblioteca_virtual/exploring-the-cichlids-of-lake-niassa/",
+    "https://www.aquaristatlas.com/species/copadichromis-parvus-metangula/",
+    "https://www.fishbase.se/summary/2291"
+   ]
+  },
+  {
+   "id": "mbuna",
+   "latin": "Melanochromis mossambiquensis and others",
+   "facts": "The small, colourful cichlids of the rocks, which hardly ever leave their own stretch of rock. One is named after Mozambique",
+   "sources": [
+    "https://www.aquaristatlas.com/species/melanochromis-mossambiquensis/",
+    "https://biblioteca.biofund.org.mz/biblioteca_virtual/exploring-the-cichlids-of-lake-niassa/"
+   ]
+  },
+  {
+   "id": "lake_flies",
+   "latin": "Chaoborus edulis",
+   "facts": "The larvae live in the depth of the lake; at certain times the grown flies rise in columns like smoke, several hundred metres high. People catch them and make cakes of them, called kungu",
+   "sources": [
+    "https://malawicichlids.com/_popup_abs_i00.htm",
+    "https://en.wikipedia.org/wiki/Lake_Nyasa",
+    "https://diptera.myspecies.info/content/phantom-phenomenon-explanation"
+   ]
+  },
+  {
+   "id": "otter",
+   "latin": "Lutrinae",
+   "facts": "Two kinds of otter live at the lake. Seen by guests near Nkwichi",
+   "sources": [
+    "https://www.internationalparks.org/mozambique/Lake%20Niassa",
+    "https://namibweb.com/nkwichilodge.htm"
+   ]
+  },
+  {
+   "id": "hippo",
+   "latin": "Hippopotamus amphibius",
+   "facts": "In the lake and its lagoons",
+   "sources": [
+    "https://rsisd10.unepgrid.ch/RISapp/files/RISrep/MZ1964RIS.pdf",
+    "https://www.internationalparks.org/mozambique/Lake%20Niassa"
+   ]
+  },
+  {
+   "id": "crocodile",
+   "latin": "Crocodylus niloticus",
+   "facts": "In the lake and at the mouths of the rivers",
+   "sources": [
+    "https://rsisd10.unepgrid.ch/RISapp/files/RISrep/MZ1964RIS.pdf",
+    "https://www.internationalparks.org/mozambique/Lake%20Niassa"
+   ]
+  },
+  {
+   "id": "vervet_monkey",
+   "latin": "Chlorocebus pygerythrus",
+   "facts": "On the shore",
+   "sources": [
+    "https://www.internationalparks.org/mozambique/Lake%20Niassa"
+   ]
+  },
+  {
+   "id": "fish_eagle",
+   "latin": "Icthyophaga vocifer",
+   "facts": "On the shore",
+   "sources": [
+    "https://www.internationalparks.org/mozambique/Lake%20Niassa"
+   ]
+  },
+  {
+   "id": "white_breasted_cormorant",
+   "latin": "Phalacrocorax lucidus",
+   "facts": "On the shore",
+   "sources": [
+    "https://www.internationalparks.org/mozambique/Lake%20Niassa"
+   ]
+  },
+  {
+   "id": "pied_kingfisher",
+   "latin": "Ceryle rudis",
+   "facts": "On the shore",
+   "sources": [
+    "https://www.internationalparks.org/mozambique/Lake%20Niassa"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "id": "lake",
+   "facts": "About 700 m deep, some 474 m above the sea; its level goes up and down by about a metre. The Mozambican side has been a Ramsar site since 26 April 2011 (1,363,700 ha, about 90 percent of the fish endemic), and was the first protected freshwater lake of the country",
+   "sources": [
+    "https://rsis.ramsar.org/ris/1964",
+    "https://rsisd10.unepgrid.ch/RISapp/files/RISrep/MZ1964RIS.pdf",
+    "https://livescience.com/30511-lake-niassa-protected.html"
+   ]
+  },
+  {
+   "id": "metangula, ferry",
+   "facts": "The largest town on this shore. A ferry 32 m long and 7 m wide crosses the lake; that she lies in the bay this evening, and how she looks, is a guess",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Metangula",
+    "https://en.wikipedia.org/wiki/MV_Chambo",
+    "OpenStreetMap via Overture Maps"
+   ]
+  },
+  {
+   "id": "messumba",
+   "facts": "Mission of the Anglican church, from the nineteenth century",
+   "sources": [
+    "https://eprints.kingston.ac.uk/32685/1/Stuart-J-32685-AAM.pdf"
+   ]
+  },
+  {
+   "id": "cove",
+   "facts": "The sand of Nkwichi squeaks under your feet, and the name comes from that. A baobab well over 2,000 years old stands there; its place is a guess",
+   "sources": [
+    "https://namibweb.com/nkwichilodge.htm"
+   ]
+  },
+  {
+   "id": "cobue_church",
+   "facts": "The Catholic church of Cóbuè was burned in the war, in 1986, stood without a roof for years, and has been repaired. Which building of the map it is, its size and its look are a guess",
+   "sources": [
+    "https://www.lonelyplanet.com/points-of-interest/cobue-church/1552049",
+    "https://blipfoto.com/entry/3032973412487136678"
+   ]
+  },
+  {
+   "id": "likoma",
+   "facts": "The island across the water belongs to Malawi, because of the British missionaries; its cathedral is one of the largest churches in Africa",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Likoma_Island"
+   ]
+  },
+  {
+   "id": "spit, lagoon, reeds",
+   "facts": "Sandbanks with lagoons behind them, from the map and the satellite picture",
+   "sources": [
+    "OpenStreetMap via Overture Maps"
+   ]
+  },
+  {
+   "id": "ground",
+   "facts": "Shore, roads and houses from the map, heights from the height model",
+   "sources": [
+    "OpenStreetMap via Overture Maps",
+    "Copernicus DEM GLO-30"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "fishers, usipa",
+   "facts": "Forty-one fishing centres and about 3,383 fishermen on this side; chilimila nets set from planked boats and dugouts. Usipa, a small silver fish, is dried in the sun on tables. The places are invented",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2019/02/1549440620-F0922.The fishing centres of Lake Niassa (Mozambique) .pdf",
+    "https://www.fao.org/4/T0783E/T0783E05.htm",
+    "https://rsisd10.unepgrid.ch/RISapp/files/RISrep/MZ1964RIS.pdf"
+   ]
+  },
+  {
+   "id": "lamps",
+   "facts": "Fishermen go out at night with lamps to draw the usipa up. David Livingstone, who came in 1859, is said to have called it the lake of stars",
+   "sources": [
+    "https://www.fao.org/4/T0783E/T0783E05.htm",
+    "https://en.wikipedia.org/wiki/Lake_Nyasa"
+   ]
+  }
+ ],
+ "pictures": "Copernicus Sentinel-2A, 30 November 2026, tiles 36LXM and 36LXL. Heights: Copernicus DEM GLO-30",
+ "left_out": [
+  "Leopards and other large animals of the hills: no good source for this shore",
+  "Who burned the church, and what else the war did on this shore: this is a game for families",
+  "Names of single species for every fish in the picture: they are drawn after groups, not after one species each"
+ ]
+}

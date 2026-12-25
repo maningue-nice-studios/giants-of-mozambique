@@ -128,6 +128,14 @@ SPECIES.white_necked_raven = scaled(SPECIES.kelp_gull, .72, { tail: { len: .15, 
   wingCol: (f, c) => [mix3([.022, .022, .027], [.034, .033, .040], c), [.026, .026, .030]], flightCol: () => [[.020, .020, .025], [.045, .045, .052]] },
   paint(a, p, h, m) { if (a < .012) return [.86, .85, .80]; if (a < .055) return [.030, .030, .032]; const shawl = smooth(.25, .5, h) * smooth(.118, .130, a) * smooth(.205, .180, a); return mix3([.024, .023, .027], [.93, .92, .88], shawl); } });
 { const S = SPECIES.white_necked_raven; S.wing.te = S.wing.te.map(q => [q[0], q[1] * 1.5]); S.wing.finger = 1; S.wing.sharp = .45; S.body.forEach(q => { if (q[0] < .055 * .72) { q[1] *= 1.3; q[2] *= 1.9; q[3] *= 1.7; } }); }
+// White-breasted cormorant: a black bird as long as a goose with a white throat and breast, a hooked grey bill and a long stiff tail; the neck stretched out in flight
+SPECIES.white_breasted_cormorant = scaled(SPECIES.cape_gannet, .84, { tail: { len: .19, mid: .13, spread: .16, col: () => [.030, .032, .034] }, legs: { col: '#161616' }, eye: { iris: '#1f7a55', ring: '#d9b13a', rw: 1.4 }, more: { hz: 3.6, seed: 47, glow: .05,
+  wingCol(f, c) { return [mix3([.028, .030, .032], [.070, .062, .048], c), [.040, .042, .044]]; }, flightCol: () => [[.022, .023, .025], [.050, .052, .054]] },
+  paint(a, p, h, m) { if (a < .095) return mix3([.16, .15, .13], srgb('#d8b85a'), smooth(.075, .095, a) * smooth(.3, -.1, h)); const front = smooth(.10, -.16, h) * smooth(.34, .27, a); return mix3([.030, .032, .034], [.95, .94, .91], front); } });
+// Pied kingfisher: small, black and white all over, a long black bill and a crest
+SPECIES.pied_kingfisher = scaled(SPECIES.lesser_crested_tern, .47, { tail: { len: .062, mid: .055, spread: .3, w: .016, col: () => [.60, .60, .59] }, legs: { col: '#1a1a1a' }, eye: { iris: '#120d0a', ring: '#0c0c0d', rw: 1.2 }, more: { hz: 7.5, seed: 53, glow: .08,
+  wingCol(f, c) { const k = smooth(.42, .58, noise2(f * 26, c * 9)); return [mix3([.03, .03, .032], [.93, .93, .91], k * .75), [.93, .93, .91]]; }, flightCol(f, r) { const k = r < .4 ? .9 : .06; return [[k * .95, k * .95, k * .93], [.75, .75, .74]]; } },
+  paint(a, p, h, m) { if (a < .115) return [.03, .03, .032]; const cap = smooth(.05, .25, h) * smooth(.30, .27, a), eye = smooth(.16, .08, Math.abs(h - .08)) * smooth(.26, .2, a), band = smooth(.03, .015, Math.abs(a - .33)) * smooth(.2, .0, h), back = smooth(.10, .25, h) * smooth(.42, .58, noise2(a * 60, h * 9)); return mix3([.95, .95, .93], [.03, .03, .033], Math.max(cap, eye, band, back)); } });
 // Augur buzzard: slate black above, white below, a short tail the colour of rust, broad wings held a little up
 SPECIES.augur_buzzard = scaled(SPECIES.kelp_gull, 1.02, { tail: { len: .115, mid: .0, spread: .62, w: .05, col: () => [.50, .17, .07] }, legs: { col: '#d9b13a' }, eye: { iris: '#3a2010', ring: '#d8b13a', rw: 1.2 }, more: { hz: 2.6, seed: 43, glow: .05,
   wingCol(f, c) { return [mix3([.036, .037, .042], [.060, .062, .070], c), mix3([.90, .89, .86], [.95, .94, .91], c)]; }, flightCol(f, r, prim) { const bar = .5 + .5 * Math.sin(r * 46), tip = smooth(.82, .95, r); return [mix3([.16, .16, .17], [.045, .045, .05], Math.max(bar * .8, tip)), mix3([.88, .87, .85], [.05, .05, .055], tip)]; } },
@@ -491,7 +499,7 @@ export async function create(ctx) {
     common_tern: { v: 16, back: 2.4, lat: 1.0, long: .8, amp: .55, coast: .5, cry: 'gull' },
     lesser_crested_tern: { v: 17, back: 2.7, lat: 1.1, long: .8, amp: .5, coast: .52, cry: 'gull' }, greater_crested_tern: { v: 17, back: 3.1, lat: 1.3, long: .8, amp: .5, coast: .52, cry: 'gull' }, pink_backed_pelican: { v: 15, back: 2.6, lat: 1.9, long: .5, amp: .42, cry: 'pelican' },
     fish_eagle: { v: 13.5, back: 9, lat: 6, long: .6, amp: .4, coast: .66 },
-    white_necked_raven: { v: 13, back: 5, lat: 5, long: .5, amp: .42, coast: .55 }, augur_buzzard: { v: 12.5, back: 9, lat: 7, long: .6, amp: .34, coast: .74 },
+    white_necked_raven: { v: 13, back: 5, lat: 5, long: .5, amp: .42, coast: .55 }, white_breasted_cormorant: { v: 15, back: 4, lat: 2.4, long: 1, amp: .5, coast: .15 }, pied_kingfisher: { v: 12.5, back: 3, lat: 2.4, long: .5, amp: .6, coast: .1 }, augur_buzzard: { v: 12.5, back: 9, lat: 7, long: .6, amp: .34, coast: .74 },
     african_skimmer: { v: 12, back: 2.6, lat: 1.5, long: .6, amp: .5, coast: .35 },
     yellow_billed_stork: { v: 14, back: 3.0, lat: 2.0, long: .6, amp: .34, coast: .42 },
     greater_flamingo: { v: 16.5, back: 1.75, lat: 1.0, long: .7, amp: .42, coast: .8, cry: 'flamingo' } };

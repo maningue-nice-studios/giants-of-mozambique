@@ -6,7 +6,17 @@ from shapely.ops import unary_union
 import rasterio.features, rasterio.transform
 from scipy import ndimage as ni
 o=pickle.load(open('out/osm.pkl','rb')); LAKE=getattr(D,'LAKE',None)
-if LAKE: # a flight with no sea: the lake of the satellite picture takes its place. x0, z0, x1, z1. Water by the green and the near infrared; the sheets of more than 5 ha, with their islands
+if LAKE=='map': # a lake so large that the picture does not hold it: its shore and its islands come from the map
+    import pyarrow.parquet as pq; from shapely.ops import transform
+    g=max((shapely.from_wkb(r['geometry']) for r in pq.read_table('raw/ov_water.parquet').to_pylist() if r.get('class')=='lake'),key=lambda g:g.area)
+    sea=transform(lambda x,y:(lambda X,Y:(X-E0,N0-Y))(*T.transform(x,y)),g).buffer(0).intersection(box(FX-9,FZ-9,FX+FW+9,FZ+FH+9))
+    b=getattr(D,'SHORE',None)
+    if b: # near the line of flight the shore of the day the picture was taken: a lake rises and falls by metres over the years. x0, z0, x1, z1
+        from s2lib import s2; import rasterio.features as rf; W,H=(b[2]-b[0])//10,(b[3]-b[1])//10; c=np.concatenate([s2(b[0],b[1]+k*10,W,min(1000,H-k),10,('B03','B04','B08')) for k in range(0,H,1000)]); c=ni.gaussian_filter(np.nan_to_num(c,nan=.05),(.6,.6,0)); n=c[...,2]
+        wet=ni.binary_opening(n<np.maximum(c[...,0],c[...,1])*1.02,iterations=1); old=rf.rasterize([(sea,1)],out_shape=(H,W),transform=rasterio.transform.Affine(10,0,b[0],0,10,b[1]),dtype='uint8')>0; wet|=ni.binary_erosion(old,iterations=25); lab,k=ni.label(wet); keep=np.bincount(lab[old&wet].ravel(),minlength=k+1)>500; keep[0]=False; wet=keep[lab]; hole,k=ni.label(~wet); size=np.bincount(hole.ravel()); wet|=(size[hole]<4)
+        sea=unary_union([sea.difference(box(*b))]+[shapely.geometry.shape(q).buffer(5).simplify(4) for q,_ in rf.shapes(wet.astype('u1'),mask=wet,transform=rasterio.transform.Affine(10,0,b[0],0,10,b[1]))])
+    print('lake km2',round(sea.area/1e6,1))
+elif LAKE: # a flight with no sea: the lake of the satellite picture takes its place. x0, z0, x1, z1. Water by the green and the near infrared; the sheets of more than 5 ha, with their islands
     from s2lib import s2; import rasterio.features as rf; W,H=(LAKE[2]-LAKE[0])//10,(LAKE[3]-LAKE[1])//10; c=ni.gaussian_filter(s2(LAKE[0],LAKE[1],W,H,10,('B03','B04','B08')),(.6,.6,0)); n=c[...,2]; wet=ni.binary_opening((n<np.maximum(c[...,0],c[...,1])*1.02)|((n<.15)&(c[...,0]>.074)),iterations=1); lab,k=ni.label(wet); size=np.bincount(lab.ravel()); wet&=size[lab]>500; hole,k=ni.label(~wet); size=np.bincount(hole.ravel()); wet|=(size[hole]<12)
     sea=unary_union([shapely.geometry.shape(q).buffer(5).simplify(4) for q,_ in rf.shapes(wet.astype('u1'),mask=wet,transform=rasterio.transform.Affine(10,0,LAKE[0],0,10,LAKE[1]))]); sea=box(FX,FZ,FX+900,FZ+900) if sea.is_empty else sea; print('lake km2',round(sea.area/1e6,1))
 else: sea=unary_union([g.buffer(.5) for g in o['ocean']]+[box(min(FX+FW,max(g.bounds[2] for g in o['ocean'])-50),FZ-9,FX+FW+9,FZ+FH+9)])

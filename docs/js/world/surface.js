@@ -67,7 +67,7 @@ ${PLACE.mountains ? `  ${PLACE.rivers ? 's = max(s, smoothstep(.975, .93, normal
     float nl = max(dot(n, uSunDir), 0.), soft = max(dot(n, normalize(uSunDir + vec3(0., .6, 0.))), 0.);
     float trans = veg * pow(max(dot(-V, uSunDir), 0.), 3.) * .30 * f1;                          // leaves lit from behind
     vec3 lit = uSunColor * shade * (nl * .88 + soft * .10 + trans) + uSkyColor * (.55 + .45 * n.y) * G.ao;
-    float swash = 5. + 4. * sin(uTime * .55 + vG.x * .013 + g1.r * 4.) + 2. * sin(uTime * .31 + vG.y * .021), wet = sand * smoothstep(swash + 7., swash, s) * smoothstep(3., 1., vY) + rock * smoothstep(5., 0., vY) * .6 * smoothstep(30., 8., s);
+    float swash = ${PLACE.tideless ? '.35' : '1.'} * (5. + 4. * sin(uTime * .55 + vG.x * .013 + g1.r * 4.) + 2. * sin(uTime * .31 + vG.y * .021)), wet = sand * smoothstep(swash + ${PLACE.tideless ? '3.' : '7.'}, swash, s) * smoothstep(3., 1., vY) + rock * smoothstep(5., 0., vY) * .6 * smoothstep(30., 8., s);
     al *= 1. - .48 * wet; col = al * lit;
     if (wet > .02) { vec3 R = reflect(-V, vec3(0., 1., 0.)); float fr = .02 + .98 * pow(1. - max(V.y, 0.), 5.); col = mix(col, skyAt(R, fogDensity), wet * sand * min(fr + .05, .6)); float gl = pow(max(dot(normalize(V + uSunDir), vec3(0., 1., 0.)), 0.), 260.); col += uSunColor * shade * gl * wet * sand * 1.4; }
     float edge_ = swash - s, lace = smoothstep(-.6, .5, edge_) * (exp(-max(edge_, 0.) * .9) + .55 * smoothstep(.50, .78, g2.g * .62 + g1.g * .5) * exp(-max(edge_, 0.) * .16)) * sand * smoothstep(3., 1., vY) * (uOpen > .5 ? 1. : aux.a); col = mix(col, vec3(.80) * (uSunColor * shade * max(uSunDir.y + .15, 0.) + uSkyColor), lace * (.30 + .5 * g2.g)); // the last thin sheet of a wave
