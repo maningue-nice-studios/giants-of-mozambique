@@ -23,7 +23,7 @@ export default {
   },
   calls: {},
   titles: {
-    fleet_conducia: 'Os daus de Condúcia', fleet_carrusca: 'Os daus da Carrusca', fleet_pequena: 'Os daus da Cabaceira Pequena', fleet_grande: 'Os daus de Mossuril', gather_flats: 'Mulheres nos baixios, na maré baixa', beach_chocas: 'A praia de Chocas', beach_carrusca: 'Praia da Carrusca', beach_pequena: 'À espera dos barcos',
+    dolphin_calves: 'Golfinhos com as crias', fleet_conducia: 'Os daus de Condúcia', fleet_carrusca: 'Os daus da Carrusca', fleet_pequena: 'Os daus da Cabaceira Pequena', fleet_grande: 'Os daus de Mossuril', gather_flats: 'Mulheres nos baixios, na maré baixa', beach_chocas: 'A praia de Chocas', beach_carrusca: 'Praia da Carrusca', beach_pequena: 'À espera dos barcos',
     dhow_conducia: 'Vela na baía de Condúcia', dhow_chocas: 'Vela ao largo de Chocas', dhow_mossuril: 'Vela na baía de Mossuril', boat_chocas: 'Um barco ao largo da Carrusca', boat_mossuril: 'Um barco ao largo de Mossuril', canoes: 'Caiaques do lodge',
   },
   place: {

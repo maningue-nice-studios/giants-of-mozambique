@@ -1,0 +1,25 @@
+{
+ "about": "What the flight over Ibo and the Quirimbas says, and where it comes from. Read again by a Mozambican eye before you trust it. Where the animals, the walkers and the boats are this morning is invented.",
+ "animals": [
+  {"id": "crab_plover, lesser_crested_tern", "latin": "Dromas ardeola, Thalasseus bengalensis", "facts": "Counted in the Quirimbas in December 2009: 1,433 and 1,631 birds, the plovers on one or two islands", "sources": ["https://biblioteca.biofund.org.mz/wp-content/uploads/2018/11/1542716783-F1559._Borghesio%20&%20Gagliardi.Pdf"]},
+  {"id": "bottlenose_dolphin, humpback_dolphin", "latin": "Tursiops aduncus, Sousa plumbea", "facts": "The islands are a nursery for bottlenose and humpback dolphins", "sources": ["https://whc.unesco.org/en/tentativelists/5380"]},
+  {"id": "green_turtle", "latin": "Chelonia mydas", "facts": "Turtles feed and nest in the national park", "sources": ["https://whc.unesco.org/en/tentativelists/5380", "https://tipas.kew.org/site/quirimbas-islands/"]},
+  {"id": "dugong", "latin": "Dugong dugon", "facts": "Named among the animals of the Quirimbas. How many are left is not known here: 'a handful' is a guess", "sources": ["https://tipas.kew.org/site/quirimbas-islands/"]}
+ ],
+ "places": [
+  {"id": "fort_star", "facts": "Star-shaped, 1789 to 1795, fifteen guns, room for 300 men, a chapel; a prison later, a shelter for families after cyclone Kenneth in 2019. The number of points, the height of the walls and the gate are a guess", "sources": ["https://en.wikipedia.org/wiki/Fort_S%C3%A3o_Jo%C3%A3o_Baptista_(Ibo)"]},
+  {"id": "fort_jose", "facts": "1764, roughly rectangular, barracks and warehouse, seven small iron guns, watch-houses on the corners towards the sea, restored in 1945", "sources": ["https://en.wikipedia.org/wiki/Fort_S%C3%A3o_Jos%C3%A9_(Ibo)"]},
+  {"id": "fort_antonio", "facts": "1819, paid for by the people of the town, 16.75 by 17.35 metres, nineteen guns, a tower in the middle; a ruin", "sources": ["https://en.wikipedia.org/wiki/Fort_Santo_Ant%C3%B3nio_(Ibo)"]},
+  {"id": "old_town", "facts": "Second port of the slave trade after the Ilha; big old houses with verandas, many in ruins; the cyclone of April 2019 destroyed nine homes in ten", "sources": ["https://en.wikipedia.org/wiki/Ibo_(Mozambique)", "https://content.time.com/time/specials/packages/article/0,28804,2093232_2093233,00.html"]},
+  {"id": "light_mujaca", "facts": "1873, no longer lit, a square iron tower of fifteen metres on a base of stone with a keeper's house, falling apart. The beacon on the pier: a red and white post of six metres", "sources": ["https://ibiblio.org/lighthouse/mozn.htm"]},
+  {"id": "sandbank, crossing, mangroves", "facts": "At low water people walk between Ibo and Quirimba, with a guide, through the mangroves; the sandbank is a trip from Ibo; about 17 square kilometres of mangrove round Ibo", "sources": ["https://en.wikivoyage.org/wiki/Ibo", "https://tipas.kew.org/site/quirimbas-islands/"]},
+  {"id": "quirimba", "facts": "Swahili trading towns stood on the islands before the Portuguese came", "sources": ["https://en.wikipedia.org/wiki/Quirimbas_Islands"]},
+  {"id": "church_ibo", "facts": "Its place and size: OpenStreetMap. The front is drawn freely", "sources": ["https://www.openstreetmap.org"]}
+ ],
+ "people": [
+  {"id": "silversmith", "facts": "Silversmiths work in rooms of the big fort; this morning they sit outside, so that we can see them", "sources": ["https://www.routard.com/fr/guide/afrique/mozambique/iles-quirimbas/ibo", "https://davidgrant.org/holidays/2018-indian-ocean/06-ibo-island/ibo-island.html"]},
+  {"id": "boatyard, dhow", "facts": "Dhows are still built by hand on the seafront, and boats go to Tandanhangue", "sources": ["https://lesdeuxpiedsdehors.com/en/ibo-island-mozambique/", "https://en.wikipedia.org/wiki/Ibo_(Mozambique)"]},
+  {"id": "coffee", "facts": "Ibo has its own coffee", "sources": ["https://www.fondazioneslowfood.com/en/slow-food-presidia/ibo-coffee/"]}
+ ],
+ "left_out": "Humpback whales: they come in winter, not in December. The war in Cabo Delgado is named in the credits of the flight, not in the flight itself."
+}

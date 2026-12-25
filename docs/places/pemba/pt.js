@@ -21,7 +21,7 @@ export default {
   },
   calls: {},
   titles: {
-    kites_north: 'Kites a norte da lagoa', kites_murrebue: 'Kites na lagoa de Murrébuè', kites_south: 'Kites na ponta sul', gather_flats: 'Mulheres no baixio do recife', beach_wimbe: 'O Wimbe, manhã cedo', beach_murrebue: 'A praia de Murrébuè', fleet_paquitequete: 'Os barcos de Paquitequete',
+    dolphin_calves: 'Golfinhos com as crias', kites_north: 'Kites a norte da lagoa', kites_murrebue: 'Kites na lagoa de Murrébuè', kites_south: 'Kites na ponta sul', gather_flats: 'Mulheres no baixio do recife', beach_wimbe: 'O Wimbe, manhã cedo', beach_murrebue: 'A praia de Murrébuè', fleet_paquitequete: 'Os barcos de Paquitequete',
     dhow_bay: 'Vela na baía de Pemba', dhow_wimbe: 'Vela em frente do Wimbe', dhow_reef: 'Vela atrás do recife', boat_bay: 'Um barco ao largo do porto', boat_wimbe: 'Um barco ao largo do Wimbe', baobab_wimbe: 'Embondeiro com terraço', baobab_maringanha: 'Embondeiros perto da praia', baobab_murrebue: 'Embondeiros atrás de Murrébuè', baobab_cape: 'Embondeiros no cabo verde',
   },
   place: {

@@ -6,6 +6,12 @@ Ideas for later. None of this is in the game yet.
 
 What each needs: a file in `tools/pipeline/places/`, its satellite pictures, a list of animals with sources in `research/`, its landmarks, and its words in both languages. How the parts fit: ARCHITECTURE.md, "One game, several flights".
 
+## Ibo and the Quirimbas, still to come
+
+- Somebody from Ibo to say how many points the star of São João Baptista has, where its gate is, and how the front of the church looks.
+- The bungalow with the cowrie shells, the coffee gardens, a procession or a drum evening, and the women with white musiro on their faces.
+- A trail of walkers inside the mangroves, not only on the open sand.
+
 ## Gorongosa, still to come
 
 - Somebody from the park to say if the Lion House stands where we put it, and what it and the Hippo House look like now.

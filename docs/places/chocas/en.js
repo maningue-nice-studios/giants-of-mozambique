@@ -23,7 +23,7 @@ export default {
   },
   calls: {},
   titles: {
-    fleet_conducia: 'The dhows of Conducia', fleet_carrusca: 'The dhows of Carrusca', fleet_pequena: 'The dhows of Cabaceira Pequena', fleet_grande: 'The dhows of Mossuril', gather_flats: 'Women on the flats at low water', beach_chocas: 'The beach of Chocas', beach_carrusca: 'Praia da Carrusca', beach_pequena: 'Waiting for the boats',
+    dolphin_calves: 'Dolphins with their calves', fleet_conducia: 'The dhows of Conducia', fleet_carrusca: 'The dhows of Carrusca', fleet_pequena: 'The dhows of Cabaceira Pequena', fleet_grande: 'The dhows of Mossuril', gather_flats: 'Women on the flats at low water', beach_chocas: 'The beach of Chocas', beach_carrusca: 'Praia da Carrusca', beach_pequena: 'Waiting for the boats',
     dhow_conducia: 'Sail in the bay of Conducia', dhow_chocas: 'Sail off Chocas', dhow_mossuril: 'Sail in the bay of Mossuril', boat_chocas: 'A boat off Carrusca', boat_mossuril: 'A boat off Mossuril', canoes: 'Kayaks from the lodge',
   },
   place: {
