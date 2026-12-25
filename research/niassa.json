@@ -1,0 +1,178 @@
+{
+ "about": "What the flight over the Niassa Reserve says, and where it comes from. Read again by a Mozambican eye before you trust it, best by somebody from Mecula. Where the animals and the honey hunters are this afternoon is invented; no real den, herd or honey tree is shown.",
+ "animals": [
+  {
+   "id": "elephant",
+   "latin": "Loxodonta africana",
+   "facts": "About 12,000 in 2012 and about 3,500 in 2016, killed for their ivory; the count fell by 65 % between 2009 and 2014",
+   "sources": [
+    "https://africageographic.com/stories/jurassic-niassa/",
+    "https://brussels.wcs.org/Portals/0/Plano%20de%20Maneio%20REN_ENG.pdf"
+   ]
+  },
+  {
+   "id": "sable",
+   "latin": "Hippotragus niger",
+   "facts": "12,908 counted; bulls are black, cows brown",
+   "sources": [
+    "https://brussels.wcs.org/Portals/0/Plano%20de%20Maneio%20REN_ENG.pdf"
+   ]
+  },
+  {
+   "id": "wildebeest",
+   "latin": "Connochaetes taurinus johnstoni",
+   "facts": "1,191 counted; the Niassa wildebeest is a form of its own",
+   "sources": [
+    "https://brussels.wcs.org/Portals/0/Plano%20de%20Maneio%20REN_ENG.pdf",
+    "https://en.wikipedia.org/wiki/Niassa_National_Reserve"
+   ]
+  },
+  {
+   "id": "wild_dog",
+   "latin": "Lycaon pictus",
+   "facts": "About 350 of some 6,000 in the world. Packs in Botswana vote by sneezing",
+   "sources": [
+    "https://brussels.wcs.org/Portals/0/Plano%20de%20Maneio%20REN_ENG.pdf",
+    "https://www.nationalgeographic.com/animals/article/african-wild-dogs-vote-by-sneezing"
+   ]
+  },
+  {
+   "id": "buffalo",
+   "latin": "Syncerus caffer",
+   "facts": "25,974 counted",
+   "sources": [
+    "https://brussels.wcs.org/Portals/0/Plano%20de%20Maneio%20REN_ENG.pdf"
+   ]
+  },
+  {
+   "id": "zebra",
+   "latin": "Equus quagga boehmi",
+   "facts": "5,198 counted; a form of its own",
+   "sources": [
+    "https://brussels.wcs.org/Portals/0/Plano%20de%20Maneio%20REN_ENG.pdf",
+    "https://en.wikipedia.org/wiki/Niassa_National_Reserve"
+   ]
+  },
+  {
+   "id": "waterbuck",
+   "latin": "Kobus ellipsiprymnus",
+   "facts": "3,153 counted",
+   "sources": [
+    "https://brussels.wcs.org/Portals/0/Plano%20de%20Maneio%20REN_ENG.pdf"
+   ]
+  },
+  {
+   "id": "lion",
+   "latin": "Panthera leo",
+   "facts": "800 to 1,000",
+   "sources": [
+    "https://brussels.wcs.org/Portals/0/Plano%20de%20Maneio%20REN_ENG.pdf"
+   ]
+  },
+  {
+   "id": "hippo",
+   "latin": "Hippopotamus amphibius",
+   "facts": "923 counted, in the Lugenda",
+   "sources": [
+    "https://brussels.wcs.org/Portals/0/Plano%20de%20Maneio%20REN_ENG.pdf"
+   ]
+  },
+  {
+   "id": "crocodile",
+   "latin": "Crocodylus niloticus",
+   "facts": "In the rivers",
+   "sources": [
+    "https://brussels.wcs.org/Portals/0/Plano%20de%20Maneio%20REN_ENG.pdf"
+   ]
+  },
+  {
+   "id": "african_skimmer",
+   "latin": "Rynchops flavirostris",
+   "facts": "Breeds on the sandbanks",
+   "sources": [
+    "https://brussels.wcs.org/Portals/0/Plano%20de%20Maneio%20REN_ENG.pdf"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "id": "mecula",
+   "facts": "The town at the south-eastern foot of the mountain, with a strip of 1,000 m; houses, roads and rivers as on the map",
+   "sources": [
+    "https://brussels.wcs.org/Portals/0/Plano%20de%20Maneio%20REN_ENG.pdf",
+    "https://tipas.kew.org/?p=2327",
+    "OpenStreetMap via Overture Maps"
+   ]
+  },
+  {
+   "id": "serra, cliffs",
+   "facts": "Monte Mecula, 1,440 to 1,442 m, with forest in its gullies. Shape: height model",
+   "sources": [
+    "https://brussels.wcs.org/Portals/0/Plano%20de%20Maneio%20REN_ENG.pdf",
+    "https://tipas.kew.org/?p=2327",
+    "Copernicus DEM GLO-30"
+   ]
+  },
+  {
+   "id": "domes",
+   "facts": "Mbatamila, where the reserve has its headquarters and a strip",
+   "sources": [
+    "https://brussels.wcs.org/Portals/0/Plano%20de%20Maneio%20REN_ENG.pdf",
+    "OpenStreetMap via Overture Maps"
+   ]
+  },
+  {
+   "id": "woods",
+   "facts": "Miombo. Its leaves turn red and gold; the land is shown in the colours of August, although the story is told on 24 December",
+   "sources": [
+    "https://brussels.wcs.org/Portals/0/Plano%20de%20Maneio%20REN_ENG.pdf",
+    "https://tipas.kew.org/?p=2327"
+   ]
+  },
+  {
+   "id": "lugenda",
+   "facts": "The only river of the reserve that never runs dry; broad, sandy",
+   "sources": [
+    "https://brussels.wcs.org/Portals/0/Plano%20de%20Maneio%20REN_ENG.pdf",
+    "https://africageographic.com/stories/jurassic-niassa/"
+   ]
+  },
+  {
+   "id": "rocks",
+   "facts": "Domes of one single stone beyond the river. The bridge is as on the map",
+   "sources": [
+    "Copernicus DEM GLO-30",
+    "OpenStreetMap via Overture Maps"
+   ]
+  },
+  {
+   "id": "people",
+   "facts": "About 60,000 people live in more than forty settlements inside the reserve, most of them Yao and Makhuwa; rocks, trees and rivers can be sacred",
+   "sources": [
+    "https://brussels.wcs.org/Portals/0/Plano%20de%20Maneio%20REN_ENG.pdf"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "honey",
+   "facts": "The hunters call the greater honeyguide with a trill and a grunt, brrr-hm: with it the chance that a bird leads them rises from 33 to 66 %. They lift a burning bundle to the nest, and leave wax for the bird. Three quarters of the honey is found this way, by about 500 hunters from 47 villages. The look of the tree and of the group is a guess",
+   "sources": [
+    "https://www.cam.ac.uk/research/news/how-humans-and-wild-birds-collaborate-to-get-precious-resources-of-honey-and-wax",
+    "https://news.mongabay.com/2025/02/birds-guide-honey-hunters-to-most-of-their-harvest-in-mozambican-reserve"
+   ]
+  },
+  {
+   "id": "watch huts, fishermen",
+   "facts": "Fields of maize and people who fish are real, these ones are invented",
+   "sources": [
+    "https://brussels.wcs.org/Portals/0/Plano%20de%20Maneio%20REN_ENG.pdf"
+   ]
+  }
+ ],
+ "pictures": "Copernicus Sentinel-2C, 7 August 2026, tile 37LCG. Heights: Copernicus DEM GLO-30",
+ "left_out": [
+  "The attack of 29 April 2025, in which two scouts were killed (https://en.wikipedia.org/wiki/Niassa_National_Reserve): this is a game for families",
+  "Ways to keep elephants off the fields: no source good enough for a line"
+ ]
+}

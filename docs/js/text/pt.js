@@ -6,7 +6,8 @@ export default {
   lang: 'Língua', other: 'In English',
   flights: {
     where: 'Onde vamos voar hoje?',
-    provinces: { cabo: 'Cabo Delgado', nampula: 'Nampula', tete: 'Tete', zambezia: 'Zambézia', sofala: 'Sofala', inhambane: 'Inhambane', gaza: 'Gaza', maputo: 'Maputo' },
+    provinces: { niassa: 'Niassa', cabo: 'Cabo Delgado', nampula: 'Nampula', tete: 'Tete', zambezia: 'Zambézia', sofala: 'Sofala', inhambane: 'Inhambane', gaza: 'Gaza', maputo: 'Maputo' },
+    niassa: { name: 'Reserva do Niassa', sub: 'A Serra Mecula, a mata vermelha e o Lugenda, ao fim da tarde', lead: 'Nem mar, nem estrada, nem luz: um rio de areia branca, uma mata cor de cobre, e vêm todos beber. Procura o fumo no meio das árvores, e encontra os caçadores de mel.' },
     cahora: { name: 'Cahora Bassa', sub: 'Tete, a grande barragem, a garganta e a albufeira, de manhã', lead: 'Não há mar, mas há uma parede de cento e setenta metros com um lago atrás. Pela garganta, uma volta à barragem, e depois as ilhas.' },
     gurue: { name: 'Gurúè', sub: 'Zambézia, os campos de chá e o Monte Namuli, de manhã', lead: 'Campos de chá lisos como um tapete, e por trás cúpulas de granito com mais de dois mil metros. Pelo vale, ao lado da cascata, uma volta ao Monte Namuli, e para casa por cima de quem apanha o chá.' },
     gorongosa: { name: 'Gorongosa', sub: 'A Casa dos Leões, o Lago Urema e a planície, de manhã cedo', lead: 'Hoje não há mar. Um lago que respira, uma planície cheia de animais e uma casa que é dos leões. Encontra-os no telhado.' },

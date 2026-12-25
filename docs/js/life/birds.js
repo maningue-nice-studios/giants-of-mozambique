@@ -133,6 +133,10 @@ SPECIES.augur_buzzard = scaled(SPECIES.kelp_gull, 1.02, { tail: { len: .115, mid
   wingCol(f, c) { return [mix3([.036, .037, .042], [.060, .062, .070], c), mix3([.90, .89, .86], [.95, .94, .91], c)]; }, flightCol(f, r, prim) { const bar = .5 + .5 * Math.sin(r * 46), tip = smooth(.82, .95, r); return [mix3([.16, .16, .17], [.045, .045, .05], Math.max(bar * .8, tip)), mix3([.88, .87, .85], [.05, .05, .055], tip)]; } },
   paint(a, p, h, m) { if (a < .030) return [.05, .05, .055]; if (a < .046) return srgb('#d9b13a'); const back = smooth(.02, .16, h); return mix3([.95, .94, .91], [.045, .046, .052], back); } });
 { const S = SPECIES.augur_buzzard; S.wing.te = S.wing.te.map(q => [q[0], q[1] * 1.6]); S.wing.finger = 1; S.wing.sharp = .4; S.body.forEach(q => { if (q[0] < .055 * 1.02) { q[1] *= 1.2; q[2] *= 1.3; q[3] *= 1.6; } }); }
+// African skimmer: black above, white below, a red bill whose lower half is the longer one, long thin wings
+SPECIES.african_skimmer = scaled(SPECIES.kelp_gull, .70, { tail: { len: .10, mid: -.03, spread: .4, w: .035, col: () => [.90, .89, .86] }, legs: { col: '#c8442a' }, eye: { iris: '#20140e', ring: '#141414', rw: 1.0 }, more: { span: 1.12, hz: 2.4, seed: 47, glow: .05,
+  wingCol: (f, c) => [mix3([.040, .034, .032], [.060, .052, .048], c), mix3([.80, .79, .76], [.62, .61, .60], c)], flightCol: () => [[.035, .030, .029], [.40, .39, .38]] },
+  paint(a, p, h, m) { if (a < .052) return mix3(srgb('#d8402a'), srgb('#e8a23a'), smooth(.02, .0, a)); const back = smooth(.12, .3, h); return mix3([.95, .94, .92], [.042, .036, .034], back); } });
 for (const k of ['cape_gannet', 'kelp_gull', 'african_oystercatcher', 'great_white_pelican']) delete SPECIES[k];
 
 
@@ -488,6 +492,7 @@ export async function create(ctx) {
     lesser_crested_tern: { v: 17, back: 2.7, lat: 1.1, long: .8, amp: .5, coast: .52, cry: 'gull' }, greater_crested_tern: { v: 17, back: 3.1, lat: 1.3, long: .8, amp: .5, coast: .52, cry: 'gull' }, pink_backed_pelican: { v: 15, back: 2.6, lat: 1.9, long: .5, amp: .42, cry: 'pelican' },
     fish_eagle: { v: 13.5, back: 9, lat: 6, long: .6, amp: .4, coast: .66 },
     white_necked_raven: { v: 13, back: 5, lat: 5, long: .5, amp: .42, coast: .55 }, augur_buzzard: { v: 12.5, back: 9, lat: 7, long: .6, amp: .34, coast: .74 },
+    african_skimmer: { v: 12, back: 2.6, lat: 1.5, long: .6, amp: .5, coast: .35 },
     yellow_billed_stork: { v: 14, back: 3.0, lat: 2.0, long: .6, amp: .34, coast: .42 },
     greater_flamingo: { v: 16.5, back: 1.75, lat: 1.0, long: .7, amp: .42, coast: .8, cry: 'flamingo' } };
   const HN = 128, lane = { x: 0, y: 0, z: 0, h: 0 }, hs = [0, 0, 0, 0, 0];

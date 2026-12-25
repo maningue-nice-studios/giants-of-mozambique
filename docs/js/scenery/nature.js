@@ -9,6 +9,7 @@
 //   const r = nature.rocks('boulder', 100, { far: 0 }); group.add(r.mesh); r.add(x, y, z, { width, height, turn, color, tint, sun }); r.commit();
 import * as THREE from 'three';
 import { U, quality } from '../shared.js';
+import { PLACE } from '../place.js';
 import { FOG_GLSL } from '../render/fog.js';
 import { SEA_GLSL, seaUniforms } from '../world/sea.js';
 
@@ -98,7 +99,8 @@ void main() {
   float a = sum.a; vec3 al = sum.rgb / a * vCol.rgb * .84; float ao = N.w / a; vec3 n = N.xyz / vec3(vS.x, vS.y, vS.x) * vS.x; { float t = vS.z * 6.2831853, c = cos(t), s = sin(t); n.xz = vec2(c * n.x + s * n.z, -s * n.x + c * n.z); } n = normalize(n);
   a = a * (1. + min(lod, 5.) * .20) + edge * step(a, .97); a = clamp((a - .46) / max(fwidth(a) * 1.1, .10) + .5, 0., 1.); if (a < .06) discard;                    // edges go to the multisampling, so nothing is dotted and nothing flickers
   float open = clamp(ao * 1.45, 0., 1.), sh = getShadowMask() * uSun * vK.w, nl = dot(n, uSunDir), wrap = clamp((nl + .22) / 1.22, 0., 1.), own = mix(.10, 1., smoothstep(.05, .75, open)), back = pow(max(dot(-V, uSunDir), 0.), 2.) * .55 * clamp(.4 - nl, 0., 1.) * open;
-  float tone = fract(vCol.a * 7.3); al *= mix(vec3(1.), vec3(1.10, 1.02, .82), (tone - .5) * .5) * (.93 + .14 * fract(vCol.a * 3.7));
+  float tone = fract(vCol.a * 7.3); al *= mix(vec3(1.), vec3(1.10, 1.02, .82), (tone - .5) * .5) * (.93 + .14 * fract(vCol.a * 3.7));${PLACE.copper ? `
+  { float q = fract(vCol.a * 11.7), L = dot(al, vec3(.3, .6, .1)), turned = smoothstep(${(1 - PLACE.copper).toFixed(2)} - .12, ${(1 - PLACE.copper).toFixed(2)} + .12, q) * smoothstep(.75, 1.02, al.g / max(al.r, .001)); al = mix(al, L * mix(vec3(2.15, 1.02, .40), vec3(1.75, 1.18, .42), fract(vCol.a * 5.3)), turned * .9); } // miombo in the dry season: many trees have turned to copper and gold` : ''}
   vec3 col = al * (uSunColor * sh * (wrap * own + back * vec3(1.15, 1.2, .5)) + uSkyColor * (.55 + .45 * n.y) * (.12 + .95 * open));
   vec3 H = normalize(V + uSunDir); col += uSunColor * sh * pow(max(dot(n, H), 0.), 20.) * .018 * own;
   gl_FragColor = vec4(col, a); { vec4 f = atmosphere(cameraPosition, vRel, fogDensity); gl_FragColor.rgb = mix(gl_FragColor.rgb, f.rgb, f.a); }

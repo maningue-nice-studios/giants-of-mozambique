@@ -7,7 +7,8 @@ export default {
   lang: 'Language', other: 'Em português', // the words of the button and of a tapped caption, for someone who reads this language
   flights: {
     where: 'Where shall we fly today?',
-    provinces: { cabo: 'Cabo Delgado', nampula: 'Nampula', tete: 'Tete', zambezia: 'Zambézia', sofala: 'Sofala', inhambane: 'Inhambane', gaza: 'Gaza', maputo: 'Maputo' },
+    provinces: { niassa: 'Niassa', cabo: 'Cabo Delgado', nampula: 'Nampula', tete: 'Tete', zambezia: 'Zambézia', sofala: 'Sofala', inhambane: 'Inhambane', gaza: 'Gaza', maputo: 'Maputo' },
+    niassa: { name: 'Niassa Reserve', sub: 'Mount Mecula, the red woods and the Lugenda, late afternoon', lead: 'No sea, no road, no light: a river with white sandbanks, woods the colour of copper, and everybody comes to drink. Look for the smoke in the trees, and find the honey hunters.' },
     cahora: { name: 'Cahora Bassa', sub: 'Tete, the great dam, the gorge and the lake, in the morning', lead: 'No sea, but a wall a hundred and seventy metres high with a lake behind it. Down the gorge, once round the dam, and out among the islands.' },
     gurue: { name: 'Gurúè', sub: 'Zambézia, the tea fields and Monte Namuli, in the morning', lead: 'Green tea fields as smooth as a carpet, and behind them granite domes two thousand metres high. Up the valley past the waterfall, once round Monte Namuli, and home over the pickers.' },
     gorongosa: { name: 'Gorongosa', sub: 'The Lion House, Lake Urema and the plain, early morning', lead: 'No sea today. A lake that breathes, a plain full of animals, and a house that belongs to the lions. Find them on the roof.' },

@@ -40,4 +40,5 @@ def look(r):   # reflectance -> picture value (linear): brighter than nature, br
     c=r[...,:3]*GAIN*np.array([1.0,1.0,1.02],'f4'); l=c.mean(-1,keepdims=True); c=l+(c-l)*1.18; c=np.maximum(c,.002); return np.where(c>.5,.5+.42*(1-np.exp(-(c-.5)/.42)),c)
 
 def green(r):  # the picture is from May; the flight is in the December rains, when everything that grows is greener
+    if getattr(D,'COPPER',False): return look(r) # a dry season kept as it is
     n=(r[...,3]-r[...,0])/(r[...,3]+r[...,0]+.02); k=np.clip((n-.2)/.4,0,1)[...,None]; return look(r)*(1+k*np.array([-.30,.06,-.22],'f4'))

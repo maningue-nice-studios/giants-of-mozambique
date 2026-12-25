@@ -63,7 +63,7 @@ void main() {
 ${PLACE.mountains ? `  ${PLACE.levelGLSL || 'float wl = 0.;'} s = max(s, smoothstep(.7, 2.6, vY - wl) * 14.); // steep banks: water does not climb them\n` : ''}  float shade = mountainShade(vHz) * getShadowMask(); vec3 col = vec3(0.), land = vec3(0.);
   float water = smoothstep(.6, -.6, s);
   if (water < 1.) { // ---- land ----
-    float photoed = uFine * uMix; Land G = landAt(near, aux, s, px, k0, k1, g1, g2, g3, dY, dUx, dUy, photoed); float sand = G.sand, rock = G.rock, veg = G.veg, f1 = 1. - smoothstep(1., 9., px); vec3 al = G.al * mix(vec3(1.), vec3(.82, 1.03, .68), clamp(veg * 1.2, 0., 1.) * (1. - sand) * .8), n = G.n; // the rains have come: greener than the picture
+    float photoed = uFine * uMix; Land G = landAt(near, aux, s, px, k0, k1, g1, g2, g3, dY, dUx, dUy, photoed); float sand = G.sand, rock = G.rock, veg = G.veg, f1 = 1. - smoothstep(1., 9., px); vec3 al = G.al * mix(vec3(1.), ${PLACE.copper ? 'vec3(1.03, .97, .84)' : 'vec3(.82, 1.03, .68)'}, clamp(veg * 1.2, 0., 1.) * (1. - sand) * .8), n = G.n; // the rains have come: greener than the picture
     float nl = max(dot(n, uSunDir), 0.), soft = max(dot(n, normalize(uSunDir + vec3(0., .6, 0.))), 0.);
     float trans = veg * pow(max(dot(-V, uSunDir), 0.), 3.) * .30 * f1;                          // leaves lit from behind
     vec3 lit = uSunColor * shade * (nl * .88 + soft * .10 + trans) + uSkyColor * (.55 + .45 * n.y) * G.ao;

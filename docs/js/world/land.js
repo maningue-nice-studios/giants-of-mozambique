@@ -38,7 +38,7 @@ ${PLACE.mountains ? '  { float w = normalize(vN).y; N = normalize(mix(N, normali
   float dry = smoothstep(.36, .64, m1.r * .5 + m2.r * .3 + g1.b * .1 + g1.r * .2 + (l - .1) * 1.6 + (cut - .5) * .8);     // restios and burnt slopes among green proteas; kloofs stay green
   vec3 fyn = mix(vec3(.99, 1.02, .73), vec3(1.11, .99, .78), dry) * mix(.78, 1.36, dry), al;
   vec3 aV = clamp(lv, .040, .15) * mix(fyn, fyn * hue / dot(hue, LUMA), .35);
-  vec3 aS = clamp(lb * 1.6, .27, .38) * vec3(1.09, .99, .82);
+${PLACE.copper ? '  { vec3 q = pow(hue, vec3(1.5)); aV = mix(aV, clamp(lv * 1.12, .042, .17) * q / dot(q, LUMA) * mix(.86, 1.16, dry), .82); } // dry season: the woods and the grass keep the reds of the satellite picture\n' : ''}  vec3 aS = clamp(lb * 1.6, .27, .38) * vec3(1.09, .99, .82);
   vec3 aE = clamp(lb, .10, .27) * mix(vec3(1.22, .96, .70), hue / dot(hue, LUMA), .40);
   // sandstone: grey where the lichen sits, ochre where it broke off lately, in beds
   vec2 bu = vec2((vP.x - vP.y) / 760. + org(760.).x - org(760.).y, vY / 47. + k0 * .22); bu.y += (m2.r - .5) * .35; vec4 bed = textureGrad(tGrain, bu, vec2((dPx.x - dPx.y) / 760., dY.x / 47.), vec2((dPy.x - dPy.y) / 760., dY.y / 47.));
