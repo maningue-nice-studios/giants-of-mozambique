@@ -11,7 +11,7 @@ def rect(p):
     if not q.is_valid or q.area<12: return None
     r=q.minimum_rotated_rectangle; c=list(r.exterior.coords)[:4]; return q,r,c
 def fine(a):
-    i,j=a; x0,z0=i*S1,j*S1; P=64; land,lake,dry,sd,X,Z,N=masks(x0,z0,512,2,P); v=np.arange(129)*8.; gx,gz=np.meshgrid(x0+v,z0+v); h=dem(gx,gz)
+    i,j=a; x0,z0=i*S1,j*S1; P=64; land,lake,dry,sd,X,Z,N=masks(x0,z0,512,2,P); v=np.arange(129)*8.; gx,gz=np.meshgrid(x0+v,z0+v); lv=level(gx,gz); h=dem(gx,gz)-lv
     c=((v/2)+P).astype(int); s=sd[np.ix_(c,c)]; ds=(ni.distance_transform_edt(land)*2 if (land<1).any() else np.full(land.shape,9e3))[np.ix_(c,c)]; s0=s; s=np.where(ds<400,np.where(land[np.ix_(c,c)]>0,ds,s),900.); L=land[np.ix_(c,c)]; K=lake[np.ix_(c,c)]
     from PIL import Image as I
     A=I.open(f'{OUT}/x/{x0//S0}_{z0//S0}.webp').convert('RGB') if os.path.exists(f'{OUT}/x/{x0//S0}_{z0//S0}.webp') else None
@@ -20,9 +20,10 @@ def fine(a):
     else: sand=rock=np.zeros_like(h)
     r=np.random.default_rng((i+500)*7919+j+500); rough=ni.gaussian_filter(r.normal(size=h.shape),.7)*2.2+ni.gaussian_filter(r.normal(size=h.shape),2)*5
     cliff=np.maximum(h,1.2+2.2*sm(0,30,s))*sm(-2,16,s)+rough*rock*sm(0,14,s)*sm(90,40,s)*.8; beach=np.minimum(np.maximum(h,.4),.25+s*.055); b=sand*sm(130,70,s)
-    h=np.where(L>0,np.maximum(cliff*(1-b)+beach*b,.25),0); _lh=lakeh(x0,z0,129,8.); h=np.where((K>0)&(L>0),np.where(_lh>=0,_lh,dem(gx,gz).clip(0)),h); q_=ni.maximum_filter(_lh,5); h=np.where((K<1)&(L>0)&(q_>=0)&(q_<7),np.maximum(h,q_+.15),h)
+    h=np.where(L>0,np.maximum(cliff*(1-b)+beach*b,.25),0); _lh=lakeh(x0,z0,129,8.); h=np.where((K>0)&(L>0),np.where(_lh>=0,_lh-lv,(dem(gx,gz)-lv).clip(0)),h); q_=ni.maximum_filter(_lh,5); h=np.where((K<1)&(L>0)&(q_>=0)&(q_<7),np.maximum(h,q_+.15),h)
     if BANK: # a bank at low water is flat and barely dry, with long low swells of sand
         k=ras(BKT,BANK,X,Z,N,2)[np.ix_(c,c)]>0; h=np.where(k,.22+.38*sm(0,70,s)+.12*np.sin(gx/37.+np.sin(gz/61.))*sm(10,60,s),h)
+    h=h+lv
     open(f'{OUT}/f/{i}_{j}.bin','wb').write(gzip.compress(np.diff(np.r_[0,(h*10).round().astype('i4').ravel()]).astype('i2').tobytes(),9))
     out=[]
     for n in BY.get((i,j),[]):

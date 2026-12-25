@@ -6,7 +6,8 @@ export default {
   lang: 'Língua', other: 'In English',
   flights: {
     where: 'Onde vamos voar hoje?',
-    provinces: { cabo: 'Cabo Delgado', nampula: 'Nampula', sofala: 'Sofala', inhambane: 'Inhambane', gaza: 'Gaza', maputo: 'Maputo' },
+    provinces: { cabo: 'Cabo Delgado', nampula: 'Nampula', tete: 'Tete', sofala: 'Sofala', inhambane: 'Inhambane', gaza: 'Gaza', maputo: 'Maputo' },
+    cahora: { name: 'Cahora Bassa', sub: 'Tete, a grande barragem, a garganta e a albufeira, de manhã', lead: 'Não há mar, mas há uma parede de cento e setenta metros com um lago atrás. Pela garganta, uma volta à barragem, e depois as ilhas.' },
     gorongosa: { name: 'Gorongosa', sub: 'A Casa dos Leões, o Lago Urema e a planície, de manhã cedo', lead: 'Hoje não há mar. Um lago que respira, uma planície cheia de animais e uma casa que é dos leões. Encontra-os no telhado.' },
     vilankulo: { name: 'Vilankulo', sub: 'Bazaruto e a baía, fim da manhã, maré baixa', lead: 'Água turquesa, bancos de areia branca e uma janela aberta. Algures nas ervas marinhas há dugongos. Encontra-os.' },
     tofo: { name: 'Tofo', sub: 'Inhambane, os recifes e a baía, fim da tarde', lead: 'Uma janela aberta, uma teleobjectiva e o mar do Tofo ao sol do fim da tarde. Encontra o tubarão-baleia.' },

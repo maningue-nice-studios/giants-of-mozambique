@@ -1,5 +1,6 @@
 // Water thrown about and water disturbed: blows, splashes, foam, wakes, slicks. And wet(): the material patch for anything that swims.
 import * as THREE from 'three';
+import { PLACE } from '../place.js';
 import { U, quality } from '../shared.js';
 import { FOG_GLSL } from '../render/fog.js';
 import { grainTile } from './sea.js';
@@ -45,7 +46,7 @@ export function createFx({ scene }) {
     #include <fog_pars_vertex>
     void main(){ float a = uTime - aP.w, L = aV.w, u = a / max(L, .01); if (u < 0. || u > 1. || aK.z <= 0.) { gl_Position = vec4(2., 2., 2., 1.); return; }
       float dr = mix(1.1, .25, step(6., aK.w)); vec3 p = aP.xyz + aV.xyz * (1. - exp(-dr * a)) / dr; p.y -= .5 * aK.w * a * a * mix(.35, 1., step(6., aK.w)); p.xz += uWind.xy * uWind.z * 7. * (a - (1. - exp(-a * .8)) / .8) * step(aK.w, 5.99) * .6; 
-      float sz = mix(aK.x, aK.y, sqrt(u)) * mix(1.25, 1.7, step(6., aK.w)); vQ = position.xy * 2.; vS = fract(aP.w * 7.31 + aP.x * 1.7); vA = aK.z * smoothstep(0., .06, u) * pow(1. - u, 1.3) * smoothstep(-.6, .1, p.y);
+      float sz = mix(aK.x, aK.y, sqrt(u)) * mix(1.25, 1.7, step(6., aK.w)); vQ = position.xy * 2.; vS = fract(aP.w * 7.31 + aP.x * 1.7); vA = aK.z * smoothstep(0., .06, u) * pow(1. - u, 1.3) * smoothstep(-.6, .1, p.y${PLACE.low ? ` + step(aP.y, -3.) * ${(-PLACE.low).toFixed(1)}` : ''});
       vec4 mvPosition = viewMatrix * vec4(p, 1.); float r = vS * 6.283 + a * .4; vG = step(6., aK.w); vec2 ax = vec2(cos(r), sin(r)); float st = 1.;
       if (vG > .5) { vec3 v = aV.xyz * exp(-dr * a); v.y -= aK.w * a; vec2 w = (viewMatrix * vec4(v, 0.)).xy; float l = length(w); if (l > .3) { ax = w / l; st = 1. + min(l * .07 / max(sz, .05), 1.6); } }
       vA *= mix(.85, .8, vG) / sqrt(st); mvPosition.xy += mat2(ax, vec2(-ax.y, ax.x)) * (position.xy * vec2(st, 1.)) * sz; gl_Position = projectionMatrix * mvPosition;

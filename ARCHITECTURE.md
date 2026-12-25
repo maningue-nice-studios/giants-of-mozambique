@@ -27,6 +27,8 @@ A web page that draws the real coast of Mozambique in 3D, flies you along it, an
 
 `i18n.js` puts these words on top of the shared ones in `js/text/`. What the pilot says travels as a pair, `{ en, pt }`, so that a caption can be turned over with one tap. `store.js` keeps a notebook for each flight. To add a flight: a file in `tools/pipeline/places/`, run the pipeline with `PLACE=<name>`, make the folder above, and add the name to `FLIGHTS` in `which.js`, with three lines for the title page under `flights` in `js/text/`.
 
+Inland flights have a few options of their own. In the pipeline: `LAKE` and `DATUM` (a lake that plays the part of the sea, and its height), `level(x, z)` (a second water that stands lower, such as the river below a dam), `SIGMA` (tighter circles) and `CLEAR_BY` (how close to the ground she may fly between mountains). In `place.js`: `savanna`, `mountains` (steep ground is bare rock, and the skyline hides the sun), `level` with `levelGLSL` (the same second water, for the game), and `trees` (how many stand in the open, and their tones). See Gorongosa and Cahora Bassa.
+
 ## The parts
 
 | Part | Files in `docs/js` | What it does |

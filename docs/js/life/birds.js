@@ -118,6 +118,11 @@ SPECIES.yellow_billed_stork = scaled(SPECIES.greater_flamingo, 1.04, { legs: { c
   tail: { col: () => [.03, .03, .035] },
   paint(a, p, h, m) { if (a < .098) return mix3(srgb('#e9b83c'), srgb('#d99a2a'), smooth(.06, 0, a)); if (a < .135) return mix3(srgb('#c23f2a'), srgb('#d8604a'), m); return mix3([.95, .925, .90], srgb('#f0cfc6'), smooth(.72, .95, a) * smooth(.1, .7, h) * .5); } });
 SPECIES.yellow_billed_stork.body.forEach(q => { if (q[0] < .14) { q[4] *= .12; if (q[0] < .1) { q[0] = q[0] * 1.0; q[1] *= .9; q[2] *= .8; q[3] *= .85; } } }); // the bill straight, not bent like a flamingo's
+// African fish eagle: white head, breast and tail, chestnut belly, broad black wings with fingers, a short tail and a hooked black bill with yellow behind it
+SPECIES.fish_eagle = scaled(SPECIES.kelp_gull, 1.62, { tail: { len: .115, mid: .02, spread: .62, w: .05, col: () => [.95, .94, .91] }, legs: { col: '#d9b13a' }, eye: { iris: '#5a3a1c', ring: '#d8a52c', rw: 1.3 }, more: { hz: 2.1, seed: 37, glow: .04,
+  wingCol(f, c) { const rust = smooth(.45, .05, f) * smooth(.75, .95, c); return [mix3([.040, .034, .032], [.27, .115, .05], rust), mix3([.055, .045, .042], [.30, .125, .055], smooth(.35, .75, c) * smooth(.75, .5, f))]; }, flightCol: () => [[.036, .031, .030], [.075, .066, .062]] },
+  paint(a, p, h, m) { if (a < .040) return mix3([.05, .05, .055], [.10, .10, .11], h * .5); if (a < .056) return srgb('#d9a93a'); const white = [.955, .945, .92], rust = mix3([.33, .135, .058], [.24, .095, .045], m), back = smooth(.1, .3, h) * smooth(.215, .245, a), belly = smooth(.235, .275, a + .02 * (m - .5)); return mix3(mix3(white, rust, belly), [.055, .046, .044], back); } });
+{ const S = SPECIES.fish_eagle; S.wing.te = S.wing.te.map(q => [q[0], q[1] * 1.62]); S.wing.finger = 1; S.wing.sharp = .4; S.body.forEach(q => { if (q[0] < .055 * 1.62) { q[1] *= 1.25; q[2] *= 1.35; q[3] *= 1.7; } }); }
 for (const k of ['cape_gannet', 'kelp_gull', 'african_oystercatcher', 'great_white_pelican']) delete SPECIES[k];
 
 
@@ -471,13 +476,14 @@ export async function create(ctx) {
   const TRAVEL = { // v m/s, spacing behind and beside the next bird, share of birds on the long arm, flap: strength; glide: how much they coast
     common_tern: { v: 16, back: 2.4, lat: 1.0, long: .8, amp: .55, coast: .5, cry: 'gull' },
     lesser_crested_tern: { v: 17, back: 2.7, lat: 1.1, long: .8, amp: .5, coast: .52, cry: 'gull' }, greater_crested_tern: { v: 17, back: 3.1, lat: 1.3, long: .8, amp: .5, coast: .52, cry: 'gull' }, pink_backed_pelican: { v: 15, back: 2.6, lat: 1.9, long: .5, amp: .42, cry: 'pelican' },
+    fish_eagle: { v: 13.5, back: 9, lat: 6, long: .6, amp: .4, coast: .66 },
     yellow_billed_stork: { v: 14, back: 3.0, lat: 2.0, long: .6, amp: .34, coast: .42 },
     greater_flamingo: { v: 16.5, back: 1.75, lat: 1.0, long: .7, amp: .42, coast: .8, cry: 'flamingo' } };
   const HN = 128, lane = { x: 0, y: 0, z: 0, h: 0 }, hs = [0, 0, 0, 0, 0];
   function passing(id, [km, off, below, n]) {
     const S = SPECIES[id], T = TRAVEL[id], s0 = km * 1000, home = s0 > flight.TURN, lo = home ? flight.TURN + 200 : 200, hi = home ? flight.LEN - 200 : flight.TURN - 200, p = V();
     const onLane = s => { s = clamp(s, lo, hi); const h = flight.headingAt(s, 150); flight.path(s, p); lane.x = p.x + Math.cos(h) * off; lane.z = p.z - Math.sin(h) * off; lane.y = p.y - below; lane.h = h + PI; return lane; }; onLane(s0); const c = { ...lane };
-    const it = flock(id, c.x, c.z, { y: c.y, n: Math.max(3, Math.round(n * (.5 + .5 * Qn))), reach: 2600, shade: 4, seen: -99, fs: 0, clock: r() * 20,
+    const it = flock(id, c.x, c.z, { y: c.y, n: Math.max(Math.min(n, 3), Math.round(n * (.5 + .5 * Qn))), reach: 2600, shade: 4, seen: -99, fs: 0, clock: r() * 20,
       start() { let a = 0, b = 0; for (let i = 0; i < it.n; i++) { const arm = !i ? 0 : r() < T.long ? 1 : -1, k = arm > 0 ? ++a : arm < 0 ? ++b : 0; it.birds.push(bird({ id: r(), k, back: k * T.back * (.88 + .16 * r()) + (r() - .5) * T.back * .7, lat: arm * k * T.lat + (r() - .5) * T.lat * .8, jy: (r() - .5) * 1.5, ph: r() * 9, rate: .90 + .2 * r(), sc: .92 + .14 * r() })); }
         it.H = Array.from({ length: 5 }, () => new Float64Array(HN)); },
       put() { it.x = c.x; it.z = c.z; it.ly = c.y; it.lh = c.h; it.om = 0; it.u = s0; it.v = T.v; it.head = 0; it.run1 = 0; const [X, Y, Z, H, O] = it.H; for (let i = 0; i < HN; i++) { const d = (HN - i) % HN; X[i] = c.x - Math.sin(c.h) * d; Z[i] = c.z - Math.cos(c.h) * d; Y[i] = c.y; H[i] = c.h; O[i] = 0; } },

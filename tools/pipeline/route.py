@@ -18,12 +18,15 @@ run=np.arange(100,roll+(100 if hasattr(D,'LANDING') else 0),100); P=np.vstack([P
 t=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]; tt=np.arange(0,t[-1],100.); p=CubicSpline(t,P)(tt); p0=p.copy(); kk=np.interp(tt,t,k); oo=np.interp(tt,t,off); M={m:t[n0+i]/100 for m,i in marks.items()}
 idx=np.arange(len(p)).astype(float); fix=(tt<2200)|(tt>t[-1]-1400-roll)
 for it in range(260):
-    e=np.clip(oo-S(p),-120,120); G=np.stack([S(p,gx),S(p,gz)],1); G/=np.linalg.norm(G,axis=1)[:,None]+1e-6; q=p+G*(e*kk*.22)[:,None]; H0=np.stack([np.interp(idx,np.arange(len(p0)),p0[:,j]) for j in(0,1)],1); q=q+(H0-q)*(.35*(1-kk)+.04)[:,None]; q=ni.gaussian_filter1d(q,2. if it<220 else 3.,axis=0,mode='nearest'); q[fix]=p[fix]; p=q
+    e=np.clip(oo-S(p),-120,120); G=np.stack([S(p,gx),S(p,gz)],1); G/=np.linalg.norm(G,axis=1)[:,None]+1e-6; q=p+G*(e*kk*.22)[:,None]; H0=np.stack([np.interp(idx,np.arange(len(p0)),p0[:,j]) for j in(0,1)],1); q=q+(H0-q)*(.35*(1-kk)+.04)[:,None]; q=ni.gaussian_filter1d(q,2. if it<220 else getattr(D,'SIGMA',3.),axis=0,mode='nearest'); q[fix]=p[fix]; p=q
     l=np.r_[0,np.cumsum(np.hypot(*np.diff(p,axis=0).T))]; n=np.linspace(0,l[-1],int(round(l[-1]/100))+1); f=lambda a:np.interp(n,l,a); fx=f(fix.astype(float))>.99; kk,oo,idx=f(kk),f(oo),f(idx); p=np.stack([f(p[:,0]),f(p[:,1])],1); fix=fx
 L=p; h=np.unwrap(np.arctan2(*np.diff(L,axis=0).T)); c=np.abs(ni.gaussian_filter1d(np.diff(h),2))/100; print(len(L)/10,'km, min radius',1/c.max(),'at',c.argmax()/10)
 iA,iB=[int(np.abs(idx-M[m]).argmin()) for m in('turn0','turn1')]
-G0=np.maximum(dem(L[:,0],L[:,1]),0); K=np.arange(len(L)); hi=np.max([dem(L[:,0]+math.cos(q)*r_,L[:,1]+math.sin(q)*r_) for q in np.linspace(0,6.283,13)[:-1] for r_ in(120,260)],axis=0)
-base=150+25*np.sin(K/47.)+15*np.sin(K/19.+1); alt=np.maximum(base,hi+85); alt=ni.gaussian_filter1d(ni.maximum_filter1d(alt,9),12)
+G0=np.maximum(dem(L[:,0],L[:,1]),0); K=np.arange(len(L)); cl,near_,wide_,soft_=getattr(D,'CLEAR_BY',(85,(120,260),9,12)) # how far above the ground, how far to either side that counts, and how smoothly she climbs
+hi=np.max([dem(L[:,0]+math.cos(q)*r_,L[:,1]+math.sin(q)*r_) for q in np.linspace(0,6.283,13)[:-1] for r_ in near_],axis=0)
+base=150+25*np.sin(K/47.)+15*np.sin(K/19.+1); alt=np.maximum(base,hi+cl); alt=ni.gaussian_filter1d(ni.maximum_filter1d(alt,wide_),soft_)
+if hasattr(D,'CLEAR_BY'):
+    for _ in range(12): alt=alt+ni.gaussian_filter1d(ni.maximum_filter1d(np.maximum(G0+cl+8-alt,0),7),3) # close to the ground, but never into a ridge
 g0,g1=np.median(G0[:12]),getattr(D,'LANDING_Y',np.median(G0[-roll//100-1:])); # the heights of the two fields; LANDING_Y where the 8 m ground of the game stands higher than the 32 m one here
 N=len(L); u=N-1-K
 if hasattr(D,'SLOPE'): g0=g1=np.interp((L-A)@d,*np.array(D.SLOPE,float).T)+.5 # a strip that is not level: (metres from its near end, height), as the game has them; the same strip both ways

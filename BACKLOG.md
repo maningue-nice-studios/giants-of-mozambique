@@ -6,6 +6,13 @@ Ideas for later. None of this is in the game yet.
 
 What each needs: a file in `tools/pipeline/places/`, its satellite pictures, a list of animals with sources in `research/`, its landmarks, and its words in both languages. How the parts fit: ARCHITECTURE.md, "One game, several flights".
 
+## Cahora Bassa, still to come
+
+- Somebody who works at the dam or lives in Songo to say how the gates and the crane look, how often gates stand open, and what the converter station looks like from the air.
+- The stretch of cliff beside the wall and the powerhouse, which lies inside the rock.
+- The rafts at night, with their lamps: a flight after sunset would show the lake at its best.
+- More trees on the plateau.
+
 ## Ibo and the Quirimbas, still to come
 
 - Somebody from Ibo to say how many points the star of São João Baptista has, where its gate is, and how the front of the church looks.

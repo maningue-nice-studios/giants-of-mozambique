@@ -227,7 +227,7 @@ export async function create(ctx) {
   }
   function house(K, t, h, X, Z, town, gr) {
     const { P } = h, sd = hash2(X + (h.cx * 10 | 0), Z + (h.cz * 10 | 0)), r = k => hash2((sd * 1e6 | 0) + k * 131, 7), seed = sd * 255 | 0, A = Math.abs(area2(P)) / 2; K.part = 0;
-    let lo = 1e9, hi = -1e9; for (const p of P) { const y = terrain.heightAt(X + p[0], Z + p[1]); lo = Math.min(lo, y); hi = Math.max(hi, y); } const drop = hi - lo, floor = Math.min(lo + drop * .46 + .2, lo + 2.6); h.y = floor; if (lo < .7 || drop > 7) return floor; // the outline hangs over the sea or a cliff: leave it to the photograph
+    let lo = 1e9, hi = -1e9; for (const p of P) { const y = terrain.heightAt(X + p[0], Z + p[1]); lo = Math.min(lo, y); hi = Math.max(hi, y); } const drop = hi - lo, floor = Math.min(lo + drop * .46 + .2, lo + 2.6); h.y = floor; if (lo - (PLACE.level?.(X + h.cx, Z + h.cz) || 0) < .7 || drop > 7) return floor; // the outline hangs over the sea or a cliff: leave it to the photograph
     // the frame: along the longest side
     const type = A > 2500 && (t.dens[clamp(h.cz / 32 | 0, 0, 31) * 32 + clamp(h.cx / 32 | 0, 0, 31)] < 60 || h.type === 0) ? 1 : h.type; // sheds
     let bi = 0, bl = 0; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l > bl) { bl = l; bi = i; } } let ax = (P[(bi + 1) % P.length][0] - P[bi][0]) / (bl || 1), az = (P[(bi + 1) % P.length][1] - P[bi][1]) / (bl || 1); const bx = -az, bz = ax;

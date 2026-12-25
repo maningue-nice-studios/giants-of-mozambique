@@ -1,6 +1,6 @@
 # Satellite level: one 4096 m cell -> colour, aux, heights
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from s2lib import *
-from demlib import dem
+from demlib import dem,level
 from scipy import ndimage as ni
 import rasterio.features as rf, gzip, json
 from rasterio.transform import Affine
@@ -11,7 +11,9 @@ from multiprocessing import Pool
 G=129
 LAND=pickle.load(open('out/land.pkl','rb')); osm=pickle.load(open('out/osm.pkl','rb')); LT=STRtree(LAND)
 def polys(L): return [Polygon(r[0]).buffer(0) for r in L if len(r[0])>3]
-WAT=[Polygon(r,[h for h in hs if len(h)>3]).buffer(0) for k,n,rs,hs in osm['water'] if not k.startswith('wetland') for r in rs if len(r)>3]; WAT=[p for p in WAT if p.area>9000]; WT=STRtree(WAT)
+WAT=[Polygon(r,[h for h in hs if len(h)>3]).buffer(0) for k,n,rs,hs in osm['water'] if not k.startswith('wetland') for r in rs if len(r)>3]; WAT=[p for p in WAT if p.area>9000]; 
+if hasattr(D,'level'): _s=box(X0-9,Z0-9,X1+9,Z1+9).difference(__import__('shapely').unary_union(LAND)); WAT=[p for p in WAT if p.intersection(_s).area<.2*p.area] # the lake and the river below the dam are the sea of this flight
+WT=STRtree(WAT)
 URB=[Polygon(r).buffer(0) for k,n,rs,hs in osm['land'] if k in('residential','commercial','industrial','retail') for r in rs if len(r)>3]; UT=STRtree(URB)
 BEA=[Polygon(r).buffer(0) for k,n,rs,hs in osm['land'] if k in('beach','sand','dune') for r in rs if len(r)>3]; BT=STRtree(BEA)
 def ras(tree,geo,x0,z0,n,res,touch=False):
@@ -63,14 +65,14 @@ def cell(a):
     k=f'{i}_{j}'; I=Image.fromarray(img); s=512 if near else 256
     if s<512: I=I.resize((s,s),Image.LANCZOS)
     I.save(f'{OUT}/c/{k}.webp',quality=80,method=6); A=Image.fromarray(aux); A=A if near else A.resize((256,256),Image.BILINEAR); A.save(f'{OUT}/x/{k}.webp',lossless=True,method=6,quality=90)
-    v=np.arange(G)*32.; gx,gz=np.meshgrid(x0+v,z0+v); h=dem(gx,gz); c4=((v/4)+P).astype(int); s4=sd4[np.ix_(np.minimum(c4,N-1),np.minimum(c4,N-1))]; Lnd=land[np.ix_(np.minimum(c4,N-1),np.minimum(c4,N-1))]
-    h=np.where(Lnd>0,np.maximum(h,.4),0.); _ds=ni.distance_transform_edt(land)*4 if (land<1).any() else np.full(land.shape,9e3); _lh=lakeh(x0,z0,G,32.); h=np.where(_lh>=0,_lh,h); h=np.where((s4<0)&(Lnd>0),h,np.where(Lnd>0,h*sm(0,30,_ds[np.ix_(np.minimum(c4,N-1),np.minimum(c4,N-1))]+8),0))
+    v=np.arange(G)*32.; gx,gz=np.meshgrid(x0+v,z0+v); lv=level(gx,gz); h=dem(gx,gz)-lv; c4=((v/4)+P).astype(int); s4=sd4[np.ix_(np.minimum(c4,N-1),np.minimum(c4,N-1))]; Lnd=land[np.ix_(np.minimum(c4,N-1),np.minimum(c4,N-1))]
+    h=np.where(Lnd>0,np.maximum(h,.4),0.); _ds=ni.distance_transform_edt(land)*4 if (land<1).any() else np.full(land.shape,9e3); _lh=lakeh(x0,z0,G,32.); h=np.where(_lh>=0,_lh-lv,h); h=np.where((s4<0)&(Lnd>0),h,np.where(Lnd>0,h*sm(0,30,_ds[np.ix_(np.minimum(c4,N-1),np.minimum(c4,N-1))]+8),0))+lv
     u,vv=(gx-FX)/64-.5,(gz-FZ)/64-.5; hz=[np.clip(ni.map_coordinates(HZ[q],[vv,u],order=1,mode='nearest')*255,0,255).round().astype('u1') for q in range(3)]
     s8=np.clip(128+s4/8,0,255).round().astype('u1'); d16=np.diff(np.r_[0,(h*10).round().astype('i4').ravel()]).astype('i2').tobytes(); d8=lambda a:np.diff(np.r_[0,a.astype('i4').ravel()]).astype('u1').tobytes()
     open(f'{OUT}/h/{k}.bin','wb').write(gzip.compress(d16+b''.join(d8(q) for q in hz)+d8(s8),9)); return k
 HZ=np.load('out/hz64.npy',mmap_mode='r') if os.path.exists('out/hz64.npy') else None
 def horizon():
-    W,H=FW//64,FH//64; gx,gz=np.meshgrid(FX+(np.arange(W)+.5)*64,FZ+(np.arange(H)+.5)*64); h=np.maximum(dem(gx,gz),0).astype('f4'); np.save('out/h64.npy',h); return h
+    W,H=FW//64,FH//64; gx,gz=np.meshgrid(FX+(np.arange(W)+.5)*64,FZ+(np.arange(H)+.5)*64); h=dem(gx,gz); h=(h if hasattr(D,'level') else np.maximum(h,0)).astype('f4'); np.save('out/h64.npy',h); return h
 def hzaz(az):
     h=np.load('out/h64.npy'); a=math.radians(az); dx,dz=math.sin(a),-math.cos(a); o=np.zeros_like(h); d=90.
     while d<26000:
