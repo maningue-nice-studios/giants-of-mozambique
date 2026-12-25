@@ -1,0 +1,135 @@
+{
+ "about": "What the flight over Gurúè and Monte Namuli says, and where it comes from. Read again by a Mozambican eye before you trust it. Where the pickers, the potato fields, the cattle, the birds and the football match are this morning is invented.",
+ "animals": [
+  {
+   "id": "white_necked_raven",
+   "latin": "Corvus albicollis",
+   "facts": "Common on the massif; up to twelve together ate fruit on Muretha",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2018/12/survey-of-birds-on-namuli-mountain-2007.pdf"
+   ]
+  },
+  {
+   "id": "augur_buzzard",
+   "latin": "Buteo augur",
+   "facts": "A pair over Muretha",
+   "sources": [
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2018/12/survey-of-birds-on-namuli-mountain-2007.pdf"
+   ]
+  },
+  {
+   "id": "cattle",
+   "latin": "Bos taurus",
+   "facts": "Graze on the northern and western grasslands of the massif",
+   "sources": [
+    "https://biodiversityfoundation.org/wp-content/uploads/Kew-Namuli-report_2009.pdf"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "id": "namuli, round",
+   "facts": "2,419 m, the second highest mountain of the country after Binga. Sacred to the Lomwe: the first people came out of it. Whoever climbs asks permission in Mugunha, where the chief is a woman, and brings flour for the ancestors. Shape: height model",
+   "sources": [
+    "https://biodiversityfoundation.org/wp-content/uploads/Kew-Namuli-report_2009.pdf",
+    "https://en.wikipedia.org/wiki/Mount_Namuli",
+    "https://summitpost.org/mount-namuli/329470",
+    "Copernicus DEM GLO-30"
+   ]
+  },
+  {
+   "id": "falls",
+   "facts": "The Cascata de Namuli, on the Licungo at about 1,030 m, comes about 100 m down a sloping face of rock. The exact form of the rock and of the threads of water is a guess",
+   "sources": [
+    "https://biodiversityfoundation.org/wp-content/uploads/Kew-Namuli-report_2009.pdf",
+    "OpenStreetMap via Overture Maps"
+   ]
+  },
+  {
+   "id": "plateau",
+   "facts": "Muretha, a high grassland at about 1,850 m on peat. The Namuli apalis lives only on this massif and its neighbours",
+   "sources": [
+    "https://biodiversityfoundation.org/wp-content/uploads/Kew-Namuli-report_2009.pdf",
+    "https://biblioteca.biofund.org.mz/wp-content/uploads/2018/12/survey-of-birds-on-namuli-mountain-2007.pdf"
+   ]
+  },
+  {
+   "id": "malema",
+   "facts": "Cassava, maize and sweet potatoes on the floor of the valley",
+   "sources": [
+    "https://biodiversityfoundation.org/wp-content/uploads/Kew-Namuli-report_2009.pdf"
+   ]
+  },
+  {
+   "id": "tea, estate",
+   "facts": "Tea since the 1930s, today by far the largest part of the town's economy. Picked from November to June. In 1950 the country exported more tea than any other in Africa. The outline of every field comes from the map; which one is picked today is invented. Real bushes are waist high; the lanes between the rows are drawn wider than they are",
+   "sources": [
+    "https://sites.google.com/site/pensaogurue/about-me/gurue-factsheets",
+    "https://en.wikipedia.org/wiki/Gur%C3%BA%C3%A8",
+    "https://www.worldteanews.com/supply-chain/african-tea-part-3-mozambique-africas-unsung-tea-oasis",
+    "https://teajourney.pub/magnificant-mozambique/",
+    "OpenStreetMap via Overture Maps"
+   ]
+  },
+  {
+   "id": "factory",
+   "facts": "Several factories dry tea round the town. That this yard is one of them, and how its halls and its chimney look, is a guess; the yard is on the map",
+   "sources": [
+    "https://www.worldteanews.com/supply-chain/african-tea-part-3-mozambique-africas-unsung-tea-oasis",
+    "OpenStreetMap via Overture Maps"
+   ]
+  },
+  {
+   "id": "house",
+   "facts": "The Casa dos Noivos, a lonely ruin high above the tea where couples had their wedding pictures taken. On which hill exactly, and how it looks, is a guess",
+   "sources": [
+    "https://www.lonelyplanet.com/mozambique/gurue/attractions/casa-dos-novios/a/poi-sig/1550649/1327978"
+   ]
+  },
+  {
+   "id": "orchard",
+   "facts": "Macadamia at Murrimo, outlines from the map. How far apart the trees stand is a guess",
+   "sources": [
+    "OpenStreetMap via Overture Maps"
+   ]
+  },
+  {
+   "id": "town, airfield",
+   "facts": "Vila Junqueiro from 1959 to 1975. Houses, streets and the grass strip: map",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gur%C3%BA%C3%A8",
+    "https://sites.google.com/site/pensaogurue/about-me/gurue-factsheets",
+    "OpenStreetMap via Overture Maps"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "pickers",
+   "facts": "Two leaves and a bud, into a basket on the back. How many work together and how the lorry looks is invented",
+   "sources": [
+    "https://www.worldteanews.com/supply-chain/african-tea-part-3-mozambique-africas-unsung-tea-oasis",
+    "https://teajourney.pub/magnificant-mozambique/"
+   ]
+  },
+  {
+   "id": "potatoes",
+   "facts": "Potatoes and tomatoes are grown for the market on the high slopes, and the forest is cleared for them",
+   "sources": [
+    "https://biodiversityfoundation.org/wp-content/uploads/Kew-Namuli-report_2009.pdf"
+   ]
+  },
+  {
+   "id": "football",
+   "facts": "The pitch is on the map, the match is invented",
+   "sources": [
+    "OpenStreetMap via Overture Maps"
+   ]
+  }
+ ],
+ "pictures": "Copernicus Sentinel-2A, 1 May 2026, tiles 37LBC and 37LBD; where a cloud stood, 20 July 2026. Heights: Copernicus DEM GLO-30",
+ "left_out": [
+  "The war of 1977 to 1992 and the abandoned estates: one line on the pilot's side",
+  "The Namuli apalis: too small to be photographed from an aeroplane, she only speaks of it"
+ ]
+}

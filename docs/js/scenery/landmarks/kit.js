@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { U, quality, NOISE_GLSL, rng } from '../../shared.js';
 import { skins } from './skins.js';
-export const K = { paint: 0, stone: 1, concrete: 2, thatch: 3, sheet: 4, wood: 5, glass: 6, rust: 7, rock: 8, asphalt: 9, leaf: 10, gloss: 11, ground: 12, lamp: 13, card: 14, net: 15, scrub: 17, tile: 18, tar: 19, dirt: 20, turf: 21, wall: 22 }; // tar, dirt, turf: laid on the ground with soft edges, their parameter is how much of it covers the ground (0..1); wall: plaster whose v counts from the ground, parameter = age
+export const K = { paint: 0, stone: 1, concrete: 2, thatch: 3, sheet: 4, wood: 5, glass: 6, rust: 7, rock: 8, asphalt: 9, leaf: 10, gloss: 11, ground: 12, lamp: 13, card: 14, net: 15, scrub: 17, tile: 18, tar: 19, dirt: 20, turf: 21, wall: 22, tea: 23 }; // tar, dirt, turf: laid on the ground with soft edges, their parameter is how much of it covers the ground (0..1); wall: plaster whose v counts from the ground, parameter = age; tea: clipped bushes in rows along v, seen from above
 const cache = new Map(); export const col = h => { let c = cache.get(h); if (!c) { const k = new THREE.Color(h); cache.set(h, c = [k.r, k.g, k.b]); } return c; };
 const m4 = new THREE.Matrix4(), v = new THREE.Vector3(), e3 = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1), q4 = new THREE.Quaternion();
 const cross = (a, b, c) => { const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], wx = c[0] - a[0], wy = c[1] - a[1], wz = c[2] - a[2]; const x = uy * wz - uz * wy, y = uz * wx - ux * wz, z = ux * wy - uy * wx, l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
@@ -109,6 +109,11 @@ function patch(mat) {
         if (kK == 19) { float cr = smoothstep(.016, .0, abs(vn3(vQ * .37 + 3.) + .12 * mid - .5)) * step(.62, vn3(vQ * .19 + 9.)), pt = smoothstep(.70, .74, vn3(vQ * .23 + 31.)); A *= 1. + .30 * big + .14 * mid + .25 * fin; A *= 1. - .28 * cr * f1; A *= mix(1., .72, pt); A = mix(A, vec3(.30, .255, .185), .55 * smoothstep(.95, .55, kP + mid * .3)); kH = fin * .006; }
         else if (kK == 20) { A *= 1. + .42 * big + .3 * mid + .3 * fin; A *= 1. - .16 * smoothstep(.62, .75, vn3(vQ * 5.1)); kH = fin * .012 + mid * .02; }
         else { float dry = vn3(vQ * .13 + 5.), mow = 0.; A = mix(A, vec3(.215, .175, .095), clamp((dry - .35) * 2.2 + mid * .8, 0., 1.)); float cl = vn3(vQ * 1.3 + 7.) * .6 + vn3(vQ * 4.7) * .4, sp = f1 * smoothstep(.62, .75, vn3(vQ * vec3(8., 3., 8.))); A = mix(A, vec3(.30, .245, .15), .55 * smoothstep(.48, .68, cl)); A *= (.72 + .56 * cl) * (1. + .3 * big + .35 * fin); A = mix(A, vec3(.35, .30, .20), sp * .5); kH = fin * .03 + cl * .05 * f1; } }
+      else if (kK == 23) { // tea: a flat green table, cut by the lanes between the rows, light where the young leaves have not been plucked yet
+        float w = 1.3, wob = (vn3(vec3(vT.y * .6, floor(vT.x / w), 2.)) - .5) * .16, r = abs(fract((vT.x + wob) / w) - .5), pw = fwidth(vT.x) / w, lane = smoothstep(.385 - pw * .5, .46 + pw * .5, r) * clamp(1.2 - pw * 1.1, .12, 1.), bush = vn3(vec3(vT.x / w * 1.7, vT.y * 1.1, 5.)) - .5;
+        float young = smoothstep(.42, .60, vn3(vec3(vT * .021, kP * 30.)) * .7 + vn3(vec3(floor(vT.x / 9.) * 1.7, vT.y * .03, kP * 9.)) * .3), walk = 1. - smoothstep(.5, .9 + px, abs(fract(vT.y / 46.) - .5) * 46.);
+        A = mix(A, A * vec3(1.45, 1.25, .85), young * .8); A *= 1. + .30 * big + .34 * mid + .5 * bush * f1 + .55 * fin; A = mix(A, vec3(.42, .50, .13), f2 * smoothstep(.60, .74, vn3(vQ * vec3(13., 5., 13.))) * (.25 + .5 * young));
+        A = mix(A, vec3(.040, .036, .018), max(lane * .86, walk * .6)); kH = (1. - smoothstep(.2, .5, r)) * .16 * f1 + bush * .06 * f1 + fin * .02; kR = .82; }
       else if (kK == 15) { vec2 q = abs(fract(vT * vec2(.8, 7.)) - .5); A *= 1. + .3 * big + .4 * (step(.4, q.x) - .2) * f1; kR = .95; kH = big * .1; }
       diffuseColor = vec4(max(A, vec3(.002)), kA);`)
       .replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace('getDirectionalLightInfo( directionalLight, directLight );', `getDirectionalLightInfo( directionalLight, directLight );

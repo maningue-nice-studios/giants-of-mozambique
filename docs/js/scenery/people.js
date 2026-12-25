@@ -47,11 +47,11 @@ export async function create(ctx) {
   const some = n => Math.round(n * [.6, .85, 1][LV]);
 
   // ---------- a stretch of beach ----------
-  // u metres along the water, s metres from the waterline (+ inland), measured on the same map that draws the surf
+  // u metres along the water, s metres from the waterline (+ inland), measured on the same map that draws the surf. With `inland: true` there is no water near: s is then simply metres across
   function beach(id, title, at, along, inland, setup, o = {}) {
     const l0 = Math.hypot(...along), ax = along[0] / l0, az = along[1] / l0, l1 = Math.hypot(...inland), nx = inland[0] / l1, nz = inland[1] / l1, group = new THREE.Group(); group.position.set(at.x, 0, at.z); scene.add(group);
     const S = { hear: sound, id, at, actors: [], jobs: [], stat: null, built: false, star: null, group, yawSea: atan2(-nx, -nz), yawAlong: atan2(ax, az), r: rng(at.x | 0),
-      P(u, s) { let x = at.x + ax * u, z = at.z + az * u; for (let i = 0; i < 9; i++) { const d = clamp((s - terrain.shoreAt(x, z)) * .8, -25, 25); x += nx * d; z += nz * d; } return [x, z]; },
+      P(u, s) { let x = at.x + ax * u, z = at.z + az * u; if (o.inland) return [x + nx * s, z + nz * s]; for (let i = 0; i < 9; i++) { const d = clamp((s - terrain.shoreAt(x, z)) * .8, -25, 25); x += nx * d; z += nz * d; } return [x, z]; },
       B: null, strips: [],
       loc(u, s) { const [x, z] = S.P(u, s); return [x - at.x, ground(x, z), z - at.z]; },
       put(u, s, kind, clip, a = {}) { if (clip === 'idle' && !a.exact) clip = any(S.r, STANDS); const [x, z] = S.P(u, s), h = kind.dogs ? kind.model : people, A = new Actor(h, a.look || look(S.r, kind, a), clip, { ph: S.r() * 7, ...a }); A.x = x + (a.dx || 0); A.z = z + (a.dz || 0); A.y = ground(A.x, A.z) + (a.dy || 0); A.yaw = (a.yaw ?? S.r() * TAU) + (a.sea ? S.yawSea : 0); A.gy = a.dy || 0; S.actors.push(A); return A; },
@@ -94,7 +94,7 @@ export async function create(ctx) {
   const kidsAt = (S, u, n = 3) => { for (let i = 0; i < n; i++) { const du = i * 2.6 + S.r() * 2, f = .55 + S.r() * .2, a = S.P(u + du, 4), b = S.P(u + du + 1.5, 15), g = i & 1 ? 'boy' : 'girl', A = S.roam(g, t => { const k = .5 - .5 * cos(t * f), e = k * k * (3 - 2 * k), w = sin(t * f * .37) * 2.5; return [lerp(a[0], b[0], e) + w * sin(S.yawAlong), lerp(a[1], b[1], e) + w * cos(S.yawAlong)]; }, { rest: 'cheer', ph: i * .3 }); S.star ??= A; } S.kids = true; };
   const swimmers = (S, line, n) => { const caps = ['#d8743a', '#b84a68', '#b9cf4a', '#dedacd', '#4a7a9c']; for (let i = 0; i < n; i++) { const L = look(S.r, S.r() < .5 ? 'man' : 'woman'); L.fit[3] = WEAR.cap; L.col2 = [0, rgb(caps[(i * 2) % 5]), .9, .02]; const A = S.walk(line, 'man', 'swim', .95 + S.r() * .15, { look: L, nomark: true, from: .1 + i * .035, dir: 1, off: (i % 3) * 1.8 - 1.8 }), st = A.step; A.step = (dt, t) => { st(dt); A.y = swell(A.x, A.z, t) * .5 - .02; }; } };
   // hikers and children notice the aeroplane
-  const waver = (A, clip = 'wave2', range = 750) => { const st = A.step, base = A.clip; let on = false, y0 = A.yaw; A.step = (dt, t, env) => { const dx = flight.pos.x - A.x, dz = flight.pos.z - A.z, d = Math.hypot(dx, dz, flight.pos.y), w = on ? d < range * 1.15 : d < range; if (w !== on) { on = w; if (on) y0 = A.yaw; A.stop = on; A.play(on ? clip : base, 0, .5); } A.moved = undefined; if (on) A.yaw += angleDelta(A.yaw, atan2(dx, dz)) * (1 - Math.exp(-dt * 3)); else if (st) st(dt, t, env); else A.yaw += angleDelta(A.yaw, y0) * (1 - Math.exp(-dt * 3)); }; return A; };
+  const waver = (A, clip = 'wave2', range = 750) => { const st = A.step, base = A.clip; let on = false, y0 = A.yaw; A.step = (dt, t, env) => { const dx = flight.pos.x - A.x, dz = flight.pos.z - A.z, d = Math.hypot(dx, dz, flight.pos.y - A.y), w = on ? d < range * 1.15 : d < range; if (w !== on) { on = w; if (on) y0 = A.yaw; A.stop = on; A.play(on ? clip : base, 0, .5); } A.moved = undefined; if (on) A.yaw += angleDelta(A.yaw, atan2(dx, dz)) * (1 - Math.exp(-dt * 3)); else if (st) st(dt, t, env); else A.yaw += angleDelta(A.yaw, y0) * (1 - Math.exp(-dt * 3)); }; return A; };
 
   // where things are is given in kilometres along the line of flight and metres to the right of it (- left): on the way out the sea lies on the right
   const by = (km, off) => { const p = flight.path(km * 1000, new THREE.Vector3()), h = flight.headingAt(km * 1000, 150); return { x: p.x + cos(h) * off, z: p.z - sin(h) * off, h }; };

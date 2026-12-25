@@ -67,7 +67,10 @@ ${PLACE.mountains ? '  { float w = normalize(vN).y; N = normalize(mix(N, normali
     #if LEVEL > 0
     if (px < .16) a = scanAdd(a, scanFade(ground(G_rockFine, p, dPx, dPy), .6));
     #endif
-    a.mul = mix(vec3(a.tone), a.mul, .45); float f = scanFill(a, S, 1. - rock); S = scanMix(a, S, f); al = mix(aR, al, f); rock *= 1. - f * .7; veg *= max(f, 1. - rock); }
+${PLACE.granite ? `    { // PLACE.granite: domes of one single stone: no beds and no blocks, but dark streaks where the water runs down, and lichen
+      vec2 o9 = org(90.), n2 = abs(normalize(vN.xz + 1e-4)); float hy = vY / 1400.; vec4 k0_ = textureGrad(tGrain, vec2(vP.y / 90. + o9.y, hy), vec2(dPx.y / 90., dY.x / 1400.), vec2(dPy.y / 90., dY.y / 1400.)), k1_ = textureGrad(tGrain, vec2(vP.x / 90. + o9.x, hy + .37), vec2(dPx.x / 90., dY.x / 1400.), vec2(dPy.x / 90., dY.y / 1400.)); float run = mix(k1_.r, k0_.r, smoothstep(.35, .65, n2.x / (n2.x + n2.y))), face = smoothstep(.97, .84, normalize(vN).y);
+      aR = mix(vec3(.265, .245, .215), vec3(.215, .195, .165), m1.r); aR *= mix(1., mix(1.12, .40, smoothstep(.44, .62, run + (m2.r - .5) * .25)), face); aR = mix(aR, vec3(.17, .175, .115), .55 * smoothstep(.52, .70, m2.g * .7 + m1.g * .4) * (1. - face * .5)); a.mul = mix(vec3(a.tone), a.mul, .10); a.push *= .12; }
+` : ''}    a.mul = mix(vec3(a.tone), a.mul, .45); float f = scanFill(a, S, 1. - rock); S = scanMix(a, S, f); al = mix(aR, al, f); rock *= 1. - f * .7; veg *= max(f, 1. - rock); }
   if (sand > .02) { float damp = smoothstep(.40, .62, m2.r * .5 + g1.r * .5 + (1. - smoothstep(10., 60., s)) * .25); Scan a = ground(G_sandDry, p, dPx, dPy);
     if (damp > .02) a = scanMix(a, ground(G_sandSmooth, p, dPx, dPy), damp);
     #if LEVEL > 0

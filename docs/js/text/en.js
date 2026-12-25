@@ -7,8 +7,9 @@ export default {
   lang: 'Language', other: 'Em português', // the words of the button and of a tapped caption, for someone who reads this language
   flights: {
     where: 'Where shall we fly today?',
-    provinces: { cabo: 'Cabo Delgado', nampula: 'Nampula', tete: 'Tete', sofala: 'Sofala', inhambane: 'Inhambane', gaza: 'Gaza', maputo: 'Maputo' },
+    provinces: { cabo: 'Cabo Delgado', nampula: 'Nampula', tete: 'Tete', zambezia: 'Zambézia', sofala: 'Sofala', inhambane: 'Inhambane', gaza: 'Gaza', maputo: 'Maputo' },
     cahora: { name: 'Cahora Bassa', sub: 'Tete, the great dam, the gorge and the lake, in the morning', lead: 'No sea, but a wall a hundred and seventy metres high with a lake behind it. Down the gorge, once round the dam, and out among the islands.' },
+    gurue: { name: 'Gurúè', sub: 'Zambézia, the tea fields and Monte Namuli, in the morning', lead: 'Green tea fields as smooth as a carpet, and behind them granite domes two thousand metres high. Up the valley past the waterfall, once round Monte Namuli, and home over the pickers.' },
     gorongosa: { name: 'Gorongosa', sub: 'The Lion House, Lake Urema and the plain, early morning', lead: 'No sea today. A lake that breathes, a plain full of animals, and a house that belongs to the lions. Find them on the roof.' },
     vilankulo: { name: 'Vilankulo', sub: 'Bazaruto and the bay, late morning, low tide', lead: 'Turquoise water, white sandbanks and an open window. Somewhere in the sea grass there are dugongs. Find them.' },
     tofo: { name: 'Tofo', sub: 'Inhambane, the reefs and the bay, late afternoon', lead: 'An open window, a long lens, and the sea off Tofo in the late afternoon sun. Find the whale shark.' },

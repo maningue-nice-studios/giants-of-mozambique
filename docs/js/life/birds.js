@@ -123,6 +123,16 @@ SPECIES.fish_eagle = scaled(SPECIES.kelp_gull, 1.62, { tail: { len: .115, mid: .
   wingCol(f, c) { const rust = smooth(.45, .05, f) * smooth(.75, .95, c); return [mix3([.040, .034, .032], [.27, .115, .05], rust), mix3([.055, .045, .042], [.30, .125, .055], smooth(.35, .75, c) * smooth(.75, .5, f))]; }, flightCol: () => [[.036, .031, .030], [.075, .066, .062]] },
   paint(a, p, h, m) { if (a < .040) return mix3([.05, .05, .055], [.10, .10, .11], h * .5); if (a < .056) return srgb('#d9a93a'); const white = [.955, .945, .92], rust = mix3([.33, .135, .058], [.24, .095, .045], m), back = smooth(.1, .3, h) * smooth(.215, .245, a), belly = smooth(.235, .275, a + .02 * (m - .5)); return mix3(mix3(white, rust, belly), [.055, .046, .044], back); } });
 { const S = SPECIES.fish_eagle; S.wing.te = S.wing.te.map(q => [q[0], q[1] * 1.62]); S.wing.finger = 1; S.wing.sharp = .4; S.body.forEach(q => { if (q[0] < .055 * 1.62) { q[1] *= 1.25; q[2] *= 1.35; q[3] *= 1.7; } }); }
+// White-necked raven: all black but for a white shawl on the back of the neck; a very deep bill with a white tip, broad wings, a short tail
+SPECIES.white_necked_raven = scaled(SPECIES.kelp_gull, .72, { tail: { len: .15, mid: -.03, spread: .5, w: .045, col: () => [.022, .022, .026] }, legs: { col: '#141416' }, eye: { iris: '#2a1a10', ring: '#0c0c0d', rw: 1.1 }, more: { span: .97, hz: 3.1, seed: 41, glow: .03,
+  wingCol: (f, c) => [mix3([.022, .022, .027], [.034, .033, .040], c), [.026, .026, .030]], flightCol: () => [[.020, .020, .025], [.045, .045, .052]] },
+  paint(a, p, h, m) { if (a < .012) return [.86, .85, .80]; if (a < .055) return [.030, .030, .032]; const shawl = smooth(.25, .5, h) * smooth(.118, .130, a) * smooth(.205, .180, a); return mix3([.024, .023, .027], [.93, .92, .88], shawl); } });
+{ const S = SPECIES.white_necked_raven; S.wing.te = S.wing.te.map(q => [q[0], q[1] * 1.5]); S.wing.finger = 1; S.wing.sharp = .45; S.body.forEach(q => { if (q[0] < .055 * .72) { q[1] *= 1.3; q[2] *= 1.9; q[3] *= 1.7; } }); }
+// Augur buzzard: slate black above, white below, a short tail the colour of rust, broad wings held a little up
+SPECIES.augur_buzzard = scaled(SPECIES.kelp_gull, 1.02, { tail: { len: .115, mid: .0, spread: .62, w: .05, col: () => [.50, .17, .07] }, legs: { col: '#d9b13a' }, eye: { iris: '#3a2010', ring: '#d8b13a', rw: 1.2 }, more: { hz: 2.6, seed: 43, glow: .05,
+  wingCol(f, c) { return [mix3([.036, .037, .042], [.060, .062, .070], c), mix3([.90, .89, .86], [.95, .94, .91], c)]; }, flightCol(f, r, prim) { const bar = .5 + .5 * Math.sin(r * 46), tip = smooth(.82, .95, r); return [mix3([.16, .16, .17], [.045, .045, .05], Math.max(bar * .8, tip)), mix3([.88, .87, .85], [.05, .05, .055], tip)]; } },
+  paint(a, p, h, m) { if (a < .030) return [.05, .05, .055]; if (a < .046) return srgb('#d9b13a'); const back = smooth(.02, .16, h); return mix3([.95, .94, .91], [.045, .046, .052], back); } });
+{ const S = SPECIES.augur_buzzard; S.wing.te = S.wing.te.map(q => [q[0], q[1] * 1.6]); S.wing.finger = 1; S.wing.sharp = .4; S.body.forEach(q => { if (q[0] < .055 * 1.02) { q[1] *= 1.2; q[2] *= 1.3; q[3] *= 1.6; } }); }
 for (const k of ['cape_gannet', 'kelp_gull', 'african_oystercatcher', 'great_white_pelican']) delete SPECIES[k];
 
 
@@ -477,6 +487,7 @@ export async function create(ctx) {
     common_tern: { v: 16, back: 2.4, lat: 1.0, long: .8, amp: .55, coast: .5, cry: 'gull' },
     lesser_crested_tern: { v: 17, back: 2.7, lat: 1.1, long: .8, amp: .5, coast: .52, cry: 'gull' }, greater_crested_tern: { v: 17, back: 3.1, lat: 1.3, long: .8, amp: .5, coast: .52, cry: 'gull' }, pink_backed_pelican: { v: 15, back: 2.6, lat: 1.9, long: .5, amp: .42, cry: 'pelican' },
     fish_eagle: { v: 13.5, back: 9, lat: 6, long: .6, amp: .4, coast: .66 },
+    white_necked_raven: { v: 13, back: 5, lat: 5, long: .5, amp: .42, coast: .55 }, augur_buzzard: { v: 12.5, back: 9, lat: 7, long: .6, amp: .34, coast: .74 },
     yellow_billed_stork: { v: 14, back: 3.0, lat: 2.0, long: .6, amp: .34, coast: .42 },
     greater_flamingo: { v: 16.5, back: 1.75, lat: 1.0, long: .7, amp: .42, coast: .8, cry: 'flamingo' } };
   const HN = 128, lane = { x: 0, y: 0, z: 0, h: 0 }, hs = [0, 0, 0, 0, 0];

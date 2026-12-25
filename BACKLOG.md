@@ -6,6 +6,12 @@ Ideas for later. None of this is in the game yet.
 
 What each needs: a file in `tools/pipeline/places/`, its satellite pictures, a list of animals with sources in `research/`, its landmarks, and its words in both languages. How the parts fit: ARCHITECTURE.md, "One game, several flights".
 
+## Gurúè and Monte Namuli, still to come
+
+- Somebody from Gurúè to say on which hill the Casa dos Noivos stands and how it looks, which yards are tea factories, and how the pickers carry their baskets.
+- Mist in the valleys at sunrise, and the forest on the slopes as real forest, not as single trees.
+- The road up to Mugunha with its lorries.
+
 ## Cahora Bassa, still to come
 
 - Somebody who works at the dam or lives in Songo to say how the gates and the crane look, how often gates stand open, and what the converter station looks like from the air.
