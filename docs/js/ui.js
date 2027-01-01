@@ -2,8 +2,9 @@
 import { SUBJECTS, LISTED, byId } from './subjects.js';
 import { clamp, LENS, SEASON } from './shared.js';
 import { PLACE, TEAM } from './place.js';
-import { ID, DATA, FLIGHTS, PROVINCES } from './which.js';
-import { t, tr, both, pick, nameOf, getLang, onLang } from './i18n.js';
+import { ID, DATA, FLIGHTS } from './which.js';
+import { createChooser } from './chooser.js';
+import { t, tr, both, pick, nameOf, getLang, setLang, onLang } from './i18n.js';
 const KINDS = ['ocean', 'shore', 'birds', 'places', 'people', 'secret'], TABS = ['sheet', 'map', 'roll', 'set', 'about'], file = () => t('game').toLowerCase().normalize('NFD').replace(/[^a-z]+/g, '-') + '-' + ID;
 const LINKS = { cape: 'https://github.com/karischoonbee/overstrand_photography_sim', mabamba: 'https://github.com/soldierinwhite/mabamba', tofo: 'https://github.com/nlauchande/giants-of-tofo', code: 'https://github.com/maningue-nice-studios/giants-of-mozambique', sound: new URL('../assets/sound/CREDITS.md', import.meta.url).href, osm: 'https://www.openstreetmap.org/copyright', ms: 'https://github.com/microsoft/GlobalMLBuildingFootprints' };
 export function el(spec, props, ...kids) { const [tag, ...cls] = spec.split('.'), n = document.createElement(tag || 'div'); if (cls.length) n.className = cls.join(' '); for (const k in props) { const v = props[k]; if (v === undefined || v === null || v === false) continue; if (k in n && !k.includes('-')) n[k] = v; else n.setAttribute(k, v); } n.append(...kids.flat(9).filter(k => k !== null && k !== undefined && k !== false)); return n; }
@@ -16,12 +17,9 @@ export function createUI({ root, game }) {
   const ui = {}, A = game.actions = game.actions || {};
   // words that stay on the screen change with the language: live(node, key) sets them now and whenever the button is pressed
   const lines = [], live = (n, key, ...attrs) => { const f = () => { const w = t(typeof key === 'function' ? key() : key); if (attrs.length) for (const a of attrs) n.setAttribute(a, w); else n.textContent = w; }; f(); lines.push(f); return n; }, word = (spec, key, props = {}) => live(el(spec, props), key);
-  const tongue = () => el('div.tongue', { role: 'group' }, ['pt', 'en'].map(l => { const b = el('button', { type: 'button', lang: l, 'aria-label': l === 'pt' ? 'Português' : 'English', onclick: () => A.lang(l) }, l.toUpperCase()), f = () => b.setAttribute('aria-pressed', getLang() === l); f(); lines.push(f); return b; }));
+  const tongue = () => el('div.tongue', { role: 'group' }, ['pt', 'en'].map(l => { const b = el('button', { type: 'button', lang: l, 'aria-label': l === 'pt' ? 'Português' : 'English', onclick: () => setLang(l) }, l.toUpperCase()), f = () => b.setAttribute('aria-pressed', getLang() === l); f(); lines.push(f); return b; }));
   // ---- title ----
-  let going = false; const bar = el('b'), loadText = el('span', {}), go = word('button.go', () => going ? 'ui.flyon' : 'ui.takeoff', { type: 'button', disabled: true, onclick: () => A.start?.() });
-  const card = f => { const n = el('button.flight', { type: 'button', 'aria-pressed': f === ID, onclick: () => f === ID ? go.disabled || A.start?.() : A.travel?.(f) }, word('strong', `flights.${f}.name`)); return n; }; // on the title page: every province with its flights
-  const title = live(el('section.title', {}, el('div.name', {}, el('h1', {}, word('span', 'brand.0'), word('span', 'brand.1')), word('p', `flights.${ID}.lead`)), el('div.foot', {}, word('p.where', 'flights.where'), word('p.about', `flights.${ID}.sub`), el('div.flights', {}, PROVINCES.map(([p, L]) => el('div.province', {}, word('h2', `flights.provinces.${p}`), el('div', {}, L.map(card))))), el('div.start', {}, go, word('button.quiet', 'ui.notebook', { type: 'button', onclick: () => ui.book(true) }), el('div.load', { role: 'status' }, el('i', {}, bar), loadText))), tongue()), 'ui.title', 'aria-label');
-  requestAnimationFrame(() => { const n = title.querySelector('.flight[aria-pressed=true]'), l = n?.closest('.flights'); if (l) l.scrollTop += n.getBoundingClientRect().bottom - l.getBoundingClientRect().bottom + 60; }); // the chosen flight is in sight, also where the list is scrolled
+  const chooser = createChooser({ el, icon, live, word, tongue: tongue(), book: () => ui.book(true), bookIcon: I.book, actions: A }), title = chooser.page; lines.push(chooser.words);
   // ---- in the air ----
   const time = el('b.time'), where = el('span.where'), tally = el('b.tally'), ribbon = el('canvas.ribbon', { 'aria-hidden': 'true' }), place = el('div.place', { 'aria-live': 'polite' });
   const hud = el('div.hud', {}, el('div.tl', {}, time, where), el('div.tr', {}, ribbon, tally), place);
@@ -38,11 +36,11 @@ export function createUI({ root, game }) {
 
   // ---- small services ----
   let placed = null, capT = 0, placeT = 0, at = 0, since = Date.now(); // the bar keeps creeping between two steps, and says so when the line is slow
-  const creep = setInterval(() => { if (at >= 1) return clearInterval(creep); at += (Math.min(.97, at + .12) - at) * .02; bar.style.width = at * 100 + '%'; if (Date.now() - since > 9000) loadText.textContent = t(navigator.onLine === false ? 'load.offline' : 'load.slow'); }, 400);
+  const creep = setInterval(() => { if (at >= 1) return clearInterval(creep); at += (Math.min(.97, at + .12) - at) * .02; chooser.progress(at, Date.now() - since > 9000 && t(navigator.onLine === false ? 'load.offline' : 'load.slow')); }, 400);
   let said = null, turned = false; const caption = () => { const l = turned ? getLang() === 'pt' ? 'en' : 'pt' : getLang(); cap.lang = l; cap.classList.toggle('turned', turned); cap.title = t('ui.tap'); cap.replaceChildren(el('small', {}, t('ui.pilot')), el('p', {}, pick(said, turned)), el('i', { 'aria-hidden': 'true' }, tr(getLang() === 'pt' ? 'pt' : 'en', turned ? 'ui.backcode' : 'ui.code'))); }, hold = sec => { cap.classList.add('on'); clearTimeout(capT); capT = setTimeout(() => cap.classList.remove('on'), sec * 1000 + 700); };
   Object.assign(ui, {
-    loading(p, label) { if (p !== at) since = Date.now(); at = Math.max(at, clamp(p)); bar.style.width = at * 100 + '%'; if (label) loadText.textContent = label; if (p >= 1) { go.disabled = false; title.classList.add('ready'); } },
-    title(on, cont) { title.hidden = !on; going = cont; go.textContent = t(cont ? 'ui.flyon' : 'ui.takeoff'); },
+    loading(p, label) { if (p !== at) since = Date.now(); at = Math.max(at, clamp(p)); chooser.progress(at, label); },
+    title(on, cont) { title.hidden = !on; chooser.cont(cont); },
     mode(m) { root.dataset.mode = m; },
     say(text, sec = 5) { said = text; turned = false; caption(); hold(sec); },
     turn() { if (!said) return; turned = !turned; caption(); hold(2.4 + pick(said, turned).length * .06); }, // her last words in the other language, and back

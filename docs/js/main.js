@@ -152,7 +152,7 @@ async function boot() {
     view.warm(scene); if (cabin) view.warm(cabin, cabin); await view.warmed(p => ui.loading(.84 + p * .14, tx('load.wind'))); frame(1 / 60); view.setLens({ focus: 300, fov: 5 }); view.render(0); view.capture(1080, 720); view.probe([new THREE.Vector3(0, 1, 90)]); view.setLens(null); frame(1 / 60);
     ui.title(true, cont); ui.loading(1); window.ready = true; app.loaded(); if (Q.has('still')) return;
     rehearse();
-    let last = performance.now(); view.renderer.setAnimationLoop(now => { const ms = now - last; last = now; pace(ms); frame(clamp(ms / 1000, .001, .05)); });
+    let last = performance.now(); view.renderer.setAnimationLoop(now => { if (game.mode === 'title' && now - last < 150) return; /* the title page covers the view: leave the graphics card to the rehearsal */ const ms = now - last; last = now; pace(ms); frame(clamp(ms / 1000, .001, .05)); });
   }
 }
 if (!window.NOGO) boot().catch(e => { console.error(e.stack || e); if (DEV) return; if (BROKEN.test(e.message)) window.BOOT?.lost(); else window.BOOT?.fail(tx(/webgl/i.test(e.message) ? 'fail.webgl' : 'fail.load')); });

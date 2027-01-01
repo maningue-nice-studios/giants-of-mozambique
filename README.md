@@ -45,6 +45,8 @@ It runs in a browser on a laptop, tablet or phone. Nothing to install. Your pict
 
 ## Two languages
 
+On the title page, choose a flight with the arrows, a swipe, the map or the arrow keys, and press **Take off**.
+
 Tap **PT** or **EN** on the title page, or press **L** in the air. Tap what Tia Celeste says, or press **T**, to read the same line in the other language. A first photograph shows the name of the animal in both.
 
 All words are in pairs of files with the same keys: `docs/js/text/en.js` and `pt.js` for what all flights share, `docs/places/<flight>/en.js` and `pt.js` for the rest. To correct a line, change it there. Nothing else needs touching.

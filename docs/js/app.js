@@ -14,8 +14,8 @@ export function createApp({ touch, playing, back }) {
   return {
     arm,
     start() { // called from a tap, which is what full screen needs
-      stayAwake(); const root = document.documentElement;
-      if (touch() && !installed() && !document.fullscreenElement && root.requestFullscreen) try { root.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation?.lock?.('landscape')).catch(() => {}); } catch {}
+      stayAwake(); const root = document.documentElement, fill = again => { if (touch() && !installed() && !document.fullscreenElement && root.requestFullscreen) try { root.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation?.lock?.('landscape')).catch(() => { if (!again) addEventListener('pointerup', () => fill(true), { once: true }); }); } catch {} };
+      fill(); // refused when the page took off by itself after loading: then the first touch in the air does it
     },
     loaded() { if (!framed && navigator.serviceWorker) quiet(navigator.serviceWorker.ready.then(r => r.active?.postMessage({ keep: [new URL('./', location.href).href, location.origin + location.pathname, ...new Set(performance.getEntriesByType('resource').map(e => e.name).filter(n => n.startsWith('http')))] }))); },
   };
