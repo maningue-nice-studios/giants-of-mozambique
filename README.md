@@ -72,6 +72,10 @@ Then open http://localhost:8777/docs/ in Chrome, Edge, Firefox or Safari.
 The game is online at <https://maningue-nice-studios.github.io/giants-of-mozambique/>. That is the `docs/` folder of the `main` branch, so a change pushed there goes live by itself. Nothing has to be built and there is no server.
 `python3 tools/pack_play.py OUTDIR` writes the same game in about a hundred files, for places that do not take many.
 
+## Counting visits
+
+Visits are counted with [GoatCounter](https://www.goatcounter.com), without cookies: how many people open the game, press play and land again, and which flight they took. It is set up in [`visits.js`](https://github.com/maningue-nice-studios/maningue-nice-studios.github.io/blob/main/visits.js) on the studio page, and the game plays the same without it.
+
 ## Controls
 
 | | Mouse and keyboard | Touch |
